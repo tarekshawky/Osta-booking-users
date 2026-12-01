@@ -1,5 +1,6 @@
 "use client";
 
+import { PREFILL_KEY, type Prefill } from "@/lib/quickBooking";
 import { Suspense, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Minus, Plus } from "lucide-react";
@@ -7,7 +8,6 @@ import { useLanguage } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 import type { PricingConfig } from "@/lib/api";
 import { priceQuote, type Quote } from "@/lib/priceQuote";
-import { saveDraft } from "@/lib/bookingDraft";
 import { track } from "@/lib/analytics";
 import { ExtraServices } from "@/components/booking/ExtraServices";
 import { ServicePicker } from "@/components/booking/ServicePicker";
@@ -97,9 +97,21 @@ function Calculator({ config }: { config: PricingConfig }) {
 
   function book() {
     if (!service || !type || !quote || !consent || (needsOption && !option)) return;
-    saveDraft({ regionId, serviceId, typeId, optionId: optionId || undefined, qty, addOnIds, extra, consent });
+    const region = config.regions.find((r) => r.id === regionId);
+    const others = extra.map((l) => config.services.find((v) => v.id === l.serviceId)).filter((x) => !!x).map((x) => name(x));
+    const total = quote.totalFils + extra.reduce((sum, l) => sum + (extraQuote(config, regionId, l)?.totalFils ?? 0), 0);
+    const prefill: Prefill = {
+      service: [name(service), ...others].join(" + ").slice(0, 120),
+      emirate: region?.nameEn,
+      priceNote: [`${noQty ? "" : `× ${qty} · `}${name(type)}`, inspection ? "" : aed(total)].filter(Boolean).join(" · "),
+    };
+    try {
+      window.sessionStorage.setItem(PREFILL_KEY, JSON.stringify(prefill));
+    } catch {
+      // The form simply starts empty.
+    }
     track("booking_started");
-    router.push("/orders/new");
+    router.push("/book");
   }
 
   return (
@@ -264,7 +276,7 @@ function Calculator({ config }: { config: PricingConfig }) {
           <button type="button" onClick={book} disabled={!consent} className="osta-btn-primary mt-4 w-full rounded-xl py-3.5 text-sm font-semibold text-white disabled:opacity-50">
             {t("booking.bookNow")}
           </button>
-          <p className="mt-2 text-center text-[11px] text-text-faint">{t("booking.loginNote")}</p>
+          <p className="mt-2 text-center text-[11px] text-text-faint">{ar ? "من غير حساب: هتكمل بياناتك وتبعت الطلب على واتساب." : "No account needed: add your details and send the request on WhatsApp."}</p>
         </section>
       )}
     </div>

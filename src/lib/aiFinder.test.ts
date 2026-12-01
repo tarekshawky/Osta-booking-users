@@ -5,8 +5,8 @@ const m = { bookSlug: "gas-refill", nameEn: "AC Gas Refilling", nameAr: "تعب�
 
 describe("bookHref", () => {
   it("opens one service, or one booking with several", () => {
-    expect(bookHref(["gas-refill"])).toBe("/pricing?service=gas-refill");
-    expect(bookHref(["a", "b c"])).toBe("/pricing?services=a,b%20c");
+    expect(bookHref(["gas-refill"])).toBe("/book?service=gas-refill");
+    expect(bookHref(["a", "b c"])).toBe("/book?services=a,b%20c");
   });
 });
 

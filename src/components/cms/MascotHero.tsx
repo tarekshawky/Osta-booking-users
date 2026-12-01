@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingLink } from "@/lib/quickBooking";
 import { ArrowUpRight, Phone, Star, User } from "lucide-react";
 import { SmartLink, oneOf, useBi } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
@@ -7,7 +8,7 @@ import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import type { Bi, Cta, CmsBlock } from "@/lib/cms";
 import type { BlockData } from "@/lib/cms-data";
-import { bookingHref, headingLines, pickPlan, pickReviews, pickService, planSentence, priceFromLabel, whatsappHref } from "@/lib/mascotHero";
+import { headingLines, pickPlan, pickReviews, pickService, planSentence, priceFromLabel, whatsappHref } from "@/lib/mascotHero";
 import s from "./MascotHero.module.css";
 
 type Props = {
@@ -52,7 +53,7 @@ export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }
   // Drawn twice and one copy hidden by CSS: under the heading on phones and short screens, in the plan block otherwise.
   const actions = (where: string) => (buttons.length || wa ? (
     <div className={`${s.actions} ${where}`}>
-      {buttons.map((b, i) => <SmartLink key={b.url + i} href={bookingHref(b.url)} className={i === 0 ? s.primary : s.secondary}>{bi(b.label)}</SmartLink>)}
+      {buttons.map((b, i) => <SmartLink key={b.url + i} href={bookingLink(b.url, bi(b.label))} className={i === 0 ? s.primary : s.secondary}>{bi(b.label)}</SmartLink>)}
       {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={s.secondary}><Phone size={16} aria-hidden /> {bi(p.whatsappLabel) || "WhatsApp"}</a>}
     </div>
   ) : null);

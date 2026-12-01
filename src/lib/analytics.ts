@@ -8,7 +8,7 @@ export const configureTracking = (c: TrackingConfig) => {
 };
 
 // Meta's standard event names where one fits; everything else is a custom event.
-const PIXEL_EVENTS: Record<string, string> = { form_submit: "Lead", call_click: "Contact", whatsapp_click: "Contact", booking_completed: "Schedule" };
+const PIXEL_EVENTS: Record<string, string> = { form_submit: "Lead", call_click: "Contact", whatsapp_click: "Contact", booking_completed: "Schedule", booking_submitted: "Lead" };
 
 // Which destinations may receive an event. Pure so it can be tested.
 export function destinations(cfg: TrackingConfig, perm: Needs): { dataLayer: boolean; gtag: boolean; pixel: boolean } {

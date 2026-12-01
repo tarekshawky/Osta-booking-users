@@ -68,7 +68,7 @@ describe("advanced image: link types", () => {
   const href = (link: Record<string, unknown>, lang: "en" | "ar" = "en") => imageProHref({ ...base().link, ...link }, (v) => (lang === "ar" ? v.ar || v.en : v.en || v.ar), settings, lang, wa, (p) => `tel:${p}`);
   it("resolves every link type", () => {
     expect(href({ type: "none" })).toBe(""); expect(href({ type: "external", url: "https://example.com/a" })).toBe("https://example.com/a"); expect(href({ type: "internal", url: "/about" })).toBe("/about");
-    expect(href({ type: "service", url: "/split-ac-installation" })).toBe("/split-ac-installation"); expect(href({ type: "product", url: "/p/x" })).toBe("/p/x"); expect(href({ type: "booking" })).toBe("/pricing"); expect(href({ type: "contact" })).toBe("/contact");
+    expect(href({ type: "service", url: "/split-ac-installation" })).toBe("/split-ac-installation"); expect(href({ type: "product", url: "/p/x" })).toBe("/p/x"); expect(href({ type: "booking" })).toBe("/book"); expect(href({ type: "contact" })).toBe("/contact");
     expect(href({ type: "whatsapp", whatsappText: bi("Hello Osta", "مرحباً") })).toBe(wa("Hello Osta")); expect(href({ type: "whatsapp", whatsappText: bi("Hello Osta", "مرحباً") }, "ar")).toBe(wa("مرحباً")); expect(href({ type: "phone" })).toBe("tel:+971568676036"); expect(href({ type: "custom", url: "mailto:a@b.ae" })).toBe("mailto:a@b.ae");
   });
 });
@@ -82,7 +82,7 @@ describe("advanced image: rendering", () => {
   });
   it("makes the whole picture a link with the chosen attributes", () => {
     const h = render({ link: { type: "booking", newTab: "yes", nofollow: "yes", sponsored: "yes", title: bi("Book AC cleaning") } });
-    expect(h).toContain('href="/pricing"'); expect(h).toContain('target="_blank"'); expect(h).toContain('rel="noopener noreferrer nofollow sponsored"'); expect(h).toContain('title="Book AC cleaning"');
+    expect(h).toContain('href="/book"'); expect(h).toContain('target="_blank"'); expect(h).toContain('rel="noopener noreferrer nofollow sponsored"'); expect(h).toContain('title="Book AC cleaning"');
     expect(render({})).not.toContain("<a ");
   });
   it("turns a banner with a title and a button into one click target stretched over the picture", () => {

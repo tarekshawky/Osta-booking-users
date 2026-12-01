@@ -45,8 +45,6 @@ export function pickReviews(branches: PublicBranch[], area: string): Reviews | n
 }
 
 export const headingLines = (v: string) => v.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-// The price calculator is where every "Book" starts for a visitor (the same rule as the header button).
-export const bookingHref = (url: string) => (url === "/orders/new" ? "/pricing" : url);
 export const whatsappHref = (number: string, message: string) => {
   const digits = number.replace(/\D/g, "");
   return digits.length >= 8 ? `https://wa.me/${digits}${message.trim() ? `?text=${encodeURIComponent(message.trim())}` : ""}` : "";

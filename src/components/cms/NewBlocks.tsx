@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingLink } from "@/lib/quickBooking";
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { DynamicIcon } from "@/components/DynamicIcon";
@@ -266,7 +267,7 @@ function findCatalogueService(catalog: BlockData["catalog"], key: string): Catal
   for (const c of catalog) for (const s of c.services) if (s.bookSlug === key || s.slug === key) return s as CatalogService;
   return null;
 }
-const bookUrl = (s: CatalogService | null) => (s?.bookSlug ? `/pricing?service=${encodeURIComponent(s.bookSlug)}` : "/pricing");
+const bookUrl = (s: CatalogService | null) => (s?.bookSlug ? `/book?service=${encodeURIComponent(s.bookSlug)}` : "/book");
 
 // Secondary button: Call and WhatsApp always use the official contact details from Site & Contact.
 function useContactLinks() {
@@ -616,7 +617,7 @@ function useConversionButton() {
   const links = useContactLinks();
   return (kind: BtnKind, label?: Bi, url?: string): { href: string; text: string } | null => {
     const text = bi(label) || bi(DEFAULT_LABEL[kind]);
-    const href = kind === "call" ? links.call : kind === "whatsapp" ? links.whatsapp : kind === "book" ? url || "/pricing" : kind === "quote" ? url || "/contact" : url || "";
+    const href = kind === "call" ? links.call : kind === "whatsapp" ? links.whatsapp : kind === "book" ? bookingLink(url || "/book", text) : kind === "quote" ? url || "/contact" : url || "";
     return href && text ? { href, text } : null;
   };
 }

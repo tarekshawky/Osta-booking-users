@@ -20,8 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/policies`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/contact`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE_URL}/login`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE_URL}/signup`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/book`, changeFrequency: "monthly", priority: 0.9 },
   ];
 
   // The Knowledge Center is listed only once the owner has switched it on and allowed indexing.

@@ -177,7 +177,7 @@ function ServicesGrid({ p, services, catalog }: { p: P; services: BlockData["ser
                 {s.slug ? <Link href={`/${s.slug}`} className="text-base font-semibold text-text hover:text-accent-2">{lang === "ar" ? s.nameAr || s.nameEn : s.nameEn}</Link> : <h3 className="text-base font-semibold text-text">{lang === "ar" ? s.nameAr || s.nameEn : s.nameEn}</h3>}
                 <p className="mt-1 text-[11px] text-text-faint">{lang === "ar" ? category.nameAr || category.nameEn : category.nameEn}</p>
               </div>
-              {s.bookSlug && <Link href={`/pricing?service=${encodeURIComponent(s.bookSlug)}`} className="osta-btn-primary mt-auto rounded-lg px-4 py-2 text-center text-xs font-semibold text-white">{t("services.book")}</Link>}
+              {s.bookSlug && <Link href={`/book?service=${encodeURIComponent(s.bookSlug)}`} className="osta-btn-primary mt-auto rounded-lg px-4 py-2 text-center text-xs font-semibold text-white">{t("services.book")}</Link>}
             </div>
           ))}
         </div>

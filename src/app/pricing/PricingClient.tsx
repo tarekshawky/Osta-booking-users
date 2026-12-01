@@ -43,7 +43,7 @@ export function PricingClient({ services, config }: { services: ServiceSummary[]
                   {service.priceFrom != null ? `${t("common.aed")} ${service.priceFrom}` : "—"}
                 </span>
                 <Link
-                  href="/orders/new"
+                  href="/book"
                   className="rounded-full border border-card-border px-3 py-1.5 text-xs font-medium text-text"
                 >
                   {t("pricing.book")}

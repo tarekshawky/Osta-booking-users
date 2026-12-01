@@ -1,3 +1,4 @@
+import { bookServiceLink } from "@/lib/quickBooking";
 import { API_BASE } from "@/lib/cms";
 
 export type FinderMatch = { bookSlug: string; nameEn: string; nameAr: string; category: string; categoryAr: string; reason: string };
@@ -7,8 +8,7 @@ export type FinderFailure = "rate_limited" | "unavailable" | "invalid";
 export const MAX_TEXT = 400;
 
 // The booking link for the suggested services: one opens that service, several open one booking with all of them.
-export const bookHref = (slugs: string[]) =>
-  slugs.length === 1 ? `/pricing?service=${encodeURIComponent(slugs[0])}` : `/pricing?services=${slugs.map(encodeURIComponent).join(",")}`;
+export const bookHref = (slugs: string[]) => bookServiceLink(slugs);
 
 // Reads the API's answer; anything that does not look right is treated as "unavailable" rather than shown.
 export function parseFinder(json: unknown): FinderAnswer | null {

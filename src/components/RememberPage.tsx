@@ -1,0 +1,20 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { LAST_PAGE_KEY } from "@/lib/quickBooking";
+
+// Remembers, for this browser tab only, the page a visitor was on before the booking form, so the request says where it came
+// from and the form can suggest that page's emirate.
+export function RememberPage() {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (pathname === "/book") return;
+    try {
+      window.sessionStorage.setItem(LAST_PAGE_KEY, pathname);
+    } catch {
+      // Private browsing may refuse; the form works without it.
+    }
+  }, [pathname]);
+  return null;
+}

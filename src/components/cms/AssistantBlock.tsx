@@ -83,7 +83,7 @@ export function AssistantBlock({ p }: { p: P }) {
                         {(ar ? x.categoryAr || x.category : x.category) && <p className="text-[11px] text-text-faint">{ar ? x.categoryAr || x.category : x.category}</p>}
                         <p className="text-sm font-semibold text-text">{ar ? x.nameAr : x.nameEn}</p>
                         <p className="mt-0.5 text-xs text-text-muted">{x.priceText}</p>
-                        <Link href={`/pricing?service=${encodeURIComponent(x.bookSlug)}`} className="osta-btn-primary mt-2 inline-block rounded-lg px-4 py-1.5 text-xs font-semibold text-white">{ar ? "احجز" : "Book"}</Link>
+                        <Link href={`/book?service=${encodeURIComponent(x.bookSlug)}`} className="osta-btn-primary mt-2 inline-block rounded-lg px-4 py-1.5 text-xs font-semibold text-white">{ar ? "احجز" : "Book"}</Link>
                       </div>
                     ))}
                   </div>

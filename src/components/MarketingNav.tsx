@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingLink } from "@/lib/quickBooking";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,12 +23,13 @@ function NavLink({ item, className, activeClass = "", onClick, label }: { item: 
   // No URL: a label only (a dropdown heading, or an area that has no page yet).
   const content = <>{label}<MenuBadge item={item} /></>;
   if (!item.url) return <span className={className}>{content}</span>;
+  const href = bookingLink(item.url, label);
   const external = !item.url.startsWith("/");
   if (!external && !item.newTab) {
-    return <Link href={item.url} className={className} onClick={onClick} {...current}>{content}</Link>;
+    return <Link href={href} className={className} onClick={onClick} {...current}>{content}</Link>;
   }
   return (
-    <a href={item.url} className={className} onClick={onClick} {...current} {...(item.newTab || item.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <a href={href} className={className} onClick={onClick} {...current} {...(item.newTab || item.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {content}
     </a>
   );
@@ -250,13 +252,13 @@ export function MarketingNav() {
     void document.fonts?.ready.then(compute);
     return () => ro.disconnect();
   }, [signature]);
-  const cta = { label: lang === "ar" ? settings.headerCtaLabelAr : settings.headerCtaLabelEn, url: settings.headerCtaUrl === "/orders/new" ? "/pricing" : settings.headerCtaUrl };
+  const cta = { label: lang === "ar" ? settings.headerCtaLabelAr : settings.headerCtaLabelEn, url: ["/orders/new", "/pricing", "/signup"].includes(settings.headerCtaUrl) ? "/book" : settings.headerCtaUrl };
 
   return (
     <header className="sticky top-0 z-30 border-b border-card-border bg-bg-elevated/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2">
         <Link href="/" className="shrink-0">
-          <SiteLogo size="xl" />
+          <SiteLogo size="nav" />
         </Link>
 
         <nav ref={navRef} className="relative mx-4 hidden min-w-0 flex-1 items-center gap-5 overflow-visible whitespace-nowrap lg:flex xl:gap-6">
@@ -278,9 +280,11 @@ export function MarketingNav() {
         <div className="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
           <ThemeToggle />
           <LanguageToggle />
-          <Link href={token ? "/dashboard" : "/login"} className="whitespace-nowrap rounded-full border border-card-border px-4 py-2 text-sm font-medium text-text">
-            {token ? t("nav.dashboard") : t("nav.logIn")}
-          </Link>
+          {token && (
+            <Link href="/dashboard" className="whitespace-nowrap rounded-full border border-card-border px-4 py-2 text-sm font-medium text-text">
+              {t("nav.dashboard")}
+            </Link>
+          )}
           {cta.label && cta.url && (
             <NavLink item={{ url: cta.url, labelEn: cta.label, labelAr: cta.label, newTab: false, showDesktop: true, showMobile: true, children: [] }} label={cta.label} className="osta-btn-primary whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white" />
           )}
@@ -311,9 +315,11 @@ export function MarketingNav() {
           })}
           <div className="mt-2 flex items-center gap-3">
             <LanguageToggle />
-            <Link href={token ? "/dashboard" : "/login"} onClick={() => setOpen(false)} className="flex-1 rounded-full border border-card-border px-4 py-2 text-center text-sm font-medium text-text">
-              {token ? t("nav.dashboard") : t("nav.logIn")}
-            </Link>
+            {token && (
+              <Link href="/dashboard" onClick={() => setOpen(false)} className="flex-1 rounded-full border border-card-border px-4 py-2 text-center text-sm font-medium text-text">
+                {t("nav.dashboard")}
+              </Link>
+            )}
           </div>
           {cta.label && cta.url && (
             <NavLink item={{ url: cta.url, labelEn: cta.label, labelAr: cta.label, newTab: false, showDesktop: true, showMobile: true, children: [] }} label={cta.label} onClick={() => setOpen(false)} className="osta-btn-primary mt-2 rounded-full px-4 py-2.5 text-center text-sm font-semibold text-white" />

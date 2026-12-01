@@ -141,7 +141,7 @@ export function imageProHref(link: O, bi: (v: Bi) => string, settings: { whatsap
   const url = typeof link.url === "string" ? link.url.trim() : "";
   switch (type) {
     case "none": return "";
-    case "booking": return "/pricing";
+    case "booking": return "/book";
     case "contact": return "/contact";
     case "whatsapp": return whatsapp(bi(obj(link.whatsappText) as Bi) || undefined);
     case "phone": return settings.phone ? tel(settings.phone) : "";

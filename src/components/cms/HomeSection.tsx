@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingLink } from "@/lib/quickBooking";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, MapPin, Phone, Plus, Star, User } from "lucide-react";
 import { SmartLink, imgProps, oneOf, useBi } from "@/components/cms/blockShared";
@@ -9,7 +10,7 @@ import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import type { Bi, CmsBlock, Cta } from "@/lib/cms";
 import type { BlockData } from "@/lib/cms-data";
-import { bookingHref, pickReviews, priceFromLabel, whatsappHref } from "@/lib/mascotHero";
+import { pickReviews, priceFromLabel, whatsappHref } from "@/lib/mascotHero";
 import { consentedReviews, pickServices, planFeatures, planPrice, provenFigures, type Figure, type HomeItem, type Review } from "@/lib/homeSections";
 import s from "./HomeSection.module.css";
 
@@ -183,7 +184,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
               <h2>{bi(p.heading)}</h2>
               {bi(p.subtitle) && <p>{bi(p.subtitle)}</p>}
               <div className={s.ctaButtons}>
-                {(p.buttons ?? []).filter((b) => bi(b.label) && b.url).map((b, i) => <SmartLink key={i} href={bookingHref(b.url)} className={i === 0 ? s.white : s.outline}>{bi(b.label)}</SmartLink>)}
+                {(p.buttons ?? []).filter((b) => bi(b.label) && b.url).map((b, i) => <SmartLink key={i} href={bookingLink(b.url, bi(b.label))} className={i === 0 ? s.white : s.outline}>{bi(b.label)}</SmartLink>)}
                 {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={s.outline}><Phone size={15} aria-hidden /> {bi(p.whatsappLabel) || "WhatsApp"}</a>}
               </div>
             </div>

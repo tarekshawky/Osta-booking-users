@@ -10,6 +10,7 @@ import { fetchSite } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/siteUrl";
 import { GlobalCode } from "@/components/CodeInjection";
+import { RememberPage } from "@/components/RememberPage";
 import { BAR_COLOR, THEME_COOKIE, themeFrom } from "@/lib/theme";
 
 const geistSans = Geist({
@@ -72,6 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <AuthProvider>{children}</AuthProvider>
             <ConsentManager />
             <GlobalCode />
+            <RememberPage />
           </LanguageProvider>
         </SiteProvider>
       </body>

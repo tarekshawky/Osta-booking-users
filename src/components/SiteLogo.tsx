@@ -5,12 +5,14 @@ import { useSite } from "@/lib/site-context";
 import { useLanguage } from "@/lib/language-context";
 
 // The admin-uploaded logo if there is one, otherwise the built-in OSTA wordmark.
-export function SiteLogo({ size = "md" }: { size?: "sm" | "md" | "lg" | "xl" }) {
+export function SiteLogo({ size = "md" }: { size?: "sm" | "md" | "lg" | "xl" | "nav" }) {
   const { settings } = useSite();
   const { lang } = useLanguage();
-  if (!settings.logoUrl) return <Logo size={size === "xl" ? "lg" : size} />;
-  // xl is 10rem tall from tablet width up; phones get a smaller one so the sticky header doesn't fill the screen.
-  const h = { sm: "h-6", md: "h-8", lg: "h-12", xl: "h-20 md:h-[10rem]" }[size];
+  if (!settings.logoUrl) return <Logo size={size === "xl" || size === "nav" ? "lg" : size} />;
+  // xl is 10rem tall from tablet width up; phones get a smaller one so the sticky header doesn't fill the screen. "nav" is the
+  // header's: on computer screens it is smaller, and pulled into the empty space the picture has above and below the lettering,
+  // so the bar stays slim and the page below it gets the room.
+  const h = { sm: "h-6", md: "h-8", lg: "h-12", xl: "h-20 md:h-[10rem]", nav: "h-20 md:h-[10rem] lg:h-[6.5rem] lg:-my-3" }[size];
   // Media-library logos come in several widths; the logo is at most 160px tall (320px on high-density screens), so ask for the small ones.
   const lib = /\/api\/media\/[^/?]+$/.test(settings.logoUrl);
   const src = lib ? `${settings.logoUrl}?w=480` : settings.logoUrl;

@@ -37,7 +37,7 @@ describe("new blocks render", () => {
   it("every block renders in English with the right content and links", () => {
     for (const b of blocks) { const html = render("en", [b]); expect(html.length, b.type).toBeGreaterThan(40); }
     const html = render("en", blocks);
-    expect(html).toContain("Sale now"); expect(html).toContain("AC Cleaning"); expect(html).toContain("/pricing?service=ac-clean");
+    expect(html).toContain("Sale now"); expect(html).toContain("AC Cleaning"); expect(html).toContain("/book?service=ac-clean");
     expect(html).toContain("tel:+971501234567"); expect(html).toContain("https://wa.me/971501234567"); expect(html).toContain("/contact"); expect(html).toContain("/cust");
     expect(html).toContain("AED 150"); expect(html).toContain("$99"); expect(html).toContain("SAR"); expect(html).toContain("line-through");
   });

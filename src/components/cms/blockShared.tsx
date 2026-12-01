@@ -1,5 +1,6 @@
 "use client";
 
+import { bookingLink } from "@/lib/quickBooking";
 import Link from "next/link";
 import { RichHtml, RichInline, isRichText } from "@/components/cms/RichInline";
 import { useLanguage } from "@/lib/language-context";
@@ -16,7 +17,7 @@ export function imgProps(url: string, sizes: string) {
 }
 
 export function SmartLink({ href, className, style, children }: { href: string; className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
-  if (href.startsWith("/")) return <Link href={href} className={className} style={style}>{children}</Link>;
+  if (href.startsWith("/")) return <Link href={bookingLink(href, typeof children === "string" ? children : "")} className={className} style={style}>{children}</Link>;
   return (
     <a href={href} className={className} style={style} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {children}

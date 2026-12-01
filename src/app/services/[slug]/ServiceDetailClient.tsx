@@ -46,7 +46,7 @@ export function ServiceDetailClient({ service, blockData }: { service: ServiceDe
 
       <section className="mx-auto w-full max-w-3xl px-5 pb-14">
         <Link
-          href="/pricing"
+          href={`/book?service=${encodeURIComponent(service.slug)}`}
           className="osta-btn-primary mt-8 block rounded-xl px-6 py-3.5 text-center text-sm font-semibold text-white"
         >
           {t("services.bookThisService")}

@@ -123,7 +123,7 @@ export function BlogDetailClient({ post, blockData, services = [] }: { post: Blo
 
       <section className="mx-auto w-full max-w-2xl px-5 pb-14">
         <Link
-          href="/pricing"
+          href="/book"
           className="osta-btn-primary mt-8 block rounded-xl px-6 py-3.5 text-center text-sm font-semibold text-white"
         >
           {t("home.bookService")}

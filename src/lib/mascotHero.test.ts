@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MaintenancePackage, ServiceSummary } from "./api";
 import type { PublicBranch } from "./locations";
-import { bookingHref, headingLines, pickPlan, pickReviews, pickService, planSentence, whatsappHref } from "./mascotHero";
+import { headingLines, pickPlan, pickReviews, pickService, planSentence, whatsappHref } from "./mascotHero";
 
 const pkg = (o: Partial<MaintenancePackage>) => ({ id: "g", nameEn: "Gold Package", nameAr: "الباقة الذهبية", descriptionEn: "", descriptionAr: "", suitableEn: "up to 5 AC units", suitableAr: "", price: 1499, maxAcUnits: 6, badgeEn: "", badgeAr: "", highlighted: false, lines: Array.from({ length: 11 }, (_, i) => ({ serviceId: `s${i}`, quantityEn: "", quantityAr: "" })), ...o }) as MaintenancePackage;
 const svc = (slug: string, priceFrom: number | null) => ({ slug, nameEn: slug, nameAr: slug, shortDescriptionEn: "", shortDescriptionAr: "", iconName: null, coverImageUrl: null, priceFrom, priceNote: null }) as ServiceSummary;
@@ -40,8 +40,7 @@ describe("service card and reviews", () => {
 
 describe("text and links", () => {
   it("breaks the heading at new lines", () => expect(headingLines("Expert AC repair\n& home care\n")).toEqual(["Expert AC repair", "& home care"]));
-  it("sends every Book button to the price calculator and builds the WhatsApp link from the site number", () => {
-    expect([bookingHref("/orders/new"), bookingHref("/pricing")]).toEqual(["/pricing", "/pricing"]);
+  it("builds the WhatsApp link from the site number", () => {
     expect(whatsappHref("+971 56 867 6036", "Hi")).toBe("https://wa.me/971568676036?text=Hi");
     expect(whatsappHref("", "Hi")).toBe("");
   });

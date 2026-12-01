@@ -1,5 +1,6 @@
 "use client";
 
+import { bookServiceLink } from "@/lib/quickBooking";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -46,7 +47,7 @@ export function CatalogBrowser({ categories, heading, subtitle }: { categories: 
   const goBook = (extraSlug?: string) => {
     const slugs = [...basket.map((b) => b.slug)];
     if (extraSlug && !slugs.includes(extraSlug)) slugs.push(extraSlug);
-    router.push(`/pricing?services=${slugs.map(encodeURIComponent).join(",")}`);
+    router.push(bookServiceLink(slugs));
   };
   const needle = q.trim().toLowerCase();
 

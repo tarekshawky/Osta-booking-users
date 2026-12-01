@@ -18,7 +18,7 @@ type Method = "email" | "mobile";
 export default function LoginPage() {
   const router = useRouter();
   const { token, loading, login } = useAuth();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const [method, setMethod] = useState<Method>("email");
   const [email, setEmail] = useState("");
@@ -118,8 +118,7 @@ export default function LoginPage() {
         <SubmitButton busy={busy} label={t("auth.login")} busyLabel={t("auth.loggingIn")} />
 
         <p className="text-center text-sm text-text-muted">
-          {t("auth.noAccount")}{" "}
-          <Link href="/signup" className="auth-link">{t("auth.createAccount")}</Link>
+          <Link href="/book" className="auth-link">{lang === "ar" ? "احجز من غير حساب" : "Book without an account"}</Link>
         </p>
       </form>
     </AuthShell>

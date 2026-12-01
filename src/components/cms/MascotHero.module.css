@@ -101,7 +101,7 @@
 
 /* ---------- desktop: the designed scene ---------- */
 @media (min-width: 1024px) {
-  .stage { --u: calc(var(--h) / 740); --h: clamp(560px, calc(100svh - 100px), 740px); display: block; height: var(--h); padding: 0; }
+  .stage { --u: calc(var(--h) / 740); --h: clamp(520px, calc(100svh - 120px), 650px); display: block; height: var(--h); padding: 0; }
 
   .intro { position: absolute; inset-inline-start: 4.2%; top: calc(12 * var(--u)); max-width: 56%; }
   .heading { font-size: clamp(46px, min(4.86vw, calc(70 * var(--u))), 70px); line-height: 1.04; }
@@ -140,7 +140,7 @@
 
 /* A short screen: the buttons move under the heading, so they are on screen without scrolling. */
 @media (min-width: 1024px) and (max-height: 800px) {
-  .stage { --h: clamp(540px, calc(100svh - 100px), 640px); }
+  .stage { --h: clamp(500px, calc(100svh - 120px), 600px); }
   .topActions { display: flex; margin-top: calc(18 * var(--u)); }
   .panelActions { display: none; }
   .pillStart { top: calc(278 * var(--u)); }
