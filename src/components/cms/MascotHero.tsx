@@ -74,8 +74,16 @@ export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }
             <h1 className={s.heading}>
               {lines.map((line, i) => (
                 <span key={i} className={s.line}>
-                  {line}
-                  {i === 0 && chips.map((c, n) => <span key={n} className={`${s.chip} ${n === chips.length - 1 && chips.length > 1 ? s.chipSolid : ""}`} aria-hidden><DynamicIcon name={c.icon} size={22} /></span>)}
+                  {i === 0 && chips.length > 0 ? (
+                    // The last word and the icons wrap together, so an icon is never left alone on a narrow screen.
+                    <>
+                      {line.slice(0, line.lastIndexOf(" ") + 1)}
+                      <span className={s.keep}>
+                        {line.slice(line.lastIndexOf(" ") + 1)}
+                        {chips.map((c, n) => <span key={n} className={`${s.chip} ${n === chips.length - 1 && chips.length > 1 ? s.chipSolid : ""}`} aria-hidden><DynamicIcon name={c.icon} size={22} /></span>)}
+                      </span>
+                    </>
+                  ) : line}
                   {i < lines.length - 1 ? " " : ""}
                 </span>
               ))}
