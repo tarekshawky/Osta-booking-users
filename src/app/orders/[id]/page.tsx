@@ -138,7 +138,8 @@ export default function OrderDetailPage() {
               label={t("orderDetail.amount")}
               value={order.priceAgreed === "No" ? t("orderDetail.notYetAgreed") : `${t("common.aed")} ${order.priceAgreed}`}
             />
-            {order.team?.name && <Row icon={Users} label={t("orderDetail.team")} value={order.team.name} />}
+            {/* A booked time puts the order on a team's calendar straight away; the customer is told which team only once the office has taken it on. */}
+            {order.team?.name && order.status !== "Requested" && order.status !== "Cancelled" && <Row icon={Users} label={t("orderDetail.team")} value={order.team.name} />}
             {order.assignedTo?.name && (
               <Row icon={Users} label={t("orderDetail.assignedTo")} value={order.assignedTo.name} />
             )}
