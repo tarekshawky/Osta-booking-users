@@ -69,10 +69,11 @@ export const DEFAULT_SITE: SiteData = {
   integrations: null,
 };
 
-// Cached ~3s (so admin edits show up almost at once even without the revalidate ping); the admin also pings /api/revalidate. Always resolves: falls back to DEFAULT_SITE.
+// Cached 60s so the admin is not asked again on almost every visit. The admin also pings /api/revalidate after an edit, which
+// refreshes this at once; without the ping an edit shows within a minute. Always resolves: falls back to DEFAULT_SITE.
 export async function fetchSite(): Promise<SiteData> {
   try {
-    const res = await fetch(`${API_BASE}/cms/site`, { next: { revalidate: 3, tags: ["site"] } });
+    const res = await fetch(`${API_BASE}/cms/site`, { next: { revalidate: 60, tags: ["site"] } });
     if (!res.ok) return DEFAULT_SITE;
     const data = (await res.json())?.data as SiteData | null;
     if (!data?.settings) return DEFAULT_SITE;

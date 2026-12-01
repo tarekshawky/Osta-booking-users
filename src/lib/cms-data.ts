@@ -12,6 +12,8 @@ export type BlockData = { services: ServiceSummary[]; posts: BlogSummary[]; sect
 // Loads only the data the page's blocks actually need, and never lets a briefly unavailable API break the page.
 export async function loadBlockData(blocks: CmsBlock[]): Promise<BlockData> {
   const has = (t: CmsBlock["type"]) => blocks.some((b) => b.type === t && !b.hidden);
+  // Homepage design sections each need different data.
+  const home = (...kinds: string[]) => blocks.some((b) => b.type === "homeSection" && !b.hidden && kinds.includes(String(b.props.kind)));
   // The biggest "Open jobs" block decides how many jobs to fetch (and the type when all such blocks agree).
   const jobBlocks = blocks.filter((b) => b.type === "jobsList" && !b.hidden);
   const jobLimit = Math.max(0, ...jobBlocks.map((b) => Number(b.props.limit) || 6));
@@ -19,17 +21,18 @@ export async function loadBlockData(blocks: CmsBlock[]): Promise<BlockData> {
   // A Services grid set to "All services from the Service Catalogue" needs the catalogue.
   const wantsCatalog = blocks.some((b) => !b.hidden && ((b.type === "servicesGrid" && b.props.source === "catalogue") || b.type === "serviceCatalog" || (b.type === "showcase" && b.props.source === "catalogue")));
   const [services, posts, sections, pricing, jobs, catalog, locations] = await Promise.all([
-    has("servicesGrid") ? api.services().catch(() => [] as ServiceSummary[]) : Promise.resolve([] as ServiceSummary[]),
-    has("blogPreview") ? api.blogPosts({ pageSize: 12 }).then((r) => slimPosts(r.data)).catch(() => [] as BlogSummary[]) : Promise.resolve([] as BlogSummary[]),
+    has("servicesGrid") || has("mascotHero") || home("services") ? api.services().catch(() => [] as ServiceSummary[]) : Promise.resolve([] as ServiceSummary[]),
+    has("blogPreview") || home("guides") ? api.blogPosts({ pageSize: 12 }).then((r) => slimPosts(r.data)).catch(() => [] as BlogSummary[]) : Promise.resolve([] as BlogSummary[]),
     has("homeSections") ? api.homeSections().catch(() => [] as HomeSection[]) : Promise.resolve([] as HomeSection[]),
     has("bookingCalculator") ? api.pricingConfig().catch(() => null) : Promise.resolve(null),
     jobBlocks.length ? api.openJobs({ limit: Math.min(24, jobLimit), type: jobTypes.size === 1 ? [...jobTypes][0] : "all" }).catch(() => ({ listUrl: "", items: [] }) as OpenJobs) : Promise.resolve({ listUrl: "", items: [] } as OpenJobs),
     wantsCatalog ? api.catalog().then((r) => r.categories).catch(() => [] as CatalogCategory[]) : Promise.resolve([] as CatalogCategory[]),
-    has("locations") ? fetchLocations() : Promise.resolve([] as PublicBranch[]),
+    has("locations") || has("mascotHero") || home("why", "areas") ? fetchLocations() : Promise.resolve([] as PublicBranch[]),
   ]);
   // The maintenance packages block draws the packages, prices, table and terms the admin keeps up to date.
   // Each block names its set of packages (its group key; empty = the original home packages); every set is fetched once.
-  const groups = [...new Set(blocks.filter((b) => b.type === "maintenancePackages" && !b.hidden).map((b) => String(b.props.group ?? "")))];
+  // The mascot hero features one of the home packages (the set with no group key).
+  const groups = [...new Set([...blocks.filter((b) => b.type === "maintenancePackages" && !b.hidden).map((b) => String(b.props.group ?? "")), ...(has("mascotHero") || home("plans") ? [""] : [])])];
   const maintenance: Record<string, MaintenanceData | null> = {};
   await Promise.all(groups.map(async (g) => { maintenance[g] = await api.maintenancePackages(g).catch(() => null); }));
   // The AC installation calculator block draws the price list the administrator keeps up to date.

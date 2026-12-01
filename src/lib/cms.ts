@@ -7,7 +7,7 @@ export type CmsBlock = {
   id: string;
   type: "hero" | "servicesGrid" | "richText" | "imageText" | "image" | "columns" | "faq" | "stats" | "cta" | "form" | "blogPreview" | "jobsList" | "subPages" | "serviceCatalog" | "homeSections" | "contactCards" | "bookingCalculator" | "weather" | "aiServiceFinder" | "servicesAssistant" | "locations"
     | "heading" | "list" | "quote" | "announcement" | "gallery" | "slider" | "bgSection" | "showcase" | "cardsGrid" | "benefits" | "pricing" | "comparison" | "beforeAfter" | "promo" | "ctaButtons" | "contactBanner"
-    | "divider" | "steps" | "testimonials" | "logos" | "team" | "video" | "googleReviews" | "maintenancePackages" | "ductedCalculator" | "ductQuoteCalculator" | "splitQuoteCalculator" | "imagePro";
+    | "mascotHero" | "homeSection" | "divider" | "steps" | "testimonials" | "logos" | "team" | "video" | "googleReviews" | "maintenancePackages" | "ductedCalculator" | "ductQuoteCalculator" | "splitQuoteCalculator" | "imagePro";
   props: Record<string, unknown>;
   hidden: boolean;
   visibility: { desktop: boolean; mobile: boolean; tablet?: boolean };
@@ -40,11 +40,11 @@ export type CmsPage = {
 
 export type CmsLookup = { page: CmsPage } | { redirect: string } | null;
 
-// Server-side fetch of a published page. Cached ~3s, the same window as the header/footer data, so a menu link and the
-// page it points to appear and disappear together (the admin also pings /api/revalidate on publish).
+// Server-side fetch of a published page. Cached 60s with the same "site" tag as the header/footer data, so one ping from
+// the admin refreshes both and a menu link and the page it points to appear and disappear together.
 export async function fetchPublishedPage(slug: string): Promise<CmsLookup> {
   try {
-    const res = await fetch(`${API_BASE}/cms/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 3 } });
+    const res = await fetch(`${API_BASE}/cms/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 60, tags: ["site"] } });
     if (!res.ok) return null;
     const json = await res.json();
     if (json?.data?.notFound) return null;
@@ -58,7 +58,7 @@ export async function fetchPublishedPage(slug: string): Promise<CmsLookup> {
 // The editable homepage, once the owner has published it. null (404) means "keep using the built-in homepage".
 export async function fetchHomepage(): Promise<CmsPage | null> {
   try {
-    const res = await fetch(`${API_BASE}/cms/home`, { next: { revalidate: 3 } });
+    const res = await fetch(`${API_BASE}/cms/home`, { next: { revalidate: 60, tags: ["site"] } });
     if (!res.ok) return null;
     const data = (await res.json())?.data;
     return data && !data.notFound ? (data as CmsPage) : null;

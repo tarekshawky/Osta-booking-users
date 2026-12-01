@@ -27,6 +27,8 @@ import { DuctedCalculatorBlock } from "@/components/cms/DuctedCalculator";
 import { DuctQuoteCalculatorBlock } from "@/components/cms/DuctCalculator";
 import { SplitQuoteCalculatorBlock } from "@/components/cms/SplitCalculator";
 import { ImageProBlock } from "@/components/cms/ImagePro";
+import { MascotHero } from "@/components/cms/MascotHero";
+import { HomeSection } from "@/components/cms/HomeSection";
 import { blockJs, scopedCss } from "@/lib/blockCode";
 import {
   AnnouncementBlock, BeforeAfterBlock, BenefitsBlock, BgSectionBlock, CardsGridBlock, ComparisonBlock, ContactBannerBlock, CtaButtonsBlock, GalleryBlock, HeadingBlock,
@@ -770,6 +772,8 @@ function Block({ block, data }: { block: CmsBlock; data: BlockData }) {
   const p = block.props;
   switch (block.type) {
     case "hero": return <Hero p={p} />;
+    case "mascotHero": return <MascotHero block={block} data={data} />;
+    case "homeSection": return <HomeSection block={block} data={data} />;
     case "servicesGrid": return <ServicesGrid p={p} services={data.services} catalog={data.catalog} />;
     case "richText": return <RichText p={p} />;
     case "imageText": return <ImageText p={p} />;
