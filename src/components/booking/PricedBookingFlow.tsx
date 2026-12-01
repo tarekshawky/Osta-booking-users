@@ -14,9 +14,10 @@ import { track } from "@/lib/analytics";
 import { priceQuote, QuoteError, type Quote } from "@/lib/priceQuote";
 import { ExtraServices } from "@/components/booking/ExtraServices";
 import { ServicePicker } from "@/components/booking/ServicePicker";
+import { SlotPicker, type SlotChoice } from "@/components/booking/SlotPicker";
 import { bookingFee, extraQuote, fromPrice, hasOptions, isInspection, type ExtraLine, optionNote, optionQuestion, optionsIn, isSingleUnit, PriceDisclaimer, PriceLines, ruleInputs, typeText, workFils, ServiceNoteBox, serviceNote, unitPriceFor } from "@/components/booking/shared";
 import { loadDraft, clearDraft } from "@/lib/bookingDraft";
-import { availableTimes, localDateStr, withinHours } from "@/lib/slots";
+import { availableTimes, localDateStr, msUntil, typeAllows, withinHours } from "@/lib/slots";
 
 const BASE_STEPS = ["emirate", "service", "type", "details", "when", "contact", "review"] as const;
 type StepKey = (typeof BASE_STEPS)[number] | "option";
@@ -63,9 +64,19 @@ export function PricedBookingFlow({ config }: { config: PricingConfig }) {
     }),
   );
   const [openedAt] = useState(() => Date.now()); // "today" for the earliest bookable date
-  const [dateStr, setDateStr] = useState("");
+  const [dateStr, setDateStr] = useState(""); // the plain date and time fields
   const [timeStr, setTimeStr] = useState("");
-  const scheduledAt = dateStr && timeStr ? `${dateStr}T${timeStr}` : "";
+  // The booking calendar. What it answered, and the time held, both belong to one set of choices (emirate, services, quantities, booking type):
+  // `slotKey` below. Anything answered or held for other choices does not count.
+  const slotKey = JSON.stringify([regionId, typeId, serviceId, qty, extra.map((l) => [l.serviceId, l.qty])]);
+  const [calendar, setCalendar] = useState<{ key: string; managed: boolean } | null>(null);
+  const [picked, setPicked] = useState<{ key: string; choice: SlotChoice } | null>(null);
+  if (picked && picked.key !== slotKey) setPicked(null);
+  // null while the calendar has not answered, true when a team of the calendar covers these choices (the customer picks from real times and the
+  // chosen time is held for them), false when the plain date and time fields are used as before.
+  const managed = calendar && calendar.key === slotKey ? calendar.managed : null;
+  const slot = picked && picked.key === slotKey ? picked.choice : null;
+  const scheduledAt = managed ? (slot ? `${slot.dateStr}T${slot.timeStr}` : "") : dateStr && timeStr ? `${dateStr}T${timeStr}` : "";
   const [locationUrl, setLocationUrl] = useState("");
   const [customerLanguage, setCustomerLanguage] = useState(ar ? "Arabic" : "English");
   const [notes, setNotes] = useState("");
@@ -96,6 +107,37 @@ export function PricedBookingFlow({ config }: { config: PricingConfig }) {
   const opts = service ? optionsIn(service, regionId) : [];
   const option = opts.find((o) => o.id === optionId);
   const steps = stepsFor(service);
+
+  // The services of this visit, as the calendar needs them (a visit's length is the sum of its services').
+  const slotLines = useMemo(
+    () => (serviceId ? [{ serviceId, quantity: qty }, ...extra.map((l) => ({ serviceId: l.serviceId, quantity: isInspection(config.services.find((x) => x.id === l.serviceId)!) ? 1 : l.qty }))] : []),
+    [config.services, serviceId, qty, extra],
+  );
+  // The time this browser is holding on the server, and the choices it was held for.
+  const held = useRef<{ holdKey: string; key: string } | null>(null);
+  const chooseSlot = (choice: SlotChoice | null) => {
+    setPicked(choice ? { key: slotKey, choice } : null);
+    if (choice) held.current = { holdKey: choice.hold.holdKey, key: slotKey };
+    setError(null);
+  };
+  // Changing the emirate, a service, a quantity or the booking type changes what the held time was for: let it go.
+  useEffect(() => {
+    const h = held.current;
+    if (!h || h.key === slotKey) return;
+    held.current = null;
+    if (token) void api.releaseSlotHold(token, h.holdKey).catch(() => {});
+  }, [slotKey, token]);
+  // A held time lasts a few minutes: when it runs out, send the customer back to choose again.
+  useEffect(() => {
+    if (!picked) return;
+    const timer = setTimeout(() => {
+      setPicked(null);
+      setStep(steps.indexOf("when"));
+      setError(t("booking.slotExpired"));
+    }, msUntil(picked.choice.hold.expiresAt));
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked]);
   const availableAddOns = service ? service.addOns.filter((a) => a.prices.some((p) => p.regionId === regionId)) : [];
 
   const { quote, quoteError } = useMemo((): { quote: Quote | null; quoteError: boolean } => {
@@ -134,6 +176,9 @@ export function PricedBookingFlow({ config }: { config: PricingConfig }) {
   const grandTotalFils = (quote?.totalFils ?? 0) + extraQuotes.reduce((n, q) => n + (q?.totalFils ?? 0), 0);
 
   function slotProblem(): string | null {
+    // With the booking calendar the available times (and the held one) decide; the service hours below are for the plain fields.
+    if (managed === null) return t("booking.pickASlot");
+    if (managed) return slot && typeAllows(slot.dateStr, slot.timeStr, type, new Date()) ? null : t("booking.pickASlot");
     if (!scheduledAt || !type) return t("booking.pastDate");
     const when = new Date(scheduledAt);
     if (isNaN(+when) || when <= new Date()) return t("booking.pastDate");
@@ -208,6 +253,7 @@ export function PricedBookingFlow({ config }: { config: PricingConfig }) {
         optionId: optionId || undefined,
         extraServices: extra.length ? extra.map((l) => ({ serviceId: l.serviceId, quantity: isInspection(config.services.find((x) => x.id === l.serviceId)!) ? 1 : l.qty, optionId: l.optionId })) : undefined,
         scheduledAt: scheduledAt || undefined,
+        holdKey: managed && slot ? slot.hold.holdKey : undefined,
         locationUrl: locationUrl.trim(),
         customerLanguage,
         notes: notes.trim() || undefined,
@@ -235,6 +281,13 @@ export function PricedBookingFlow({ config }: { config: PricingConfig }) {
       setTimeout(() => router.replace(extra.length ? "/orders" : `/orders/${order.id}`), 1200);
     } catch (err) {
       whatsappTab?.close();
+      // The held time ran out or no longer matches the booking: choose it again.
+      if (err instanceof ApiError && (err.code === "hold_expired" || err.code === "hold_mismatch" || err.code === "slot_taken")) {
+        chooseSlot(null);
+        setStep(steps.indexOf("when"));
+        setError(err.code === "hold_mismatch" ? t("booking.slotChanged") : err.code === "slot_taken" ? t("booking.slotTaken") : t("booking.slotExpired"));
+        return;
+      }
       setError(err instanceof ApiError ? err.message : t("newOrder.genericError"));
     } finally {
       setBusy(false);
@@ -402,35 +455,49 @@ export function PricedBookingFlow({ config }: { config: PricingConfig }) {
         {stepKey === "when" && (
           <>
             <h2 className="text-base font-semibold text-text">{t("booking.whenTitle")}</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-text-muted">{t("booking.date")}</span>
-                <input
-                  type="date"
-                  min={localDateStr(new Date(openedAt + (type && !type.sameDayAllowed ? 86_400_000 : 0)))}
-                  value={dateStr}
-                  onChange={(e) => { setDateStr(e.target.value); setTimeStr(""); setError(null); }}
-                  className="osta-input rounded-xl px-3 py-3 text-sm"
-                />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-text-muted">{t("booking.time")}</span>
-                <select
-                  value={timeStr}
-                  disabled={!dateStr}
-                  onChange={(e) => { setTimeStr(e.target.value); setError(null); }}
-                  className="osta-input rounded-xl px-3 py-3 text-sm disabled:opacity-60"
-                >
-                  <option value="">{dateStr ? t("booking.pickTime") : t("booking.pickDateFirst")}</option>
-                  {dateStr && availableTimes(dateStr, type?.hoursStart, type?.hoursEnd).map((hhmm) => <option key={hhmm} value={hhmm}>{hhmm}</option>)}
-                </select>
-              </label>
-            </div>
-            {dateStr && availableTimes(dateStr, type?.hoursStart, type?.hoursEnd).length === 0 && <p className="text-xs text-amber-200">{t("booking.noTimesLeft")}</p>}
-            {type?.hoursStart && type.hoursEnd && (
-              <p className="text-xs text-text-muted">{t("booking.hours")}: {type.hoursStart}–{type.hoursEnd}</p>
-            )}
-            <p className="rounded-xl border border-card-border p-3 text-xs text-text-muted">{t("booking.slotNote")}</p>
+            <SlotPicker
+              token={token}
+              regionId={regionId}
+              lines={slotLines}
+              type={type}
+              value={slot}
+              onChange={chooseSlot}
+              onManaged={(isManaged) => setCalendar({ key: slotKey, managed: isManaged })}
+              onNotice={setError}
+              fallback={
+                <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-xs font-medium text-text-muted">{t("booking.date")}</span>
+                    <input
+                      type="date"
+                      min={localDateStr(new Date(openedAt + (type && !type.sameDayAllowed ? 86_400_000 : 0)))}
+                      value={dateStr}
+                      onChange={(e) => { setDateStr(e.target.value); setTimeStr(""); setError(null); }}
+                      className="osta-input rounded-xl px-3 py-3 text-sm"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1.5">
+                    <span className="text-xs font-medium text-text-muted">{t("booking.time")}</span>
+                    <select
+                      value={timeStr}
+                      disabled={!dateStr}
+                      onChange={(e) => { setTimeStr(e.target.value); setError(null); }}
+                      className="osta-input rounded-xl px-3 py-3 text-sm disabled:opacity-60"
+                    >
+                      <option value="">{dateStr ? t("booking.pickTime") : t("booking.pickDateFirst")}</option>
+                      {dateStr && availableTimes(dateStr, type?.hoursStart, type?.hoursEnd).map((hhmm) => <option key={hhmm} value={hhmm}>{hhmm}</option>)}
+                    </select>
+                  </label>
+                </div>
+                {dateStr && availableTimes(dateStr, type?.hoursStart, type?.hoursEnd).length === 0 && <p className="text-xs text-amber-200">{t("booking.noTimesLeft")}</p>}
+                {type?.hoursStart && type.hoursEnd && (
+                  <p className="text-xs text-text-muted">{t("booking.hours")}: {type.hoursStart}–{type.hoursEnd}</p>
+                )}
+                <p className="rounded-xl border border-card-border p-3 text-xs text-text-muted">{t("booking.slotNote")}</p>
+                </div>
+              }
+            />
           </>
         )}
 

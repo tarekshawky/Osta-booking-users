@@ -200,7 +200,17 @@ export type PricedOrderBody = {
   extraServices?: { serviceId: string; quantity: number; optionId?: string; addOnIds?: string[] }[];
   consent: true;
   idempotencyKey: string;
+  // The time the customer chose on the calendar (see api.createHold): the server takes the visit time from it.
+  holdKey?: string;
 };
+
+// Bookable times. Only times: the team that will do the visit is never shown. When `managed` is false the website uses its plain date and time fields.
+export type SlotDay = { day: string; closed: string | null; slots: { time: string; ok: boolean }[] };
+export type SlotAvailability =
+  | { managed: false }
+  | { managed: true; durationMin: number; stepMinutes: number; holdMinutes: number; days: SlotDay[]; first: { day: string; time: string } | null };
+export type SlotHold = { holdKey: string; expiresAt: string; scheduledAt: string; durationMin: number };
+export type SlotLine = { serviceId: string; quantity: number };
 
 // The Service Catalogue for the Services page: each category with its services, the page that describes each one (when published)
 // and the booking service its Book button opens.
@@ -594,6 +604,18 @@ export const api = {
 
   createPricedOrder: (token: string, body: PricedOrderBody) =>
     apiFetch<Order & { totalFils: number; extraOrders?: Order[] }>("/orders", { method: "POST", body, token }),
+
+  // With the customer's token the admin shows the time they are holding as still theirs, so they can move it.
+  slotAvailability: (params: { regionId: string; lines: SlotLine[]; from?: string; days?: number }, token?: string | null) => {
+    const qs = new URLSearchParams({ regionId: params.regionId, lines: params.lines.map((l) => `${l.serviceId}:${l.quantity}`).join(",") });
+    if (params.from) qs.set("from", params.from);
+    if (params.days) qs.set("days", String(params.days));
+    return apiFetch<SlotAvailability>(`/calendar/availability?${qs}`, { token, fresh: true });
+  },
+  createSlotHold: (token: string, body: { regionId: string; lines: SlotLine[]; scheduledAt: string }) =>
+    apiFetch<SlotHold>("/calendar/holds", { method: "POST", body, token }),
+  releaseSlotHold: (token: string, holdKey: string) =>
+    apiFetch<{ released: boolean }>("/calendar/holds/release", { method: "POST", body: { holdKey }, token }),
 
   createOrder: (
     token: string,

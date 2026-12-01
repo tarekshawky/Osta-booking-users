@@ -39,3 +39,26 @@ export function availableTimes(date: string, start: string | null | undefined, e
   if (!date || date !== localDateStr(now)) return all;
   return all.filter((hhmm) => new Date(`${date}T${hhmm}`).getTime() > now.getTime());
 }
+
+// ---- the booking calendar ----
+
+// The calendar's days and times are UAE time (UTC+4, no daylight saving), wherever the customer is.
+export const uaeDay = (now: Date): string => new Date(now.getTime() + 4 * 3_600_000).toISOString().slice(0, 10);
+
+export type TypeRules = { sameDayAllowed: boolean; hoursStart?: string | null; hoursEnd?: string | null } | undefined;
+
+// The calendar knows the teams, not the booking types: a type's own rules (service hours, no same-day booking) are applied here,
+// the same two rules the plain date and time fields apply.
+export function typeAllows(day: string, time: string, type: TypeRules, now: Date): boolean {
+  if (!type) return true;
+  if (!type.sameDayAllowed && day === uaeDay(now)) return false;
+  return withinHours(time, type.hoursStart, type.hoursEnd);
+}
+
+export function applyTypeRules<D extends { day: string; slots: { time: string; ok: boolean }[] }>(days: D[], type: TypeRules, now: Date): D[] {
+  return days.map((d) => ({ ...d, slots: d.slots.map((s) => ({ ...s, ok: s.ok && typeAllows(d.day, s.time, type, now) })) }));
+}
+
+// How long until a moment, on this device's clock. For timers and click handlers, never while drawing.
+export const msUntil = (iso: string): number => Math.max(0, new Date(iso).getTime() - Date.now());
+export const minutesFromNow = (minutes: number): string => new Date(Date.now() + minutes * 60_000).toISOString();

@@ -50,6 +50,7 @@ export default function OrderDetailPage() {
       day: "2-digit",
       month: "short",
       year: "numeric",
+      timeZone: "Asia/Dubai", // visits are booked and shown in UAE time, wherever this device is
     });
   }
 
@@ -58,6 +59,7 @@ export default function OrderDetailPage() {
     return new Date(iso).toLocaleTimeString(lang === "ar" ? "ar-AE" : "en-AE", {
       hour: "2-digit",
       minute: "2-digit",
+      timeZone: "Asia/Dubai",
     });
   }
 
