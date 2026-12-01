@@ -16,5 +16,5 @@ export function SiteLogo({ size = "md" }: { size?: "sm" | "md" | "lg" | "xl" }) 
   const src = lib ? `${settings.logoUrl}?w=480` : settings.logoUrl;
   const srcSet = lib ? `${settings.logoUrl}?w=480 480w, ${settings.logoUrl}?w=960 960w` : undefined;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} srcSet={srcSet} sizes={lib ? "160px" : undefined} alt={lang === "ar" ? settings.siteNameAr : settings.siteNameEn} width={160} height={160} className={`${h} w-auto max-w-[60vw] object-contain`} />;
+  return <img src={src} srcSet={srcSet} sizes={lib ? "160px" : undefined} alt={lang === "ar" ? settings.siteNameAr : settings.siteNameEn} width={160} height={160} className={`osta-site-logo ${h} w-auto max-w-[60vw] object-contain`} />;
 }

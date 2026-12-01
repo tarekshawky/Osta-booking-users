@@ -61,7 +61,7 @@ function ResetForm() {
       <div className="auth-glass flex flex-col items-center gap-4 p-7 text-center" role="status">
         <span className="auth-icon !h-14 !w-14"><CheckCircle2 size={28} aria-hidden /></span>
         <h1 className="text-2xl font-extrabold">{t("auth.resetDoneTitle")}</h1>
-        <p className="text-sm text-[#b9c9e4]">{t("auth.resetDoneText")}</p>
+        <p className="text-sm text-(--auth-label)">{t("auth.resetDoneText")}</p>
         <Link href="/login" className="auth-btn text-base">{t("auth.login")}</Link>
       </div>
     );
@@ -70,7 +70,7 @@ function ResetForm() {
     <>
       <div className="mb-6 text-center">
         <h1 className="text-3xl font-extrabold tracking-tight">{t("auth.resetTitle")}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#91a5c7]">{t("auth.resetSub")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">{t("auth.resetSub")}</p>
       </div>
       <form onSubmit={submit} noValidate className="auth-glass flex flex-col gap-4 p-5 sm:p-7">
         <Field label={t("auth.newPassword")} htmlFor="rp-password" error={errors.password ? t(errors.password) : null}>

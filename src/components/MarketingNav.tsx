@@ -7,6 +7,7 @@ import { isActivePath } from "@/lib/nav";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { SiteLogo } from "./SiteLogo";
 import { LanguageToggle } from "./LanguageToggle";
+import { ThemeToggle } from "./ThemeToggle";
 import { MenuBadge } from "./MenuBadge";
 import { useAuth } from "@/lib/auth-context";
 import { useLanguage } from "@/lib/language-context";
@@ -275,6 +276,7 @@ export function MarketingNav() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 whitespace-nowrap lg:flex">
+          <ThemeToggle />
           <LanguageToggle />
           <Link href={token ? "/dashboard" : "/login"} className="whitespace-nowrap rounded-full border border-card-border px-4 py-2 text-sm font-medium text-text">
             {token ? t("nav.dashboard") : t("nav.logIn")}
@@ -284,9 +286,13 @@ export function MarketingNav() {
           )}
         </div>
 
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Menu" className="text-text lg:hidden">
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Phones: the colour switch stays in the bar itself, beside the menu button. */}
+        <div className="flex items-center gap-3 lg:hidden">
+          <ThemeToggle />
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Menu" className="text-text">
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {open && (

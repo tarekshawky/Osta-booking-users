@@ -75,7 +75,7 @@ export default function LoginPage() {
       role="tab"
       aria-selected={method === m}
       onClick={() => { setMethod(m); setErrors({}); setFormError(null); }}
-      className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${method === m ? "bg-[#087bff] text-white shadow-[0_0_18px_rgba(8,123,255,0.5)]" : "text-[#91a5c7] hover:text-white"}`}
+      className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${method === m ? "bg-[#087bff] text-white shadow-[0_0_18px_rgba(8,123,255,0.5)]" : "text-text-muted hover:text-text"}`}
     >
       {t(label)}
     </button>
@@ -85,11 +85,11 @@ export default function LoginPage() {
     <AuthShell>
       <div className="mb-6 text-center">
         <h1 className="text-3xl font-extrabold tracking-tight">{t("auth.welcome")}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#91a5c7]">{t("auth.welcomeSub")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">{t("auth.welcomeSub")}</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="auth-glass flex flex-col gap-5 p-5 sm:p-7">
-        <div role="tablist" aria-label={t("auth.loginMethod")} className="flex gap-1 rounded-xl bg-[rgba(6,19,43,0.8)] p-1">
+        <div role="tablist" aria-label={t("auth.loginMethod")} className="flex gap-1 rounded-xl bg-(--auth-track) p-1">
           {tab("email", "auth.tabEmail")}
           {tab("mobile", "auth.tabMobile")}
         </div>
@@ -117,7 +117,7 @@ export default function LoginPage() {
 
         <SubmitButton busy={busy} label={t("auth.login")} busyLabel={t("auth.loggingIn")} />
 
-        <p className="text-center text-sm text-[#91a5c7]">
+        <p className="text-center text-sm text-text-muted">
           {t("auth.noAccount")}{" "}
           <Link href="/signup" className="auth-link">{t("auth.createAccount")}</Link>
         </p>

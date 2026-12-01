@@ -49,8 +49,8 @@ export default function ForgotPasswordPage() {
         <div className="auth-glass flex flex-col items-center gap-4 p-7 text-center" role="status">
           <span className="auth-icon !h-14 !w-14"><MailCheck size={28} aria-hidden /></span>
           <h1 className="text-2xl font-extrabold">{t("auth.sentTitle")}</h1>
-          <p className="text-sm leading-relaxed text-[#b9c9e4]">{t("auth.sentText")}</p>
-          <p className="text-xs leading-relaxed text-[#7f93b8]">{t("auth.sentNote")}</p>
+          <p className="text-sm leading-relaxed text-(--auth-label)">{t("auth.sentText")}</p>
+          <p className="text-xs leading-relaxed text-text-faint">{t("auth.sentNote")}</p>
           <div className="mt-2 flex w-full flex-col gap-3">
             <Link href="/login" className="auth-btn text-base">{t("auth.backToLogin")}</Link>
             <button type="button" onClick={() => { setSent(false); setValue(""); }} className="auth-link text-sm">{t("auth.requestNewLink")}</button>
@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
         <>
           <div className="mb-6 text-center">
             <h1 className="text-3xl font-extrabold tracking-tight">{t("auth.forgotTitle")}</h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#91a5c7]">{t("auth.forgotSub")}</p>
+            <p className="mt-2 text-sm leading-relaxed text-text-muted">{t("auth.forgotSub")}</p>
           </div>
           <form onSubmit={submit} noValidate className="auth-glass flex flex-col gap-5 p-5 sm:p-7">
             <Field label={t("auth.forgotLabel")} htmlFor="fp-id" error={error ? t(error) : null}>

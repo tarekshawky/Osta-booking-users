@@ -2,7 +2,7 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const dims = { sm: "text-lg", md: "text-2xl", lg: "text-4xl" }[size];
   return (
     <span className={`font-extrabold tracking-tight ${dims}`}>
-      <span className="text-white">OS</span>
+      <span className="text-text">OS</span>
       <span className="bg-gradient-to-b from-accent-2 to-accent bg-clip-text text-transparent">TA</span>
     </span>
   );

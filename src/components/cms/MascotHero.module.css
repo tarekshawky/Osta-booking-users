@@ -10,7 +10,7 @@
   color-scheme: light; background: var(--bg); color: var(--ink); overflow: hidden;
 }
 
-.root[data-theme="dark"] {
+:global(html:not([data-theme="light"])) .root[data-theme="dark"] {
   --bg: radial-gradient(60% 55% at 12% 0%, #12296b 0%, transparent 70%), radial-gradient(45% 60% at 100% 100%, #1b1550 0%, transparent 70%), #060d24;
   --ink: #f5f8ff; --muted: #a9b8e0;
   --panel: linear-gradient(135deg, #0d1b42, #0c1838); --panel-side: linear-gradient(160deg, #132a66, #0e1d4a); --edge: #1d3270; --grid: rgba(130, 170, 255, 0.07); --line: rgba(120, 165, 255, 0.3);
@@ -20,7 +20,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .root[data-theme="system"] {
+  :global(html:not([data-theme="light"])) .root[data-theme="system"] {
     --bg: radial-gradient(60% 55% at 12% 0%, #12296b 0%, transparent 70%), radial-gradient(45% 60% at 100% 100%, #1b1550 0%, transparent 70%), #060d24;
     --ink: #f5f8ff; --muted: #a9b8e0;
     --panel: linear-gradient(135deg, #0d1b42, #0c1838); --panel-side: linear-gradient(160deg, #132a66, #0e1d4a); --edge: #1d3270; --grid: rgba(130, 170, 255, 0.07); --line: rgba(120, 165, 255, 0.3);

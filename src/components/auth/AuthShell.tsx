@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { BadgeCheck, CalendarCheck, Home, MessageCircle, ShieldCheck, Tag } from "lucide-react";
 import { SiteLogo } from "@/components/SiteLogo";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { BrandArt } from "@/components/auth/BrandArt";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
@@ -32,7 +33,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
   const wa = settings.whatsapp ? whatsappHref(settings, lang) : "";
 
   return (
-    <div className="auth-theme min-h-screen overflow-x-hidden text-white">
+    <div className="auth-theme min-h-screen overflow-x-hidden text-text">
       <div className="mx-auto grid min-h-screen w-full max-w-[1500px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* ---- the form column ---- */}
         <div className="relative flex min-h-screen flex-col px-5 pb-6 pt-5 sm:px-10 lg:px-14">
@@ -41,7 +42,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
               <Home size={16} aria-hidden />
               {t("auth.backHome")}
             </a>
-            <LanguageToggle />
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <LanguageToggle />
+            </div>
           </header>
 
           <div className="mt-8 flex justify-center">
@@ -59,12 +63,12 @@ export function AuthShell({ children }: { children: ReactNode }) {
             {FEATURES.map(({ icon: Icon, key }) => (
               <li key={key} className="auth-feature flex items-center gap-2.5 !p-2.5">
                 <span className="auth-icon !h-9 !w-9 shrink-0"><Icon size={18} aria-hidden /></span>
-                <span className="text-xs font-medium leading-tight text-[#d8ecff]">{t(key)}</span>
+                <span className="text-xs font-medium leading-tight text-(--auth-strong)">{t(key)}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-sm text-[#91a5c7]">
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-sm text-text-muted">
             <span>{t("auth.needHelp")}</span>
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer" className="auth-link inline-flex items-center gap-1.5" dir="ltr">
@@ -75,18 +79,18 @@ export function AuthShell({ children }: { children: ReactNode }) {
             <Link href="/contact" className="auth-link">{t("auth.contactSupport")}</Link>
           </div>
 
-          <footer className="flex flex-col items-center gap-2 border-t border-[rgba(145,165,199,0.18)] pt-4 text-xs text-[#7f93b8]">
+          <footer className="flex flex-col items-center gap-2 border-t border-[rgba(145,165,199,0.18)] pt-4 text-xs text-text-faint">
             <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
-              {integrations?.privacyUrl && <Link href={integrations.privacyUrl} className="hover:text-white">{t("auth.privacy")}</Link>}
-              <Link href="/terms-conditions" className="hover:text-white">{t("auth.terms")}</Link>
-              <Link href="/contact" className="hover:text-white">{t("auth.contact")}</Link>
+              {integrations?.privacyUrl && <Link href={integrations.privacyUrl} className="hover:text-text">{t("auth.privacy")}</Link>}
+              <Link href="/terms-conditions" className="hover:text-text">{t("auth.terms")}</Link>
+              <Link href="/contact" className="hover:text-text">{t("auth.contact")}</Link>
             </nav>
             <p>{t("auth.rights")}</p>
           </footer>
         </div>
 
         {/* ---- the brand panel: large screens ---- */}
-        <aside className="relative hidden overflow-hidden lg:block" aria-label={t("auth.brand")}>
+        <aside className="auth-art osta-on-dark relative hidden overflow-hidden lg:block" aria-label={t("auth.brand")}>
           <BrandArt className="absolute inset-0 h-full w-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#06132b] via-[#06132b]/55 to-[#06132b]/10" />
           <div className="auth-blob pointer-events-none absolute -start-24 top-10 h-80 w-80 rounded-full bg-[#087bff] opacity-25 blur-3xl" />

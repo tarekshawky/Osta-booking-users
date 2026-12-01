@@ -11,9 +11,9 @@ import { useLanguage } from "@/lib/language-context";
 export function Field({ label, error, hint, htmlFor, children }: { label: string; error?: string | null; hint?: string; htmlFor: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-xs font-semibold text-[#b9c9e4]">{label}</label>
+      <label htmlFor={htmlFor} className="text-xs font-semibold text-(--auth-label)">{label}</label>
       {children}
-      {hint && !error && <p className="text-[11px] text-[#7f93b8]">{hint}</p>}
+      {hint && !error && <p className="text-[11px] text-text-faint">{hint}</p>}
       {error && <p id={`${htmlFor}-error`} role="alert" className="flex items-center gap-1.5 text-xs text-rose-300"><AlertCircle size={13} aria-hidden />{error}</p>}
     </div>
   );
@@ -27,7 +27,7 @@ export function TextInput({ icon, invalid, ltr, ...props }: InputProps & { icon?
   const Icon = icon ? ICONS[icon] : null;
   return (
     <div className="auth-field" data-invalid={invalid ? "true" : undefined}>
-      {Icon && <Icon size={18} className="shrink-0 text-[#7f93b8]" aria-hidden />}
+      {Icon && <Icon size={18} className="shrink-0 text-text-faint" aria-hidden />}
       <input {...props} dir={ltr ? "ltr" : undefined} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${props.id}-error` : undefined} className={ltr ? "text-start" : undefined} />
     </div>
   );
@@ -37,9 +37,9 @@ export function PasswordInput({ show, onToggle, invalid, ...props }: InputProps 
   const { t } = useLanguage();
   return (
     <div className="auth-field" data-invalid={invalid ? "true" : undefined}>
-      <Lock size={18} className="shrink-0 text-[#7f93b8]" aria-hidden />
+      <Lock size={18} className="shrink-0 text-text-faint" aria-hidden />
       <input {...props} type={show ? "text" : "password"} dir="ltr" aria-invalid={invalid || undefined} aria-describedby={invalid ? `${props.id}-error` : undefined} className="text-start" />
-      <button type="button" onClick={onToggle} aria-label={show ? t("auth.hidePassword") : t("auth.showPassword")} aria-pressed={show} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#7f93b8] transition-colors hover:text-white">
+      <button type="button" onClick={onToggle} aria-label={show ? t("auth.hidePassword") : t("auth.showPassword")} aria-pressed={show} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-faint transition-colors hover:text-text">
         {show ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
       </button>
     </div>
@@ -66,7 +66,7 @@ export function Rules({ items }: { items: { ok: boolean; label: string }[] }) {
   return (
     <ul className="flex flex-col gap-1.5" aria-live="polite">
       {items.map((r) => (
-        <li key={r.label} className={`flex items-center gap-2 text-xs transition-colors ${r.ok ? "text-emerald-300" : "text-[#7f93b8]"}`}>
+        <li key={r.label} className={`flex items-center gap-2 text-xs transition-colors ${r.ok ? "text-emerald-300" : "text-text-faint"}`}>
           {r.ok ? <Check size={14} aria-hidden /> : <Circle size={14} aria-hidden />}
           {r.label}
         </li>
@@ -95,7 +95,7 @@ export function SubmitButton({ busy, label, busyLabel, disabled }: { busy: boole
 
 export function Checkbox({ id, checked, onChange, invalid, children }: { id: string; checked: boolean; onChange: (v: boolean) => void; invalid?: boolean; children: ReactNode }) {
   return (
-    <label htmlFor={id} className="flex cursor-pointer items-start gap-2.5 text-sm text-[#b9c9e4]">
+    <label htmlFor={id} className="flex cursor-pointer items-start gap-2.5 text-sm text-(--auth-label)">
       <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-invalid={invalid || undefined} className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#087bff]" />
       <span>{children}</span>
     </label>

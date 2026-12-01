@@ -14,6 +14,8 @@
   --warning: #fbbf24;
   --danger: #f87171;
   --info: #60a5fa;
+  --page-glow: #0e2350;
+  --input-bg: rgba(255, 255, 255, 0.03);
 }
 
 @theme inline {
@@ -34,8 +36,66 @@ html {
   color-scheme: dark;
 }
 
+/* ===== Light colours =====
+   Dark is the site's own look. The visitor's switch sets data-theme="light" on <html> and these replace the same variables, so
+   everything drawn with them follows. */
+html[data-theme="light"] {
+  --bg: #f3f6fe;
+  --bg-elevated: #ffffff;
+  --card: #ffffff;
+  --card-border: #d9e1f2;
+  --accent: #1f66e0;
+  --accent-2: #1a55c4;
+  --text: #0f1f4b;
+  --text-muted: #46557d;
+  --text-faint: #5c6a8e;
+  --success: #047857;
+  --warning: #92580a;
+  --danger: #c02626;
+  --info: #1d4ed8;
+  --page-glow: #dfe9ff;
+  --input-bg: #ffffff;
+  color-scheme: light;
+}
+
+/* A box with a dark picture or colour keeps the dark set, so its writing stays light. */
+html[data-theme="light"] .osta-on-dark {
+  --bg: #050b1a;
+  --bg-elevated: #0a1428;
+  --card: #0c1a33;
+  --card-border: #1b2e52;
+  --accent: #2f7dfa;
+  --accent-2: #5ec8ff;
+  --text: #f3f6fc;
+  --text-muted: #b9c6e4;
+  --text-faint: #93a2c6;
+  --input-bg: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+/* Pale status writing is made for dark panels; on a light page it takes the deeper shade of the same colour. */
+html[data-theme="light"] :is(.text-amber-100, .text-amber-200, .text-amber-300):not(.osta-on-dark *) { color: #92400e; }
+html[data-theme="light"] .text-amber-400:not(.fill-amber-400):not(.osta-on-dark *) { color: #b45309; }
+html[data-theme="light"] :is(.text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400):not(.osta-on-dark *) { color: #047857; }
+html[data-theme="light"] :is(.text-rose-200, .text-rose-300, .text-rose-400):not(.osta-on-dark *) { color: #be123c; }
+html[data-theme="light"] :is(.text-red-200, .text-red-300, .text-red-400):not(.osta-on-dark *) { color: #b91c1c; }
+html[data-theme="light"] :is(.text-violet-200, .text-violet-300, .text-indigo-200):not(.osta-on-dark *) { color: #5b21b6; }
+html[data-theme="light"] :is(.text-sky-200, .text-sky-300, .text-blue-200):not(.osta-on-dark *) { color: #075985; }
+html[data-theme="light"] .text-teal-200:not(.osta-on-dark *) { color: #115e59; }
+html[data-theme="light"] .text-orange-200:not(.osta-on-dark *) { color: #9a3412; }
+html[data-theme="light"] :is(.text-slate-200, .text-slate-300, .text-slate-400, .text-zinc-300):not(.osta-on-dark *) { color: #475569; }
+
+/* The uploaded logo is drawn in white for dark pages. Turned inside out (and its blues turned back) it reads on white. */
+html[data-theme="light"] .osta-site-logo:not(.osta-on-dark *) { filter: invert(1) hue-rotate(180deg); }
+
+/* The switch shows the sun on a dark page and the moon on a light one. */
+.osta-show-in-light { display: none; }
+html[data-theme="light"] .osta-show-in-light { display: block; }
+html[data-theme="light"] .osta-show-in-dark { display: none; }
+
 body {
-  background: radial-gradient(120% 140% at 50% -10%, #0e2350 0%, var(--bg) 55%) fixed;
+  background: radial-gradient(120% 140% at 50% -10%, var(--page-glow) 0%, var(--bg) 55%) fixed;
   color: var(--text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
@@ -122,7 +182,7 @@ html[data-consent-bar] .osta-wa {
 }
 
 .osta-input {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--input-bg);
   border: 1px solid var(--card-border);
   color: var(--text);
 }
@@ -219,7 +279,7 @@ html[data-consent-bar] .osta-wa {
 
   /* The "OS" half of the logo is hardcoded white for the dark app theme;
      without this it would vanish on the white printed page. */
-  .osta-invoice-print-logo .text-white {
+  .osta-invoice-print-logo .text-text {
     color: #0f172a !important;
   }
 }
@@ -283,31 +343,42 @@ html[data-consent-bar] .osta-wa {
 /* ===== Customer sign-in pages (login, sign up, forgot / reset password) =====
    A deep-navy, blue-glow look that applies to these pages only: the colour variables are overridden inside .auth-theme, so the
    site's own cards, inputs and buttons (osta-card, osta-input, osta-btn-primary) pick the new colours up automatically. */
-.auth-theme {
+.auth-theme, html[data-theme="light"] .auth-theme .auth-art {
   --bg: #06132b; --bg-elevated: #0b1c3a; --card: rgba(11, 28, 58, 0.72); --card-border: rgba(49, 199, 255, 0.22);
   --accent: #087bff; --accent-2: #31c7ff; --text: #ffffff; --text-muted: #91a5c7; --text-faint: #7f93b8;
-  background: radial-gradient(1200px 600px at 15% -10%, rgba(8, 123, 255, 0.18), transparent 60%), #06132b;
-  color: #ffffff; color-scheme: dark;
+  --auth-label: #b9c9e4; --auth-strong: #d8ecff; --auth-link-hover: #8be0ff;
+  --auth-glass: rgba(11, 28, 58, 0.62); --auth-field: rgba(6, 19, 43, 0.7); --auth-field-focus: rgba(6, 19, 43, 0.95); --auth-field-edge: rgba(145, 165, 199, 0.28);
+  --auth-feature: rgba(11, 28, 58, 0.55); --auth-feature-hover: rgba(11, 28, 58, 0.8); --auth-option: #0b1c3a; --auth-track: rgba(6, 19, 43, 0.8);
+  color: var(--text); color-scheme: dark;
 }
-.auth-glass { background: rgba(11, 28, 58, 0.62); border: 1px solid rgba(49, 199, 255, 0.22); border-radius: 1.25rem; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(8, 123, 255, 0.08), 0 24px 60px -24px rgba(8, 123, 255, 0.45); }
-.auth-field { display: flex; align-items: center; gap: 0.6rem; border-radius: 0.85rem; padding: 0 0.9rem; min-height: 3rem; background: rgba(6, 19, 43, 0.7); border: 1px solid rgba(145, 165, 199, 0.28); transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
+.auth-theme { background: radial-gradient(1200px 600px at 15% -10%, rgba(8, 123, 255, 0.18), transparent 60%), var(--bg); }
+html[data-theme="light"] .auth-theme {
+  --bg: #f3f6fe; --bg-elevated: #ffffff; --card: #ffffff; --card-border: #d3ddf3;
+  --accent: #0a6fe8; --accent-2: #0b5ec9; --text: #0f1f4b; --text-muted: #46557d; --text-faint: #5c6a8e;
+  --auth-label: #2b3c68; --auth-strong: #123a7a; --auth-link-hover: #083f8a;
+  --auth-glass: rgba(255, 255, 255, 0.9); --auth-field: #ffffff; --auth-field-focus: #ffffff; --auth-field-edge: #c3cfe8;
+  --auth-feature: #ffffff; --auth-feature-hover: #ffffff; --auth-option: #ffffff; --auth-track: #eaf0fd;
+  color-scheme: light;
+}
+.auth-glass { background: var(--auth-glass); border: 1px solid rgba(49, 199, 255, 0.22); border-radius: 1.25rem; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(8, 123, 255, 0.08), 0 24px 60px -24px rgba(8, 123, 255, 0.45); }
+.auth-field { display: flex; align-items: center; gap: 0.6rem; border-radius: 0.85rem; padding: 0 0.9rem; min-height: 3rem; background: var(--auth-field); border: 1px solid var(--auth-field-edge); transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
 .auth-field:hover { border-color: rgba(49, 199, 255, 0.45); }
-.auth-field:focus-within { border-color: #31c7ff; box-shadow: 0 0 0 3px rgba(8, 123, 255, 0.28), 0 0 18px rgba(49, 199, 255, 0.25); background: rgba(6, 19, 43, 0.95); }
+.auth-field:focus-within { border-color: #31c7ff; box-shadow: 0 0 0 3px rgba(8, 123, 255, 0.28), 0 0 18px rgba(49, 199, 255, 0.25); background: var(--auth-field-focus); }
 .auth-field[data-invalid="true"] { border-color: rgba(251, 113, 133, 0.8); }
-.auth-field input, .auth-field select { flex: 1; min-width: 0; background: transparent; color: #fff; outline: none; font-size: 0.95rem; }
-.auth-field input::placeholder { color: #7f93b8; }
-.auth-field select option { background: #0b1c3a; color: #fff; }
+.auth-field input, .auth-field select { flex: 1; min-width: 0; background: transparent; color: var(--text); outline: none; font-size: 0.95rem; }
+.auth-field input::placeholder { color: var(--text-faint); }
+.auth-field select option { background: var(--auth-option); color: var(--text); }
 .auth-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.1rem; width: 100%; border-radius: 0.9rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #087bff 0%, #31c7ff 140%); box-shadow: 0 10px 30px -8px rgba(8, 123, 255, 0.7), 0 0 24px rgba(49, 199, 255, 0.25); transition: transform 0.18s, box-shadow 0.18s, filter 0.18s; }
 .auth-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 36px -8px rgba(8, 123, 255, 0.85), 0 0 32px rgba(49, 199, 255, 0.4); filter: brightness(1.06); }
 .auth-btn:active:not(:disabled) { transform: translateY(0); }
 .auth-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-.auth-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(49, 199, 255, 0.45); color: #d8ecff; font-size: 0.85rem; font-weight: 600; transition: background 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.auth-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(49, 199, 255, 0.45); color: var(--auth-strong); font-size: 0.85rem; font-weight: 600; transition: background 0.2s, box-shadow 0.2s, border-color 0.2s; }
 .auth-outline:hover { background: rgba(8, 123, 255, 0.16); border-color: #31c7ff; box-shadow: 0 0 18px rgba(49, 199, 255, 0.25); }
-.auth-feature { border-radius: 1rem; padding: 1rem; background: rgba(11, 28, 58, 0.55); border: 1px solid rgba(49, 199, 255, 0.2); backdrop-filter: blur(8px); transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s; }
-.auth-feature:hover { transform: translateY(-4px); border-color: rgba(49, 199, 255, 0.6); background: rgba(11, 28, 58, 0.8); box-shadow: 0 12px 34px -12px rgba(8, 123, 255, 0.7); }
+.auth-feature { border-radius: 1rem; padding: 1rem; background: var(--auth-feature); border: 1px solid rgba(49, 199, 255, 0.2); backdrop-filter: blur(8px); transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s; }
+.auth-feature:hover { transform: translateY(-4px); border-color: rgba(49, 199, 255, 0.6); background: var(--auth-feature-hover); box-shadow: 0 12px 34px -12px rgba(8, 123, 255, 0.7); }
 .auth-icon { display: flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 0.8rem; color: #31c7ff; background: rgba(8, 123, 255, 0.16); box-shadow: 0 0 18px rgba(49, 199, 255, 0.35), inset 0 0 12px rgba(49, 199, 255, 0.15); }
-.auth-link { color: #31c7ff; font-weight: 600; transition: color 0.15s, text-shadow 0.15s; }
-.auth-link:hover { color: #8be0ff; text-shadow: 0 0 12px rgba(49, 199, 255, 0.6); }
+.auth-link { color: var(--accent-2); font-weight: 600; transition: color 0.15s, text-shadow 0.15s; }
+.auth-link:hover { color: var(--auth-link-hover); text-shadow: 0 0 12px rgba(49, 199, 255, 0.6); }
 .auth-logo-glow { filter: drop-shadow(0 0 14px rgba(49, 199, 255, 0.45)); }
 @keyframes auth-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes auth-float { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.25; } 50% { transform: translateY(-26px) scale(1.4); opacity: 0.85; } }

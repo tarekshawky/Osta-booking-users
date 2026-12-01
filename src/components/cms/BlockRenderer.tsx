@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { onDark } from "@/lib/theme";
 import { JOBS_PATH, jobPath } from "@/lib/jobsPaths";
 import { CatalogBrowser } from "@/components/services/CatalogBrowser";
 import { ChevronDown, ChevronRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -75,7 +76,7 @@ function Hero({ p }: { p: P }) {
     const badges = (p.badges as { icon: string; label: Bi }[]) ?? [];
     const shown = ctas.filter((c) => c.url && bi(c.label));
     return (
-      <section className="relative overflow-hidden px-5 py-16 sm:py-24" style={bgImg ? heroBackground(p, bgImg) : undefined}>
+      <section className={`relative overflow-hidden px-5 py-16 sm:py-24 ${bgImg ? "osta-on-dark" : ""}`} style={bgImg ? heroBackground(p, bgImg) : undefined}>
         <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: "radial-gradient(circle, var(--accent) 0%, transparent 70%)" }} />
         <div className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle, var(--accent-2) 0%, transparent 70%)" }} />
         <div className="relative z-10 mx-auto max-w-3xl text-center">
@@ -118,7 +119,7 @@ function Hero({ p }: { p: P }) {
   const sideImg = img && p.imagePosition !== "background" ? img : "";
   const center = p.align === "center";
   return (
-    <section className="relative overflow-hidden px-5 py-16 sm:py-24" style={bg ? heroBackground(p, img) : undefined}>
+    <section className={`relative overflow-hidden px-5 py-16 sm:py-24 ${bg ? "osta-on-dark" : ""}`} style={bg ? heroBackground(p, img) : undefined}>
       <div className={`mx-auto grid max-w-6xl items-center gap-10 ${sideImg ? "md:grid-cols-2" : ""}`}>
         <div className={`${center || (bg && !sideImg) ? "mx-auto max-w-3xl text-center" : ""} ${sideImg && p.imagePosition === "start" ? "md:order-2" : ""}`}>
           {bi(p.eyebrow as Bi) && <span className="inline-block rounded-full border border-card-border px-4 py-1.5 text-xs text-accent-2">{bi(p.eyebrow as Bi)}</span>}
@@ -686,6 +687,12 @@ function sectionBackground(style: unknown): React.CSSProperties | undefined {
   return isHex(s.bgColor) ? { backgroundColor: s.bgColor } : undefined;
 }
 
+// A section the admin gave a picture (under its dark overlay) or a dark colour keeps light writing on the light site too.
+function sectionTone(style: unknown): string {
+  const s = (style ?? {}) as { bgImage?: string; bgColor?: string };
+  return s.bgImage ? "osta-on-dark" : onDark(s.bgColor);
+}
+
 // Everything a block's settings (Design, Layout, Advanced, Responsive) change about its section. Written as whole class names so
 // Tailwind sees them.
 type Style = {
@@ -834,7 +841,7 @@ export function BlockRenderer({ blocks, data }: { blocks: CmsBlock[]; data: Bloc
         .filter((b) => !b.hidden && (b.visibility.desktop || b.visibility.mobile || b.visibility.tablet))
         .map((b) => {
           const style = b.type === "hero" ? undefined : b.props.style;
-          const cls = [visibilityClasses(b.visibility), sectionClasses(style)].filter(Boolean).join(" ");
+          const cls = [visibilityClasses(b.visibility), sectionClasses(style), sectionTone(style)].filter(Boolean).join(" ");
           const width = CONTENT_WIDTH[asStyle(style).width ?? ""];
           // Owner-only custom code: CSS is drawn right here (so it is in the server's HTML), JavaScript runs after consent.
           const css = b.type === "hero" ? null : scopedCss(b.id, asStyle(style).customCss);

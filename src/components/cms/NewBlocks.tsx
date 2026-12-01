@@ -5,6 +5,7 @@ import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { RichInline } from "@/components/cms/RichInline";
 import { Paragraphs, SmartLink, imgProps, isHex, oneOf, useBi } from "@/components/cms/blockShared";
+import { onDark } from "@/lib/theme";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { telHref, whatsappHref } from "@/lib/site";
@@ -246,7 +247,7 @@ export function BgSectionBlock({ p }: { p: P }) {
   const center = p.align !== "start";
   return (
     <section
-      className={`flex w-full items-center ${height === "sm" ? "min-h-[260px]" : height === "lg" ? "min-h-[520px]" : "min-h-[380px]"}`}
+      className={`osta-on-dark flex w-full items-center ${height === "sm" ? "min-h-[260px]" : height === "lg" ? "min-h-[520px]" : "min-h-[380px]"}`}
       style={img ? { backgroundImage: `linear-gradient(${layer},${layer}), url(${url})`, backgroundSize: "cover", backgroundPosition: "center" } : { backgroundColor: "#0c1a33" }}
     >
       <div className={`mx-auto w-full max-w-4xl px-5 py-14 text-white ${center ? "text-center" : ""}`}>
@@ -381,7 +382,7 @@ export function ShowcaseBlock({ p, catalog }: { p: P; catalog: BlockData["catalo
   );
   return (
     <section className={`mx-auto w-full px-5 py-12 ${card ? "max-w-xl" : "max-w-6xl"}`}>
-      <div className={`${bg ? "" : "osta-card"} ${radius} ${SHADOW[str(p.shadow)] ?? ""} overflow-hidden p-5 sm:p-8 ${card || !img ? "flex flex-col gap-6" : "grid items-center gap-8 md:grid-cols-2"}`} style={bg ? { backgroundColor: bg } : undefined}>
+      <div className={`${bg ? onDark(bg) : "osta-card"} ${radius} ${SHADOW[str(p.shadow)] ?? ""} overflow-hidden p-5 sm:p-8 ${card || !img ? "flex flex-col gap-6" : "grid items-center gap-8 md:grid-cols-2"}`} style={bg ? { backgroundColor: bg } : undefined}>
         {card ? <>{picture}{body}</> : position === "start" ? <>{picture}{body}</> : <>{body}{picture}</>}
       </div>
     </section>

@@ -10,6 +10,7 @@ import { fetchSite } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/siteUrl";
 import { GlobalCode } from "@/components/CodeInjection";
+import { BAR_COLOR, THEME_COOKIE, themeFrom } from "@/lib/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,9 +48,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: "#050b1a",
-};
+export async function generateViewport(): Promise<Viewport> {
+  return { themeColor: BAR_COLOR[themeFrom((await cookies()).get(THEME_COOKIE)?.value)] };
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cookieStore = await cookies();
@@ -62,6 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={initialLang}
       dir={initialLang === "ar" ? "rtl" : "ltr"}
+      data-theme={themeFrom(cookieStore.get(THEME_COOKIE)?.value)}
       className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg">

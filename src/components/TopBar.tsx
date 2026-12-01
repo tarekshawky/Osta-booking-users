@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { ReactNode } from "react";
 import { LanguageToggle } from "./LanguageToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function TopBar({
   title,
@@ -31,6 +32,7 @@ export function TopBar({
       </div>
       <div className="flex items-center gap-2">
         {right}
+        <ThemeToggle />
         <LanguageToggle />
       </div>
     </header>

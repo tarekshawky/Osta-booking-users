@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useRequireAuth } from "@/lib/use-require-auth";
 import { useLanguage } from "@/lib/language-context";
 import { api, Invoice, Order } from "@/lib/api";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function DashboardPage() {
   const { ready } = useRequireAuth();
@@ -61,6 +62,7 @@ export default function DashboardPage() {
       <header className="flex items-center justify-between px-5 pt-5">
         <Logo size="md" />
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <LanguageToggle />
           <button aria-label={t("dashboard.notifications")} className="relative rounded-full p-2 text-text-muted">
             <Bell size={20} />

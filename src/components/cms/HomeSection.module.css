@@ -5,9 +5,9 @@
   /* Heights can end in part of a pixel; this covers the hair line where the dark page would show between two sections. */
   position: relative; box-shadow: 0 1px 0 var(--bg);
 }
-.root[data-theme="dark"] { --bg: #060d24; --ink: #f5f8ff; --muted: #a0afd8; --surface: #0d1a3f; --edge: #1d2f66; --soft: #14265a; --link: #8fb6ff; color-scheme: dark; }
+:global(html:not([data-theme="light"])) .root[data-theme="dark"] { --bg: #060d24; --ink: #f5f8ff; --muted: #a0afd8; --surface: #0d1a3f; --edge: #1d2f66; --soft: #14265a; --link: #8fb6ff; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  .root[data-theme="system"] { --bg: #060d24; --ink: #f5f8ff; --muted: #a0afd8; --surface: #0d1a3f; --edge: #1d2f66; --soft: #14265a; --link: #8fb6ff; color-scheme: dark; }
+  :global(html:not([data-theme="light"])) .root[data-theme="system"] { --bg: #060d24; --ink: #f5f8ff; --muted: #a0afd8; --surface: #0d1a3f; --edge: #1d2f66; --soft: #14265a; --link: #8fb6ff; color-scheme: dark; }
 }
 .wrap { margin: 0 auto; max-width: 1240px; padding: 36px 16px; }
 .tight .wrap { padding-block: 16px; }

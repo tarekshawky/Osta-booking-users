@@ -80,7 +80,7 @@ export default function SignupPage() {
     <AuthShell>
       <div className="mb-6 text-center">
         <h1 className="text-3xl font-extrabold tracking-tight">{t("auth.signupTitle")}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#91a5c7]">{t("auth.signupSub")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">{t("auth.signupSub")}</p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="auth-glass flex flex-col gap-4 p-5 sm:p-7">
@@ -128,7 +128,7 @@ export default function SignupPage() {
 
         <SubmitButton busy={busy} label={t("auth.createSubmit")} busyLabel={t("auth.creating")} />
 
-        <p className="text-center text-sm text-[#91a5c7]">
+        <p className="text-center text-sm text-text-muted">
           {t("auth.haveAccount")}{" "}
           <Link href="/login" className="auth-link">{t("auth.login")}</Link>
         </p>
