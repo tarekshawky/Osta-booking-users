@@ -10,8 +10,9 @@ import { CodeInjection } from "@/components/CodeInjection";
 import { Breadcrumbs } from "@/components/cms/Breadcrumbs";
 import { LocationSection } from "@/components/cms/LocationSection";
 import Link from "next/link";
+import type { PlaceRow } from "@/lib/places";
 
-export function CmsPageView({ page, data, banner }: { page: CmsPage; data: BlockData; banner?: string }) {
+export function CmsPageView({ page, data, banner, areas }: { page: CmsPage; data: BlockData; banner?: string; areas?: PlaceRow[] }) {
   const { lang } = useLanguage();
   const updated = new Date(page.updatedAt).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "long", year: "numeric" });
   return (
@@ -31,6 +32,14 @@ export function CmsPageView({ page, data, banner }: { page: CmsPage; data: Block
             <h2 className="text-xl font-bold text-text">{lang === "ar" ? `خدماتنا في ${page.titleAr || page.titleEn}` : `Our services in ${page.titleEn}`}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {page.subPages.map((s) => <li key={s.slug}><Link href={`/${s.slug}`} className="inline-block rounded-full border border-card-border px-3 py-1.5 text-sm text-text hover:border-accent">{lang === "ar" ? s.titleAr || s.titleEn : s.titleEn}</Link></li>)}
+            </ul>
+          </section>
+        )}
+        {areas && areas.length > 0 && (
+          <section className="mx-auto w-full max-w-5xl px-5 pb-10" aria-label={lang === "ar" ? "المناطق التي نخدمها" : "Areas we serve"}>
+            <h2 className="text-xl font-bold text-text">{lang === "ar" ? `مناطق نخدمها في ${areas[0].emirate.nameAr || areas[0].emirate.nameEn}` : `Areas we serve in ${areas[0].emirate.nameEn}`}</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {areas.map((a) => <li key={a.path}><Link href={a.path} className="inline-block rounded-full border border-card-border px-3 py-1.5 text-sm text-text hover:border-accent">{lang === "ar" ? a.nameAr || a.nameEn : a.nameEn}</Link></li>)}
             </ul>
           </section>
         )}

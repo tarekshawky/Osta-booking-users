@@ -38,12 +38,12 @@ function readSession(key: string): string {
   }
 }
 
-export function QuickBookingForm({ preset }: { preset: { en: string; ar: string } | null }) {
+export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: string } | null; place?: { emirate: string; area: string } }) {
   const { lang } = useLanguage();
   const { settings } = useSite();
   const t = (en: string, ar: string) => (lang === "ar" ? ar : en);
 
-  const [form, setForm] = useState<BookingForm>(() => ({ ...EMPTY, service: preset?.en ?? "" }));
+  const [form, setForm] = useState<BookingForm>(() => ({ ...EMPTY, service: preset?.en ?? "", emirate: place?.emirate ?? "", area: place?.area ?? "" }));
   const [priceNote, setPriceNote] = useState("");
   const [extraChoice, setExtraChoice] = useState(preset);
   const [photos, setPhotos] = useState<string[]>([]);

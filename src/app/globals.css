@@ -117,6 +117,13 @@ html[data-consent-bar] .osta-wa {
   bottom: 9rem;
 }
 
+/* An area page has WhatsApp in its own bar on phones, so the floating button would only cover it. */
+@media (max-width: 639px) {
+  body:has(.osta-place-bar) .osta-wa {
+    display: none;
+  }
+}
+
 .osta-card {
   background: linear-gradient(180deg, var(--card) 0%, var(--bg-elevated) 100%);
   border: 1px solid var(--card-border);

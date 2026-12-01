@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { api } from "@/lib/api";
 import { QuickBookingForm } from "@/components/booking/QuickBookingForm";
+import { EMIRATES } from "@/lib/quickBooking";
 
 export const metadata: Metadata = {
   title: "Book a service",
@@ -22,10 +23,12 @@ async function namesFor(slugs: string[]): Promise<Named[]> {
   return slugs.map((s) => known.get(s)).filter((n): n is Named => !!n);
 }
 
-export default async function BookPage({ searchParams }: { searchParams: Promise<{ service?: string; services?: string }> }) {
-  const { service, services } = await searchParams;
+export default async function BookPage({ searchParams }: { searchParams: Promise<{ service?: string; services?: string; emirate?: string; area?: string }> }) {
+  const { service, services, emirate, area } = await searchParams;
   const slugs = (services ?? service ?? "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 6);
   const names = await namesFor(slugs);
   const preset = names.length ? { en: names.map((n) => n.en).join(" + ").slice(0, 120), ar: names.map((n) => n.ar).join(" + ").slice(0, 120) } : null;
-  return <QuickBookingForm preset={preset} />;
+  // An area page's "Book" button names its emirate and area. They only pre-fill two boxes the visitor can change.
+  const place = { emirate: EMIRATES.find((e) => e.en === emirate)?.en ?? "", area: typeof area === "string" ? area.slice(0, 120) : "" };
+  return <QuickBookingForm preset={preset} place={place} />;
 }

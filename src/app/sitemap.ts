@@ -5,6 +5,7 @@ import { jobPath, JOBS_PATH } from "@/lib/jobsPaths";
 import { SITE_URL } from "@/lib/siteUrl";
 import { legalIndex } from "@/lib/legal";
 import { fetchKnowledge } from "@/lib/knowledge";
+import { fetchPlaces } from "@/lib/places";
 
 const BASE_URL = SITE_URL;
 
@@ -88,5 +89,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => p.showInSitemap && !p.noindex)
     .map((p) => ({ url: `${BASE_URL}/${p.slug}`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 }));
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes];
+  // Area pages that are on the website and may be indexed ("coming soon" ones may not), and the list that links them.
+  const areas = (await fetchPlaces()).filter((a) => !a.noindex);
+  const areaRoutes: MetadataRoute.Sitemap = areas.length
+    ? [
+        { url: `${BASE_URL}/locations`, changeFrequency: "weekly", priority: 0.6 },
+        ...areas.map((a) => ({ url: `${BASE_URL}${a.path}`, lastModified: a.publishedAt || undefined, changeFrequency: "monthly" as const, priority: 0.6 })),
+      ]
+    : [];
+
+  return [...areaRoutes, ...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes];
 }
