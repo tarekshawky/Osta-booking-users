@@ -4,7 +4,8 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.verc
 
 export type KnowledgeItem = { id: string; type: string; titleEn: string; titleAr: string; bodyEn: string; bodyAr: string; sourceUrl: string; verifiedAt: string | null; automatic: boolean; schema: boolean };
 export type KnowledgeSection = { key: string; titleEn: string; titleAr: string; items: KnowledgeItem[] };
-export type Knowledge = { indexable: boolean; llms: boolean; latestCheck: string | null; sections: KnowledgeSection[] };
+// `aiSections` are entries marked "AI only": for assistants through /knowledge.json, never shown on a page of the website.
+export type Knowledge = { indexable: boolean; llms: boolean; latestCheck: string | null; sections: KnowledgeSection[]; aiSections?: KnowledgeSection[] };
 export type Lang = "en" | "ar";
 
 // Never cached, so switching the page off or changing a fact in the admin shows at once. (The sitemap may pass a revalidate time.)
