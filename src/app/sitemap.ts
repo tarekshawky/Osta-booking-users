@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/siteUrl";
 import { legalIndex } from "@/lib/legal";
 import { fetchKnowledge } from "@/lib/knowledge";
 import { fetchPlaces } from "@/lib/places";
+import { fetchKnowledgeSitemap } from "@/lib/knowledgePages";
 
 const BASE_URL = SITE_URL;
 
@@ -28,6 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The Knowledge Center is listed only once the owner has switched it on and allowed indexing.
   const knowledge = await fetchKnowledge(300);
   if (knowledge?.indexable) staticRoutes.push({ url: `${BASE_URL}/knowledge-center`, lastModified: knowledge.latestCheck ?? undefined, changeFrequency: "weekly", priority: 0.6 });
+
+  // The Knowledge Center's categories and articles, once the owner allows indexing.
+  const articles = await fetchKnowledgeSitemap();
+  if (articles?.indexable) for (const i of articles.items) staticRoutes.push({ url: `${BASE_URL}${i.path}`, lastModified: i.lastmod ?? undefined, changeFrequency: "weekly", priority: i.path === "/knowledge" ? 0.6 : 0.5 });
 
   let serviceRoutes: MetadataRoute.Sitemap = [];
   let blogRoutes: MetadataRoute.Sitemap = [];
