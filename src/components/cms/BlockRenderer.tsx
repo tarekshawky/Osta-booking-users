@@ -5,15 +5,10 @@ import Link from "next/link";
 import { onDark } from "@/lib/theme";
 import { RevealEmail } from "@/components/RevealEmail";
 import { JOBS_PATH, jobPath } from "@/lib/jobsPaths";
-import { CatalogBrowser } from "@/components/services/CatalogBrowser";
 import { ChevronDown, ChevronRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useSite } from "@/lib/site-context";
 import { RichHtml, RichInline, RichLine, isRichText } from "@/components/cms/RichInline";
 import { telHref, whatsappHref } from "@/lib/site";
-import { BookingCalculator } from "@/components/booking/BookingCalculator";
-import { WeatherBlock } from "@/components/cms/WeatherBlock";
-import { AiServiceFinderBlock } from "@/components/cms/AiServiceFinderBlock";
-import { AssistantBlock } from "@/components/cms/AssistantBlock";
 import { LocationsBlock } from "@/components/cms/LocationsBlock";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { HomeSections } from "@/app/HomeSections";
@@ -24,11 +19,6 @@ import { track } from "@/lib/analytics";
 import { API_BASE, type Bi, type CmsBlock, type Cta } from "@/lib/cms";
 import { Paragraphs, SmartLink, imgProps, oneOf, useBi } from "@/components/cms/blockShared";
 import { BlockScript } from "@/components/cms/BlockScript";
-import { MaintenancePackagesBlock } from "@/components/cms/MaintenancePackages";
-import { DuctedCalculatorBlock } from "@/components/cms/DuctedCalculator";
-import { DuctQuoteCalculatorBlock } from "@/components/cms/DuctCalculator";
-import { SplitQuoteCalculatorBlock } from "@/components/cms/SplitCalculator";
-import { ImageProBlock } from "@/components/cms/ImagePro";
 import { MascotHero } from "@/components/cms/MascotHero";
 import { HomeSection } from "@/components/cms/HomeSection";
 import { blockJs, scopedCss } from "@/lib/blockCode";
@@ -36,6 +26,19 @@ import {
   AnnouncementBlock, BeforeAfterBlock, BenefitsBlock, BgSectionBlock, CardsGridBlock, ComparisonBlock, ContactBannerBlock, CtaButtonsBlock, GalleryBlock, HeadingBlock,
   ListBlock, PricingBlock, PromoBlock, QuoteBlock, ShowcaseBlock, SliderBlock, DividerBlock, StepsBlock, TestimonialsBlock, LogosBlock, TeamBlock, VideoBlock, GoogleReviewsBlock,
 } from "@/components/cms/NewBlocks";
+import dynamic from "next/dynamic";
+
+// The big blocks (calculators, quote tools, packages, assistants) load only on a page that uses them, not in every page's script.
+const CatalogBrowser = dynamic(() => import("@/components/services/CatalogBrowser").then((m) => m.CatalogBrowser));
+const BookingCalculator = dynamic(() => import("@/components/booking/BookingCalculator").then((m) => m.BookingCalculator));
+const WeatherBlock = dynamic(() => import("@/components/cms/WeatherBlock").then((m) => m.WeatherBlock));
+const AiServiceFinderBlock = dynamic(() => import("@/components/cms/AiServiceFinderBlock").then((m) => m.AiServiceFinderBlock));
+const AssistantBlock = dynamic(() => import("@/components/cms/AssistantBlock").then((m) => m.AssistantBlock));
+const MaintenancePackagesBlock = dynamic(() => import("@/components/cms/MaintenancePackages").then((m) => m.MaintenancePackagesBlock));
+const DuctedCalculatorBlock = dynamic(() => import("@/components/cms/DuctedCalculator").then((m) => m.DuctedCalculatorBlock));
+const DuctQuoteCalculatorBlock = dynamic(() => import("@/components/cms/DuctCalculator").then((m) => m.DuctQuoteCalculatorBlock));
+const SplitQuoteCalculatorBlock = dynamic(() => import("@/components/cms/SplitCalculator").then((m) => m.SplitQuoteCalculatorBlock));
+const ImageProBlock = dynamic(() => import("@/components/cms/ImagePro").then((m) => m.ImageProBlock));
 
 type P = Record<string, unknown>;
 
