@@ -6,6 +6,8 @@ import { fetchHomepage } from "@/lib/cms";
 import { loadBlockData, slimPosts } from "@/lib/cms-data";
 import { CmsPageView } from "@/components/cms/CmsPageView";
 import { SITE_URL } from "@/lib/siteUrl";
+import { fetchLocations } from "@/lib/locations";
+import { officeLd } from "@/lib/businessLd";
 
 export const revalidate = 60;
 
@@ -49,7 +51,7 @@ export default async function HomePage() {
     // Same as above -- the extra content blocks are optional, never block the page.
   }
 
-  const site = await fetchSite();
+  const [site, offices] = await Promise.all([fetchSite(), fetchLocations().catch(() => [])]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -58,6 +60,7 @@ export default async function HomePage() {
     url: SITE_URL,
     telephone: site.settings.phone.replace(/[^\d+]/g, ""),
     ...(site.settings.email ? { email: site.settings.email } : {}),
+    ...officeLd(offices[0]),
     ...(site.social.length ? { sameAs: site.social.map((x) => x.url) } : {}),
     areaServed: [
       "Dubai",

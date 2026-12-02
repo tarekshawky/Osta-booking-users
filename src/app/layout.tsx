@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cairo } from "next/font/google";
 import { cookies } from "next/headers";
+import { preconnect } from "react-dom";
+import { ERP_ORIGIN } from "@/lib/api";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { LanguageProvider } from "@/lib/language-context";
@@ -54,6 +56,8 @@ export async function generateViewport(): Promise<Viewport> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The logo and the pictures come from the admin's address: open that connection while the page is still being read.
+  preconnect(ERP_ORIGIN);
   const cookieStore = await cookies();
   const stored = cookieStore.get("osta_lang_choice")?.value;
   const site = await fetchSite();

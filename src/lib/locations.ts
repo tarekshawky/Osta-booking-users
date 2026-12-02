@@ -5,6 +5,7 @@ export type PublicBranch = {
   slug: string; areaSlug: string; areaNameEn: string; areaNameAr: string;
   nameEn: string; nameAr: string; branchNameEn: string; branchNameAr: string;
   addressEn: string; addressAr: string;
+  streetEn?: string; localityEn?: string; postalCode?: string; // the parts of the address, for structured data
   latitude: number; longitude: number;
   mapsUrl: string; embedUrl: string; directionsUrl: string; appleMapsUrl: string; businessProfileUrl: string; reviewsUrl: string;
   phone: string; telHref: string; whatsappUrl: string; email: string;
