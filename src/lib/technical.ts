@@ -1,9 +1,9 @@
 import { API_BASE } from "@/lib/cms";
 import type { AiPolicy } from "@/lib/technicalFiles";
 
-export type TechnicalFiles = { aiPolicy: AiPolicy; robotsExtra: string; llms: string | null; ads: string | null; security: string | null };
+export type TechnicalFiles = { aiPolicy: AiPolicy; robotsExtra: string; llms: string | null; llmsFull: string | null; ads: string | null; security: string | null };
 
-const NONE: TechnicalFiles = { aiPolicy: "allow", robotsExtra: "", llms: null, ads: null, security: null };
+const NONE: TechnicalFiles = { aiPolicy: "allow", robotsExtra: "", llms: null, llmsFull: null, ads: null, security: null };
 
 // What the admin configured for robots.txt, llms.txt, ads.txt and security.txt. If the admin is briefly unreachable the
 // safe defaults apply (standard robots.txt, no optional files).
