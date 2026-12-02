@@ -38,6 +38,7 @@ const MaintenancePackagesBlock = dynamic(() => import("@/components/cms/Maintena
 const DuctedCalculatorBlock = dynamic(() => import("@/components/cms/DuctedCalculator").then((m) => m.DuctedCalculatorBlock));
 const DuctQuoteCalculatorBlock = dynamic(() => import("@/components/cms/DuctCalculator").then((m) => m.DuctQuoteCalculatorBlock));
 const SplitQuoteCalculatorBlock = dynamic(() => import("@/components/cms/SplitCalculator").then((m) => m.SplitQuoteCalculatorBlock));
+const AreaFinder = dynamic(() => import("@/components/cms/AreaFinder").then((m) => m.AreaFinder));
 const ImageProBlock = dynamic(() => import("@/components/cms/ImagePro").then((m) => m.ImageProBlock));
 
 type P = Record<string, unknown>;
@@ -810,6 +811,7 @@ function Block({ block, data }: { block: CmsBlock; data: BlockData }) {
     case "aiServiceFinder": return <AiServiceFinderBlock p={p} />;
     case "servicesAssistant": return <AssistantBlock p={p} />;
     case "locations": return <LocationsBlock p={p} branches={data.locations} />;
+    case "areaFinder": return <AreaFinder p={p} places={data.places} />;
     case "heading": return <HeadingBlock p={p} />;
     case "list": return <ListBlock p={p} />;
     case "quote": return <QuoteBlock p={p} />;

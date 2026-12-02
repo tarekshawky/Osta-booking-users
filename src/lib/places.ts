@@ -3,7 +3,12 @@ import { API_BASE } from "@/lib/cms";
 
 export type PlaceLink = { path: string; nameEn: string; nameAr: string };
 export type PlaceEmirate = { slug: string; nameEn: string; nameAr: string; pageSlug: string | null };
-export type PlaceRow = { path: string; kind: "area" | "compound"; nameEn: string; nameAr: string; coverage: "active" | "limited" | "soon"; noindex: boolean; emirate: PlaceEmirate; publishedAt: string };
+export type PlaceRow = {
+  path: string; kind: "area" | "compound"; nameEn: string; nameAr: string; coverage: "active" | "limited" | "soon"; noindex: boolean; emirate: PlaceEmirate; publishedAt: string;
+  // Sent by the admin's list for the homepage area finder (older versions of the admin do not send them).
+  services?: { slug: string; nameEn: string; nameAr: string }[];
+  office?: { nameEn: string; nameAr: string; addressEn: string; addressAr: string } | null;
+};
 export type Place = PlaceRow & {
   parent: PlaceLink | null;
   text: Record<"h1En" | "h1Ar" | "answerEn" | "answerAr" | "introEn" | "introAr" | "localEn" | "localAr" | "imageAltEn" | "imageAltAr" | "seoTitleEn" | "seoTitleAr" | "seoDescriptionEn" | "seoDescriptionAr", string>;

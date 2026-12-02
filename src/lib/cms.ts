@@ -5,7 +5,7 @@ export type Cta = { label: Bi; url: string };
 
 export type CmsBlock = {
   id: string;
-  type: "hero" | "servicesGrid" | "richText" | "imageText" | "image" | "columns" | "faq" | "stats" | "cta" | "form" | "blogPreview" | "jobsList" | "subPages" | "serviceCatalog" | "homeSections" | "contactCards" | "bookingCalculator" | "weather" | "aiServiceFinder" | "servicesAssistant" | "locations"
+  type: "hero" | "servicesGrid" | "richText" | "imageText" | "image" | "columns" | "faq" | "stats" | "cta" | "form" | "blogPreview" | "jobsList" | "subPages" | "serviceCatalog" | "homeSections" | "contactCards" | "bookingCalculator" | "weather" | "aiServiceFinder" | "servicesAssistant" | "locations" | "areaFinder"
     | "heading" | "list" | "quote" | "announcement" | "gallery" | "slider" | "bgSection" | "showcase" | "cardsGrid" | "benefits" | "pricing" | "comparison" | "beforeAfter" | "promo" | "ctaButtons" | "contactBanner"
     | "mascotHero" | "homeSection" | "divider" | "steps" | "testimonials" | "logos" | "team" | "video" | "googleReviews" | "maintenancePackages" | "ductedCalculator" | "ductQuoteCalculator" | "splitQuoteCalculator" | "imagePro";
   props: Record<string, unknown>;
