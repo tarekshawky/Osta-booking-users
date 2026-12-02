@@ -14,6 +14,7 @@ import { SITE_URL } from "@/lib/siteUrl";
 import { GlobalCode } from "@/components/CodeInjection";
 import { RememberPage } from "@/components/RememberPage";
 import { BAR_COLOR, THEME_COOKIE, themeFrom } from "@/lib/theme";
+import { encodeEmail } from "@/lib/emailMask";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -72,7 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg">
-        <SiteProvider site={site}>
+        <SiteProvider site={{ ...site, settings: { ...site.settings, email: "", emailEnc: encodeEmail(site.settings.email) } }}>
           <LanguageProvider initialLang={initialLang}>
             <AuthProvider>{children}</AuthProvider>
             <ConsentManager />

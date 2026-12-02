@@ -9,8 +9,9 @@ import { fetchPlaces } from "@/lib/places";
 
 const BASE_URL = SITE_URL;
 
-// Rebuilt every 5 minutes, so pages, jobs and articles published later reach the sitemap without a new deployment.
-export const revalidate = 300;
+// Built on every request. The data it lists is cached for a few minutes by the fetches below, so pages, jobs and articles published
+// later reach the sitemap without a new deployment. (A cached copy of the whole file used to stay stale for hours.)
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

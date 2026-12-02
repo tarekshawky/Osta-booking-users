@@ -17,7 +17,7 @@ export type SiteMenuItem = {
 export type SiteSettings = {
   siteNameEn: string; siteNameAr: string; taglineEn: string; taglineAr: string; descriptionEn: string; descriptionAr: string;
   logoUrl: string; faviconUrl: string; defaultLocale: "en" | "ar"; allowIndexing: boolean; copyrightEn: string; copyrightAr: string;
-  phone: string; whatsapp: string; whatsappMessageEn: string; whatsappMessageAr: string; email: string;
+  phone: string; whatsapp: string; whatsappMessageEn: string; whatsappMessageAr: string; email: string; emailEnc?: string;
   addressEn: string; addressAr: string; hoursEn: string; hoursAr: string; mapsUrl: string; businessProfileUrl: string;
   headerCtaLabelEn: string; headerCtaLabelAr: string; headerCtaUrl: string; footerAreas: { en: string; ar: string }[];
   // WhatsApp chat pop-up (optional: older admin versions don't send these)
@@ -52,7 +52,7 @@ export const DEFAULT_SITE: SiteData = {
     descriptionEn: "Your comfort. Our priority. Manage your OSTA orders and invoices.", descriptionAr: "",
     logoUrl: "", faviconUrl: "", defaultLocale: "en", allowIndexing: true,
     copyrightEn: "All rights reserved.", copyrightAr: "جميع الحقوق محفوظة.",
-    phone: "+971 56 867 6036", whatsapp: "971568676036", whatsappMessageEn: "", whatsappMessageAr: "", email: "info@ostaservices.com",
+    phone: "+971 56 867 6036", whatsapp: "971568676036", whatsappMessageEn: "", whatsappMessageAr: "", email: "",
     addressEn: "", addressAr: "", hoursEn: "", hoursAr: "", mapsUrl: "", businessProfileUrl: "",
     headerCtaLabelEn: "Book Now", headerCtaLabelAr: "احجز الآن", headerCtaUrl: "/orders/new",
     footerAreas: [

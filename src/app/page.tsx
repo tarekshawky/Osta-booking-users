@@ -59,7 +59,6 @@ export default async function HomePage() {
     description: "AC repair, cleaning, installation, and home maintenance services across the UAE.",
     url: SITE_URL,
     telephone: site.settings.phone.replace(/[^\d+]/g, ""),
-    ...(site.settings.email ? { email: site.settings.email } : {}),
     ...officeLd(offices[0]),
     ...(site.social.length ? { sameAs: site.social.map((x) => x.url) } : {}),
     areaServed: [

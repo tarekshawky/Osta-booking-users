@@ -3,6 +3,7 @@
 import { Phone, Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
+import { RevealEmail } from "@/components/RevealEmail";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { telHref, whatsappHref } from "@/lib/site";
@@ -39,12 +40,16 @@ export function ContactClient() {
               <span className="text-xs text-text-muted" dir="ltr">{settings.phone}</span>
             </a>
           )}
-          {settings.email && (
-            <a href={`mailto:${settings.email}`} className="osta-card flex flex-col items-center gap-2 p-6">
-              <Mail size={22} className="text-accent-2" />
-              <span className="text-sm font-semibold text-text">{t("contact.email")}</span>
-              <span className="text-xs text-text-muted">{settings.email}</span>
-            </a>
+          {settings.emailEnc && (
+            <RevealEmail className="osta-card flex flex-col items-center gap-2 p-6">
+              {(email, hint) => (
+                <>
+                  <Mail size={22} className="text-accent-2" />
+                  <span className="text-sm font-semibold text-text">{t("contact.email")}</span>
+                  <span className="text-xs text-text-muted">{email ?? hint}</span>
+                </>
+              )}
+            </RevealEmail>
           )}
         </div>
 

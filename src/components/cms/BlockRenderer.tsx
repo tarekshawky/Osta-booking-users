@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { onDark } from "@/lib/theme";
+import { RevealEmail } from "@/components/RevealEmail";
 import { JOBS_PATH, jobPath } from "@/lib/jobsPaths";
 import { CatalogBrowser } from "@/components/services/CatalogBrowser";
 import { ChevronDown, ChevronRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -629,12 +630,16 @@ function ContactCards({ p }: { p: P }) {
             <span className="text-xs text-text-muted" dir="ltr">{settings.phone}</span>
           </a>
         )}
-        {settings.email && (
-          <a href={`mailto:${settings.email}`} className="osta-card osta-pick flex flex-col items-center gap-2 p-6">
-            <Mail size={22} className="text-accent-2" />
-            <span className="text-sm font-semibold text-text">{t("contact.email")}</span>
-            <span className="text-xs text-text-muted">{settings.email}</span>
-          </a>
+        {settings.emailEnc && (
+          <RevealEmail className="osta-card osta-pick flex flex-col items-center gap-2 p-6">
+            {(email, hint) => (
+              <>
+                <Mail size={22} className="text-accent-2" />
+                <span className="text-sm font-semibold text-text">{t("contact.email")}</span>
+                <span className="text-xs text-text-muted">{email ?? hint}</span>
+              </>
+            )}
+          </RevealEmail>
         )}
       </div>
       {(address || hours) && (
