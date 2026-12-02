@@ -16,7 +16,9 @@ export function SiteLogo({ size = "md" }: { size?: "sm" | "md" | "lg" | "xl" | "
   // Media-library logos come in several widths; the logo is at most 160px tall (320px on high-density screens), so ask for the small ones.
   const lib = /\/api\/media\/[^/?]+$/.test(settings.logoUrl);
   const src = lib ? `${settings.logoUrl}?w=480` : settings.logoUrl;
-  const srcSet = lib ? `${settings.logoUrl}?w=480 480w, ${settings.logoUrl}?w=960 960w` : undefined;
+  const srcSet = lib ? `${settings.logoUrl}?w=240 240w, ${settings.logoUrl}?w=480 480w, ${settings.logoUrl}?w=960 960w` : undefined;
+  // The logo is as wide as it is tall, so its width on screen follows the heights above: a phone only needs the small copy.
+  const sizes = { sm: "24px", md: "32px", lg: "48px", xl: "(min-width: 768px) 160px, 80px", nav: "(min-width: 1024px) 104px, (min-width: 768px) 160px, 80px" }[size];
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} srcSet={srcSet} sizes={lib ? "160px" : undefined} alt={lang === "ar" ? settings.siteNameAr : settings.siteNameEn} width={160} height={160} className={`osta-site-logo ${h} w-auto max-w-[60vw] object-contain`} />;
+  return <img src={src} srcSet={srcSet} sizes={lib ? sizes : undefined} alt={lang === "ar" ? settings.siteNameAr : settings.siteNameEn} width={160} height={160} className={`osta-site-logo ${h} w-auto max-w-[60vw] object-contain`} />;
 }

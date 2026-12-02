@@ -11,6 +11,9 @@ describe("securityHeaders", () => {
     expect(get(h, "X-Content-Type-Options")).toBe("nosniff");
     expect(get(h, "Referrer-Policy")).toBe("strict-origin-when-cross-origin");
   });
+  it("separates the page from windows of other sites, and still lets it open pop-ups", () => {
+    expect(get(securityHeaders(), "Cross-Origin-Opener-Policy")).toBe("same-origin-allow-popups");
+  });
   it("only lets the site itself frame its pages, unless an admin address is given", () => {
     expect(get(securityHeaders(), "Content-Security-Policy")).toMatch(/frame-ancestors 'self'(;|$)/);
     expect(get(securityHeaders({ framedBy: ["https://osta-invoices.vercel.app"] }), "Content-Security-Policy")).toContain("frame-ancestors 'self' https://osta-invoices.vercel.app");

@@ -110,11 +110,11 @@ html[dir="rtl"] body {
 }
 
 .osta-wa {
-  transition: bottom 0.2s;
+  transition: transform 0.2s; /* moved with transform, not bottom: a moving "bottom" cannot run on the graphics layer */
 }
 
 html[data-consent-bar] .osta-wa {
-  bottom: 9rem;
+  transform: translateY(-7.75rem); /* 9rem above the edge in total, as the button sits at 1.25rem */
 }
 
 /* An area page has WhatsApp in its own bar on phones, so the floating button would only cover it. */

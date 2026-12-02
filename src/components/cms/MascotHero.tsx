@@ -18,7 +18,7 @@ type Props = {
 };
 
 // The admin's media library serves several widths; the mascot is the page's one important picture, so it loads first.
-const mascotSources = (url: string) => (/\/api\/media\/[^/?]+$/.test(url) ? { src: `${url}?w=960`, srcSet: `${url}?w=480 480w, ${url}?w=960 960w, ${url}?w=1600 1600w` } : { src: url });
+const mascotSources = (url: string) => (/\/api\/media\/[^/?]+$/.test(url) ? { src: `${url}?w=960`, srcSet: `${url}?w=480 480w, ${url}?w=640 640w, ${url}?w=960 960w, ${url}?w=1600 1600w` } : { src: url });
 
 // Line drawings on the panel: decoration only, with no words in them.
 function Drawings() {

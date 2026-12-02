@@ -19,6 +19,9 @@ export function securityHeaders(opts: { framedBy?: string[] } = {}): Header[] {
   ].join("; ");
   return [
     { key: "Content-Security-Policy", value: csp },
+    // Keeps other sites' windows from reaching this page through window.opener. Pop-ups this site opens (WhatsApp, maps) still work, and
+    // the admin's preview frame is not affected: the policy only applies to a page opened on its own, never to one shown inside a frame.
+    { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     // geolocation stays on for this site: the booking form has a "use my location" button
