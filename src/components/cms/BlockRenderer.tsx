@@ -649,9 +649,9 @@ function ContactCards({ p }: { p: P }) {
       {(address || hours) && (
         <div className="osta-card mx-auto mt-4 flex max-w-md flex-col gap-3 p-5 text-start text-sm text-text-muted">
           {address && (
-            <p className="flex gap-2 whitespace-pre-line"><MapPin size={16} className="mt-0.5 shrink-0 text-accent-2" />
+            <address className="flex gap-2 whitespace-pre-line not-italic"><MapPin size={16} className="mt-0.5 shrink-0 text-accent-2" />
               {settings.mapsUrl ? <a href={settings.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-text">{address}</a> : address}
-            </p>
+            </address>
           )}
           {hours && <p className="flex gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-accent-2" />{hours}</p>}
         </div>

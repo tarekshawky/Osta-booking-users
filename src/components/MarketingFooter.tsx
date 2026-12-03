@@ -106,7 +106,7 @@ export function MarketingFooter() {
               <li><a href={telHref(settings.phone)} className={FOOT_LINK} dir="ltr">{settings.phone}</a></li>
             )}
             {settings.emailEnc && <li><RevealEmail className={`${FOOT_LINK} text-start`}>{(email) => email ?? t("contact.email")}</RevealEmail></li>}
-            {pick(settings.addressEn, settings.addressAr) && <li className="whitespace-pre-line">{pick(settings.addressEn, settings.addressAr)}</li>}
+            {pick(settings.addressEn, settings.addressAr) && <li><address className="whitespace-pre-line not-italic">{pick(settings.addressEn, settings.addressAr)}</address></li>}
             {pick(settings.hoursEn, settings.hoursAr) && <li>{pick(settings.hoursEn, settings.hoursAr)}</li>}
             <li><Link href="/contact" className={`${FOOT_LINK} ${isActivePath(pathname, "/contact") ? FOOT_ACTIVE : ""}`}>{t("nav.contact")}</Link></li>
           </ul>
