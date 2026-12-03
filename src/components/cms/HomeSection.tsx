@@ -19,8 +19,8 @@ type Props = {
   googleFigures?: string; reviewsBranch?: string; buttons?: Cta[]; planButton?: Bi; planLink?: string; whatsappButton?: string; whatsappLabel?: Bi; mascotUrl?: string; mascotAlt?: Bi;
 };
 
-const TINTS = ["#3f8cff,#1f5fe0", "#2fd2cc,#0e95a0", "#6d9bff,#2a50c8", "#ff9f5f,#ea5420", "#40e0a4,#0d9a6c", "#ffcb47,#e08a00", "#ff6fb0,#c9267f", "#a98bff,#6b3fe4"];
-const tint = (i: number) => ({ background: `linear-gradient(135deg, ${TINTS[i % TINTS.length]})` });
+// Eight colour pairs for the icon tiles and the covers: classes in the style file (t0 to t7), not a style written on each element.
+const TINT_COUNT = 8;
 
 export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData }) {
   const p = block.props as Props;
@@ -35,7 +35,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
   if (kind === "trust" && items.length) {
     body = (
       <ul className={s.trust}>
-        {items.map((i, n) => <li key={n} className={s.card}><span className={s.tile} style={tint(n + 2)} aria-hidden><DynamicIcon name={i.icon || "Check"} size={18} /></span><span><strong>{bi(i.title)}</strong><small>{bi(i.text)}</small></span></li>)}
+        {items.map((i, n) => <li key={n} className={s.card}><span className={`${s.tile} ${s[`t${(n + 2) % TINT_COUNT}`]}`} aria-hidden><DynamicIcon name={i.icon || "Check"} size={18} /></span><span><strong>{bi(i.title)}</strong><small>{bi(i.text)}</small></span></li>)}
       </ul>
     );
   }
@@ -47,7 +47,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
         {list.map((x, n) => (
           <li key={x.slug}>
             <Link href={`/services/${x.slug}`} className={`${s.card} ${s.service}`}>
-              <span className={s.tile} style={tint(n)} aria-hidden><DynamicIcon name={x.iconName || "Wrench"} size={20} /></span>
+              <span className={`${s.tile} ${s[`t${n % TINT_COUNT}`]}`} aria-hidden><DynamicIcon name={x.iconName || "Wrench"} size={20} /></span>
               <strong>{ar ? x.nameAr || x.nameEn : x.nameEn}</strong>
               <small className={s.clamp}>{ar ? x.shortDescriptionAr || x.shortDescriptionEn : x.shortDescriptionEn}</small>
               <span className={s.foot}><span>{x.priceFrom ? priceFromLabel(x.priceFrom, ar ? "ar" : "en") : ""}</span><span className={s.go} aria-hidden><ChevronRight size={15} /></span></span>
@@ -94,7 +94,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
     ];
     if (items.length || figures.length) body = (
       <div className={`${s.why} ${figures.length ? "" : s.whyOne}`}>
-        {items.length > 0 && <ul className={`${s.card} ${s.reasons}`}>{items.map((i, n) => <li key={n}><span className={s.tile} style={tint(n + 2)} aria-hidden><DynamicIcon name={i.icon || "Check"} size={17} /></span><span><strong>{bi(i.title)}</strong><small>{bi(i.text)}</small></span></li>)}</ul>}
+        {items.length > 0 && <ul className={`${s.card} ${s.reasons}`}>{items.map((i, n) => <li key={n}><span className={`${s.tile} ${s[`t${(n + 2) % TINT_COUNT}`]}`} aria-hidden><DynamicIcon name={i.icon || "Check"} size={17} /></span><span><strong>{bi(i.title)}</strong><small>{bi(i.text)}</small></span></li>)}</ul>}
         {figures.length > 0 && <dl className={`${s.card} ${s.figures}`}>{figures.map((f, n) => <div key={n}><dt>{f.label}</dt><dd dir="ltr">{f.value}</dd></div>)}</dl>}
       </div>
     );
@@ -147,7 +147,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className={`${s.card} ${s.guide}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <span className={s.cover} style={tint([0, 4, 3][n % 3])}>{post.coverImageUrl ? <img {...imgProps(post.coverImageUrl, "(max-width: 639px) 90vw, 400px")} alt="" /> : <DynamicIcon name="Snowflake" size={34} aria-hidden />}</span>
+              <span className={`${s.cover} ${s[`t${[0, 4, 3][n % 3]}`]}`}>{post.coverImageUrl ? <img {...imgProps(post.coverImageUrl, "(max-width: 639px) 90vw, 400px")} alt="" /> : <DynamicIcon name="Snowflake" size={34} aria-hidden />}</span>
               {post.category && <small>{ar ? post.category.nameAr || post.category.nameEn : post.category.nameEn}</small>}
               <strong>{ar ? post.titleAr || post.titleEn : post.titleEn}</strong>
               <span className={s.read}>{ar ? "اقرأ" : "Read"} <ArrowRight size={13} aria-hidden /></span>

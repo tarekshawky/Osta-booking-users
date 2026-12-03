@@ -68,7 +68,7 @@ export function MarketingFooter() {
                     {/* The same round button as before. A known platform shows its official icon (and takes its own colour on hover); anything else keeps the two-letter badge. */}
                     <a
                       href={s.url} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}
-                      style={icon ? ({ "--brand": icon.color } as React.CSSProperties) : undefined}
+                      data-social={icon ? s.platform : undefined}
                       className={`flex h-9 min-w-9 items-center justify-center rounded-full border border-card-border px-2 text-xs font-bold uppercase text-text-muted transition-colors ${icon ? "hover:border-[var(--brand)] hover:bg-[color-mix(in_srgb,var(--brand)_14%,transparent)] hover:text-[var(--brand)] focus-visible:border-[var(--brand)] focus-visible:text-[var(--brand)]" : "hover:border-accent hover:text-accent-2"}`}
                     >
                       {icon ? <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0" fill="currentColor" role="img" aria-hidden="true"><path d={icon.path} /></svg> : name.slice(0, 2)}

@@ -138,3 +138,13 @@
 @media (prefers-reduced-motion: reduce) {
   .service, .guide, .faq summary svg { transition: none; }
 }
+
+/* Colour pairs of the icon tiles and covers (see TINT_COUNT in HomeSection.tsx). */
+.t0 { background: linear-gradient(135deg, #3f8cff,#1f5fe0); }
+.t1 { background: linear-gradient(135deg, #2fd2cc,#0e95a0); }
+.t2 { background: linear-gradient(135deg, #6d9bff,#2a50c8); }
+.t3 { background: linear-gradient(135deg, #ff9f5f,#ea5420); }
+.t4 { background: linear-gradient(135deg, #40e0a4,#0d9a6c); }
+.t5 { background: linear-gradient(135deg, #ffcb47,#e08a00); }
+.t6 { background: linear-gradient(135deg, #ff6fb0,#c9267f); }
+.t7 { background: linear-gradient(135deg, #a98bff,#6b3fe4); }

@@ -98,7 +98,7 @@ export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }
         {p.drawings !== "no" && <Drawings />}
 
         {p.mascotUrl && (
-          <div className={s.mascot} style={{ "--mascot-size": size } as React.CSSProperties}>
+          <div className={s.mascot} data-size={Math.round(size * 100)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...mascotSources(p.mascotUrl)} sizes="(max-width: 639px) 80vw, 720px" alt={bi(p.mascotAlt)} width={1254} height={1254} fetchPriority="high" decoding="async" />
           </div>

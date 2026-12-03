@@ -474,3 +474,12 @@ html[data-theme="light"] .auth-theme {
 .af-primary:hover, .af-secondary:hover { filter: brightness(1.1); }
 :is(.af-emirate, .af-area, .af-primary, .af-secondary):focus-visible { outline: 3px solid #bcd1ff; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .af-emirate { transition: none; } }
+
+/* The colour a social button takes on hover (the platform's own). One rule per platform in SOCIAL_ICONS: a test keeps the two lists the same. */
+[data-social="facebook"] { --brand: #1877F2; }
+[data-social="instagram"] { --brand: #E4405F; }
+[data-social="linkedin"] { --brand: #0A66C2; }
+[data-social="tiktok"] { --brand: #FE2C55; }
+[data-social="youtube"] { --brand: #FF0000; }
+[data-social="x"] { --brand: #FFFFFF; }
+[data-social="whatsapp"] { --brand: #25D366; }
