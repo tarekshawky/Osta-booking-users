@@ -11,7 +11,8 @@ import { whatsappHref } from "@/lib/site";
 import { COVERAGE_LABEL, finderWhatsAppText, groupByEmirate, searchPlaces } from "@/lib/areaFinder";
 import type { Bi } from "@/lib/cms";
 import type { PlaceRow } from "@/lib/places";
-import s from "./AreaFinder.module.css";
+// Class names are written as s.name and become "af-name" (global rules in globals.css).
+const s = new Proxy({} as Record<string, string>, { get: (_t, k) => `af-${String(k)}` });
 
 // "Find our services in your area". Every emirate, area, status, service, office and page address comes from the published areas of
 // Website → Location Manager (passed in as `places`); nothing is typed or kept here.

@@ -407,3 +407,70 @@ html[data-theme="light"] .auth-theme {
   .auth-particle { opacity: 0.35; }
   .auth-btn, .auth-feature, .auth-field { transition: none; }
 }
+
+/* "Find our services in your area" (the homepage area block). These are global rules with an af- prefix, not a CSS module: a module of a block that loads on demand
+   becomes a separate style file, and a style file in the head holds back the first paint. Here they travel inside the page with the other styles. */
+.af-root { background: radial-gradient(60% 70% at 10% 0%, #14307a 0%, transparent 70%), #07102b; color: #f2f6ff; padding: 56px 16px; }
+.af-inner { margin-inline: auto; max-width: 1120px; }
+.af-head { text-align: center; }
+.af-title { font-size: clamp(1.6rem, 4.5vw, 2.4rem); font-weight: 800; line-height: 1.15; }
+.af-subtitle { margin: 10px auto 0; max-width: 560px; color: #a9b9e6; font-size: 0.95rem; }
+
+.af-search { position: relative; margin: 22px auto 0; max-width: 520px; display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 52px; border-radius: 999px; background: #0f1d47; border: 1px solid #2a3f86; text-align: start; }
+.af-search:focus-within { border-color: #6ea0ff; box-shadow: 0 0 0 3px rgba(110, 160, 255, 0.25); }
+.af-search svg { flex: none; color: #8fb0f5; }
+.af-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font-size: 16px; min-height: 48px; }
+.af-search input::placeholder { color: #8196c8; }
+.af-results { position: absolute; inset-inline: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 6px; list-style: none; border-radius: 18px; background: #0f1d47; border: 1px solid #2a3f86; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); max-height: 320px; overflow: auto; }
+.af-results button { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; border-radius: 12px; background: transparent; color: #fff; text-align: start; cursor: pointer; }
+.af-results button:hover, .af-results button:focus-visible { background: #1a2d6a; outline: 0; }
+.af-results small { margin-inline-start: auto; color: #8fa5d8; }
+.af-none { padding: 12px; color: #9fb0dd; }
+
+.af-grid { display: grid; gap: 16px; margin-top: 28px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .af-grid { grid-template-columns: 1fr 1fr; } .af-emirates { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .af-grid { grid-template-columns: 230px 1fr 340px; align-items: start; } .af-emirates { grid-column: auto; } }
+
+.af-emirates { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (min-width: 1024px) { .af-emirates { flex-direction: column; flex-wrap: nowrap; } }
+.af-emirate { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 10px 16px; border-radius: 16px; background: #0d1a40; border: 1px solid #22377c; color: #e8eefc; font-weight: 700; cursor: pointer; text-align: start; transition: transform 0.15s; }
+.af-emirate small { color: #93a8dd; font-weight: 500; white-space: nowrap; }
+.af-emirate:hover { border-color: #4a70d8; }
+@media (max-width: 1023px) { .af-emirate { flex: 1 1 auto; } }
+.af-on { background: linear-gradient(135deg, #2f6bff, #5a8cff); border-color: transparent; color: #fff; box-shadow: 0 10px 26px rgba(47, 107, 255, 0.35); }
+.af-emirate.af-on small { color: #e3ecff; }
+
+.af-areas { border-radius: 20px; padding: 18px; background: #0b1737; border: 1px solid #1d3270; }
+.af-areaList { display: flex; flex-wrap: wrap; gap: 8px; }
+.af-areaList[hidden] { display: none; }
+.af-area { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 999px; background: #12224f; border: 1px solid #2a3f86; color: #eef3ff; font-size: 0.92rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.af-area:hover { border-color: #6ea0ff; }
+.af-area.af-on { background: linear-gradient(135deg, #2f6bff, #5a8cff); border-color: transparent; color: #fff; }
+.af-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; color: #9fb0dd; font-size: 0.8rem; }
+.af-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.af-dot { display: inline-block; width: 10px; height: 10px; flex: none; border-radius: 50%; background: #8b94ad; }
+.af-dot.af-active { background: #2ecc71; }
+.af-dot.af-limited { background: #f5c542; }
+.af-dot.af-soon { background: #8b94ad; }
+
+.af-panel { border-radius: 20px; padding: 20px; background: linear-gradient(180deg, #12275f, #0c1a45); border: 1px solid #2a3f86; min-height: 220px; }
+@media (min-width: 720px) and (max-width: 1023px) { .af-panel { grid-column: 2; grid-row: 2; } .af-areas { grid-column: 1; grid-row: 2; } }
+.af-hint { display: flex; align-items: center; gap: 10px; color: #a9b9e6; font-size: 0.95rem; }
+.af-where { color: #8fb0f5; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.af-areaName { margin-top: 2px; font-size: 1.5rem; font-weight: 800; }
+.af-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: rgba(255, 255, 255, 0.08); }
+.af-badge.af-active { color: #7ef0ae; } .af-badge.af-limited { color: #ffd966; } .af-badge.af-soon { color: #c3c9da; }
+.af-label { margin-top: 16px; color: #8fb0f5; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.af-services { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.af-services a { display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #eaf0ff; font-size: 0.82rem; text-decoration: none; }
+.af-services a:hover { background: rgba(255, 255, 255, 0.2); }
+.af-office { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: 0.9rem; }
+.af-office span { color: #a9b9e6; }
+.af-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.af-primary, .af-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; text-decoration: none; }
+.af-primary { background: linear-gradient(135deg, #2f6bff, #5a8cff); color: #fff; }
+.af-secondary { border: 1px solid #3d5ab3; color: #fff; background: rgba(255, 255, 255, 0.06); }
+.af-primary:hover, .af-secondary:hover { filter: brightness(1.1); }
+:is(.af-emirate, .af-area, .af-primary, .af-secondary):focus-visible { outline: 3px solid #bcd1ff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .af-emirate { transition: none; } }
