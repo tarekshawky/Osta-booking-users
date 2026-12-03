@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { breadcrumbJsonLd, entryJsonLd, entryLang, entryPath, pickText, withLang, type KEntryPage } from "./knowledgePages";
+import { breadcrumbJsonLd, entryJsonLd, entryLang, entryPath, pickText, safeAttachments, withLang, type KEntryPage } from "./knowledgePages";
 
 const page = (o: Partial<KEntryPage["entry"]> = {}): KEntryPage => ({
   indexable: true, breadcrumb: [],
@@ -37,5 +37,18 @@ describe("structured data", () => {
   it("uses the language that exists", () => {
     const [a] = entryJsonLd(page({ langs: ["ar"] }), "en", "https://x.test", "Osta") as Record<string, unknown>[];
     expect(a.inLanguage).toBe("ar");
+  });
+});
+
+describe("attachments", () => {
+  it("draws only safe addresses and videos with a known player", () => {
+    const list = safeAttachments([
+      { url: "https://x.test/a.pdf", name: "A", kind: "file" }, { url: "javascript:alert(1)", name: "bad", kind: "file" }, { url: "/img/p.png", name: "", kind: "image" },
+      { url: "https://youtu.be/dQw4w9WgXcQ", name: "V", kind: "video", embed: { kind: "embed", src: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" } },
+      { url: "https://evil.test/v", name: "E", kind: "video", embed: { kind: "embed", src: "https://evil.test/embed/x" } }, { url: "https://x.test/v", name: "N", kind: "video" },
+      { url: "https://x.test/c.mp4", name: "F", kind: "video", embed: { kind: "file", src: "https://x.test/c.mp4" } },
+    ]);
+    expect(list.map((a) => a.name)).toEqual(["A", "", "V", "F"]);
+    expect(safeAttachments(undefined)).toEqual([]);
   });
 });

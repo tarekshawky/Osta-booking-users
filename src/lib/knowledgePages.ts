@@ -6,8 +6,9 @@ import { richToText } from "@/lib/richText";
 export type Lang = "en" | "ar";
 export type KCategory = { key: string; parentKey: string | null; titleEn: string; titleAr: string; descriptionEn: string; descriptionAr: string; count: number; directCount: number };
 export type KCard = { slug: string; sectionKey: string; sectionTitleEn: string; sectionTitleAr: string; type: string; titleEn: string; titleAr: string; excerptEn: string; excerptAr: string; tags: string[]; langs: Lang[]; updatedAt: string };
-export type KEntry = KCard & { htmlEn: string; htmlAr: string; sourceUrl: string; verifiedAt: string | null; topics: string[]; schemaOn: boolean; services: { slug: string; nameEn: string; nameAr: string }[]; related: KCard[] };
+export type KEntry = KCard & { htmlEn: string; htmlAr: string; sourceUrl: string; verifiedAt: string | null; topics: string[]; schemaOn: boolean; services: { slug: string; nameEn: string; nameAr: string }[]; related: KCard[]; attachments?: KAttachment[] };
 
+export type KAttachment = { url: string; name: string; kind: "file" | "video" | "image"; embed?: { kind: "embed" | "file"; src: string } };
 export type KIndex = { indexable: boolean; categories: KCategory[]; latest: KCard[]; total: number };
 export type KCategoryPage = { indexable: boolean; category: KCategory; breadcrumb: KCategory[]; children: KCategory[]; siblings: KCategory[]; entries: KCard[]; page: number; pages: number; total: number };
 export type KEntryPage = { indexable: boolean; entry: KEntry; breadcrumb: KCategory[] };
@@ -73,4 +74,10 @@ export function entryJsonLd(page: KEntryPage, lang: Lang, siteUrl: string, siteN
   ];
   if (e.type === "FAQ" && e.schemaOn) out.push({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: shown, mainEntity: [{ "@type": "Question", name: title, acceptedAnswer: { "@type": "Answer", text: richToText(html) } }] });
   return out;
+}
+
+const SAFE_ADDRESS = /^(https:\/\/\S+|\/(?!\/)\S*)$/;
+// The attachments of an entry that are safe to draw: https or site addresses only, and a video only with a player address of a known kind.
+export function safeAttachments(list: KAttachment[] | undefined): KAttachment[] {
+  return (list ?? []).filter((a) => SAFE_ADDRESS.test(a.url) && (a.kind !== "video" || (!!a.embed && SAFE_ADDRESS.test(a.embed.src) && (a.embed.kind === "file" || /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|player\.vimeo\.com\/video\/)/.test(a.embed.src)))));
 }

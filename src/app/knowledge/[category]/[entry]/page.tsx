@@ -4,7 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { EntryCards } from "@/components/knowledge/EntryCards";
 import { KnowledgeFrame } from "@/components/knowledge/KnowledgeFrame";
 import { RichHtml } from "@/components/cms/RichInline";
-import { breadcrumbJsonLd, entryJsonLd, entryLang, entryPath, fetchKnowledgeEntry, fetchKnowledgeIndex, pickText, withLang, type KEntryPage, type Lang } from "@/lib/knowledgePages";
+import { breadcrumbJsonLd, entryJsonLd, entryLang, entryPath, fetchKnowledgeEntry, fetchKnowledgeIndex, pickText, safeAttachments, withLang, type KEntryPage, type Lang } from "@/lib/knowledgePages";
 import { fetchSite } from "@/lib/site";
 import { serverLang } from "@/lib/serverLang";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -61,6 +61,33 @@ export default async function KnowledgeEntryPage({ params, searchParams }: Props
         <h1 className="mt-1 text-3xl font-bold leading-tight text-text">{pickText(shown, e.titleEn, e.titleAr)}</h1>
         {shown !== lang && <p className="mt-2 text-xs text-text-faint">{t("This article is available in English only.", "هذا المقال متاح بالعربية فقط.")}</p>}
         <RichHtml html={html} className="mt-6" />
+        {safeAttachments(e.attachments).length > 0 && (
+          <section aria-labelledby="att" className="mt-8">
+            <h2 id="att" className="text-base font-bold text-text">{t("Files, videos and pictures", "ملفات وفيديوهات وصور")}</h2>
+            <div className="mt-3 flex flex-col gap-4">
+              {safeAttachments(e.attachments).filter((a) => a.kind === "video").map((a) => (
+                <figure key={a.url}>
+                  {a.embed?.kind === "embed"
+                    ? <div className="relative aspect-video overflow-hidden rounded-xl border border-card-border"><iframe src={a.embed.src} title={a.name || t("Video", "فيديو")} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="absolute inset-0 h-full w-full" /></div>
+                    : <video controls preload="metadata" src={a.embed?.src} className="w-full rounded-xl border border-card-border" />}
+                  {a.name && <figcaption className="mt-1 text-xs text-text-muted">{a.name}</figcaption>}
+                </figure>
+              ))}
+              {safeAttachments(e.attachments).filter((a) => a.kind === "image").map((a) => (
+                <figure key={a.url}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.url} alt={a.name} loading="lazy" decoding="async" className="h-auto max-w-full rounded-xl" />
+                  {a.name && <figcaption className="mt-1 text-xs text-text-muted">{a.name}</figcaption>}
+                </figure>
+              ))}
+              <ul className="flex flex-col gap-2">
+                {safeAttachments(e.attachments).filter((a) => a.kind === "file").map((a) => (
+                  <li key={a.url}><a href={a.url} {...(a.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="inline-flex items-center gap-2 rounded-xl border border-card-border px-4 py-2 text-sm font-semibold text-accent-2 hover:bg-card">{a.name || a.url}</a></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
         {e.tags.length > 0 && <ul className="mt-6 flex flex-wrap gap-2" aria-label={t("Tags", "الوسوم")}>{e.tags.map((tag) => <li key={tag}><Link href={withLang(`/knowledge?q=${encodeURIComponent(tag)}`, explicit)} className="rounded-full border border-card-border px-3 py-1 text-xs text-text-muted hover:text-text">{tag}</Link></li>)}</ul>}
         <dl className="mt-8 grid gap-1 border-t border-card-border pt-4 text-xs text-text-muted">
           {e.verifiedAt && <div className="flex gap-2"><dt className="font-semibold text-text">{t("Last checked", "آخر مراجعة")}</dt><dd>{day(e.verifiedAt, lang)}</dd></div>}

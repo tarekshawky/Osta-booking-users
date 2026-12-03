@@ -304,6 +304,11 @@ html[data-consent-bar] .osta-wa {
 .rich-text a:hover { opacity: 0.8; }
 .rich-text img { display: block; max-width: 100%; height: auto; border-radius: 0.75rem; }
 .rich-text hr { border: 0; border-top: 1px solid var(--card-border, currentColor); opacity: 0.4; }
+/* Tables from the admin editor: they scroll sideways on a phone instead of widening the page. */
+.rich-text table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.92rem; }
+.rich-text th, .rich-text td { border: 1px solid var(--card-border, currentColor); padding: 0.5rem 0.75rem; vertical-align: top; text-align: start; }
+.rich-text th { font-weight: 700; background: color-mix(in srgb, var(--card-border, currentColor) 25%, transparent); }
+.rich-text td > p, .rich-text th > p { margin: 0; }
 .rich-text mark { border-radius: 0.2em; padding: 0 0.15em; color: inherit; }
 
 /* Per-block "content size" for each device (set in the admin under Responsive). zoom scales the block's text, spacing and pictures
