@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { adminOrigins, securityHeaders } from "./src/lib/securityHeaders";
+import { OLD_SITE_REDIRECTS } from "./src/lib/oldSiteRedirects";
 
 // The admin that shows the website's draft preview in a frame: the API address, plus any extra addresses in ADMIN_FRAME_ORIGINS.
 const framedBy = adminOrigins({ apiBase: process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1", extra: process.env.ADMIN_FRAME_ORIGINS });
@@ -8,6 +9,10 @@ const nextConfig: NextConfig = {
   // The page's styles stay in their own two files, not inside every page: measured on the home page, putting them inside made the page about
   // 20 KB heavier on every visit and PageSpeed fell from about 95 to 90, while the files are kept by the browser between pages.
   poweredByHeader: false, // do not announce the framework in every response
+  // Old addresses of the previous website lead to the matching page here (see src/lib/oldSiteRedirects.ts).
+  async redirects() {
+    return OLD_SITE_REDIRECTS;
+  },
   async headers() {
     // Development needs eval for hot reload, so the policy is for the real (production) site only.
     if (process.env.NODE_ENV !== "production") return [];
