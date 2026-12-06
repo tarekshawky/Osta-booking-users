@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE_URL}/services`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/pricing`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE_URL}/blog`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${BASE_URL}/blogs`, changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE_URL}/policies`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/contact`, changeFrequency: "monthly", priority: 0.5 },
@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const res = await api.blogPosts({ pageSize: 50 });
     blogRoutes = res.data.map((p) => ({
-      url: `${BASE_URL}/blog/${p.slug}`,
+      url: `${BASE_URL}/blogs/${p.slug}`,
       lastModified: p.publishedAt ?? undefined,
       changeFrequency: "monthly" as const,
       priority: 0.6,
@@ -85,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     categoryRoutes = (await api.blogCategories())
       .filter((c) => c.indexable)
-      .map((c) => ({ url: `${BASE_URL}/blog/category/${c.slug}`, changeFrequency: "weekly" as const, priority: 0.6 }));
+      .map((c) => ({ url: `${BASE_URL}/blogs/category/${c.slug}`, changeFrequency: "weekly" as const, priority: 0.6 }));
   } catch {
     // Same as above.
   }

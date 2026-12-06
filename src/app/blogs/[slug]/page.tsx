@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     keywords: keywordList(pick(lang, post.seoKeywordsEn, post.seoKeywordsAr)),
     // One address per article: the plain /blog/<slug>, whatever category the visitor came from.
-    alternates: { canonical: `/blog/${slug}` },
+    alternates: { canonical: `/blogs/${slug}` },
     openGraph: {
       title,
       description,
@@ -58,7 +58,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       description: pick(lang, post.excerptEn, post.excerptAr),
       datePublished: post.publishedAt,
       inLanguage: lang,
-      mainEntityOfPage: `${SITE_URL}/blog/${slug}`,
+      mainEntityOfPage: `${SITE_URL}/blogs/${slug}`,
       author: { "@type": "Organization", name: post.authorName || "OSTA Services" },
       publisher: { "@type": "Organization", name: "OSTA Services" },
       ...(catName ? { articleSection: catName } : {}),
@@ -69,9 +69,9 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: pick(lang, "Home", "الرئيسية"), item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: pick(lang, "Blog", "المدونة"), item: `${SITE_URL}/blog` },
-        ...(post.category ? [{ "@type": "ListItem", position: 3, name: catName, item: `${SITE_URL}/blog/category/${post.category.slug}` }] : []),
-        { "@type": "ListItem", position: post.category ? 4 : 3, name: pick(lang, post.titleEn, post.titleAr), item: `${SITE_URL}/blog/${slug}` },
+        { "@type": "ListItem", position: 2, name: pick(lang, "Blog", "المدونة"), item: `${SITE_URL}/blogs` },
+        ...(post.category ? [{ "@type": "ListItem", position: 3, name: catName, item: `${SITE_URL}/blogs/category/${post.category.slug}` }] : []),
+        { "@type": "ListItem", position: post.category ? 4 : 3, name: pick(lang, post.titleEn, post.titleAr), item: `${SITE_URL}/blogs/${slug}` },
       ],
     },
   ];

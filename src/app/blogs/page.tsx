@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
     title: pick(lang, TITLE.en, TITLE.ar),
     description: pick(lang, DESCRIPTION.en, DESCRIPTION.ar),
     // One address per page: ?page=1 is the same page as /blog, and search results are not offered to search engines.
-    alternates: { canonical: blogListPath("/blog", page) },
+    alternates: { canonical: blogListPath("/blogs", page) },
     ...(q ? { robots: { index: false, follow: true } } : {}),
   };
   return overrideMetadata("blog", built);
@@ -35,5 +35,5 @@ export default async function BlogPage({ searchParams }: { searchParams: Search 
   if (cms) return <CmsRouteView page={cms} />;
   const { page: p, q = "" } = await searchParams;
   const data = await loadBlogIndex({ page: parsePage(p), q: q.trim().slice(0, 100) });
-  return <BlogIndex categories={data.categories} active={null} posts={data.posts} featured={data.featured} page={data.page} totalPages={data.totalPages} total={data.total} q={q.trim().slice(0, 100)} basePath="/blog" />;
+  return <BlogIndex categories={data.categories} active={null} posts={data.posts} featured={data.featured} page={data.page} totalPages={data.totalPages} total={data.total} q={q.trim().slice(0, 100)} basePath="/blogs" />;
 }

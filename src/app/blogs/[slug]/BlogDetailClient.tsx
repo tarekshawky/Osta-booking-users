@@ -41,12 +41,12 @@ export function BlogDetailClient({ post, blockData, services = [] }: { post: Blo
         <Breadcrumbs
           items={[
             { label: t("blog.home"), href: "/" },
-            { label: t("blog.pageTitle"), href: "/blog" },
+            { label: t("blog.pageTitle"), href: "/blogs" },
             ...(post.category ? [{ label: lang === "ar" ? post.category.nameAr : post.category.nameEn, href: categoryPath(post.category.slug) }] : []),
             { label: title },
           ]}
         />
-        <Link href="/blog" className="mt-4 flex items-center gap-1 text-sm text-text-muted hover:text-text">
+        <Link href="/blogs" className="mt-4 flex items-center gap-1 text-sm text-text-muted hover:text-text">
           <ChevronLeft size={16} className="osta-flip-rtl" /> {t("blog.backToBlog")}
         </Link>
 

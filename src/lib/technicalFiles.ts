@@ -94,6 +94,6 @@ export function generateLlmsTxt(o: {
     lines.push("");
   }
   if (o.services.length) lines.push("## Services", "", ...o.services.map((s) => link(s.name, s.path, s.summary)), "");
-  lines.push("## Key pages", "", link("Book a service", "/book", "no account needed; the request is sent on WhatsApp"), link("Pricing", "/pricing", "live prices by emirate and service"), link("Blog", "/blog", "guides and advice"), ...o.pages.map((p) => link(p.name, p.path)), "");
+  lines.push("## Key pages", "", link("Book a service", "/book", "no account needed; the request is sent on WhatsApp"), link("Pricing", "/pricing", "live prices by emirate and service"), link("Blog", "/blogs", "guides and advice"), ...o.pages.map((p) => link(p.name, p.path)), "");
   return lines.join("\n");
 }

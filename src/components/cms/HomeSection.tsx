@@ -145,7 +145,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
       <ul className={s.three}>
         {posts.map((post, n) => (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className={`${s.card} ${s.guide}`}>
+            <Link href={`/blogs/${post.slug}`} className={`${s.card} ${s.guide}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className={`${s.cover} ${s[`t${[0, 4, 3][n % 3]}`]}`}>{post.coverImageUrl ? <img {...imgProps(post.coverImageUrl, "(max-width: 639px) 90vw, 400px")} alt="" /> : <DynamicIcon name="Snowflake" size={34} aria-hidden />}</span>
               {post.category && <small>{ar ? post.category.nameAr || post.category.nameEn : post.category.nameEn}</small>}

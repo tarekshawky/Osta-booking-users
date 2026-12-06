@@ -9,7 +9,7 @@ export function blogListPath(basePath: string, page: number, q?: string): string
   return s ? `${basePath}?${s}` : basePath;
 }
 
-export const categoryPath = (slug: string) => `/blog/category/${slug}`;
+export const categoryPath = (slug: string) => `/blogs/category/${slug}`;
 
 // "?page=" from the address: a positive whole number, otherwise 1.
 export function parsePage(value: string | string[] | undefined): number {

@@ -15,17 +15,17 @@ describe("old website addresses", () => {
   });
   it("never takes over a page of this website", () => {
     const sources = new Set(OLD_SITE_REDIRECTS.map((r) => r.source));
-    for (const page of ["/", "/services", "/pricing", "/blog", "/about", "/contact", "/book", "/locations", "/knowledge", "/knowledge-center", "/contact-us", "/policies", "/sitemap.xml", "/robots.txt", "/llms.txt"]) expect(sources.has(page), page).toBe(false);
+    for (const page of ["/", "/services", "/pricing", "/blogs", "/about", "/contact", "/book", "/locations", "/knowledge", "/knowledge-center", "/contact-us", "/policies", "/sitemap.xml", "/robots.txt", "/llms.txt"]) expect(sources.has(page), page).toBe(false);
     // nothing may send a visitor to an address that is itself redirected
     for (const r of OLD_SITE_REDIRECTS) expect(sources.has(r.destination), `${r.source} -> ${r.destination}`).toBe(false);
   });
   it("sends an old article to the article of the same name when it is published", async () => {
-    expect(await oldPostTarget("ac-repair-al-jurf-1-ajman", async () => true)).toEqual({ path: "/blog/ac-repair-al-jurf-1-ajman", permanent: true });
+    expect(await oldPostTarget("ac-repair-al-jurf-1-ajman", async () => true)).toEqual({ path: "/blogs/ac-repair-al-jurf-1-ajman", permanent: true });
   });
   it("otherwise to the closest one we know, or the blog, without making it permanent", async () => {
     expect(await oldPostTarget("ac-repair-al-jurf-1-ajman", async () => false)).toEqual({ path: OLD_POSTS["ac-repair-al-jurf-1-ajman"], permanent: false });
-    expect(await oldPostTarget("something-else", async () => false)).toEqual({ path: "/blog", permanent: false });
-    expect(await oldPostTarget("constructor", async () => false)).toEqual({ path: "/blog", permanent: false });
+    expect(await oldPostTarget("something-else", async () => false)).toEqual({ path: "/blogs", permanent: false });
+    expect(await oldPostTarget("constructor", async () => false)).toEqual({ path: "/blogs", permanent: false });
   });
   it("does not ask about names that are not article names", async () => {
     let asked = 0;

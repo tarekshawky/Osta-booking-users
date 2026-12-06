@@ -19,7 +19,7 @@ export function BlogCard({ post, featured = false }: { post: BlogSummary; featur
   const cat = post.category;
   return (
     <article className="osta-card relative flex flex-col overflow-hidden">
-      <Link href={`/blog/${post.slug}`} className="block" aria-label={title} tabIndex={-1}>
+      <Link href={`/blogs/${post.slug}`} className="block" aria-label={title} tabIndex={-1}>
         {post.coverImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={post.coverImageUrl} alt="" width={640} height={320} loading="lazy" className="h-44 w-full bg-bg-elevated object-contain" />
@@ -38,10 +38,10 @@ export function BlogCard({ post, featured = false }: { post: BlogSummary; featur
           {post.publishedAt && <time dateTime={post.publishedAt} className="text-text-faint">{formatBlogDate(post.publishedAt, lang)}</time>}
         </div>
         <h3 className="mt-2 text-lg font-semibold leading-snug text-text">
-          <Link href={`/blog/${post.slug}`} className="hover:text-accent-2">{title}</Link>
+          <Link href={`/blogs/${post.slug}`} className="hover:text-accent-2">{title}</Link>
         </h3>
         <p className="mt-2 line-clamp-3 flex-1 text-sm text-text-muted">{excerpt}</p>
-        <Link href={`/blog/${post.slug}`} className="mt-4 flex items-center gap-0.5 text-xs font-medium text-accent-2">
+        <Link href={`/blogs/${post.slug}`} className="mt-4 flex items-center gap-0.5 text-xs font-medium text-accent-2">
           {t("blog.readMore")} <ChevronRight size={14} className="osta-flip-rtl" />
         </Link>
       </div>

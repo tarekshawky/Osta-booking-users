@@ -56,20 +56,22 @@ const PAGES: OldRedirect[] = [
 export const OLD_SITE_REDIRECTS: OldRedirect[] = [
   ...PAGES,
   // Lists of the old blog (by author or tag), and its front page.
-  { source: "/blogs", destination: "/blog", permanent: true },
-  { source: "/blogs/post", destination: "/blog", permanent: true },
-  { source: "/blogs/author/:path*", destination: "/blog", permanent: false },
-  { source: "/blogs/tag/:path*", destination: "/blog", permanent: false },
+  { source: "/blogs/post", destination: "/blogs", permanent: true },
+  { source: "/blogs/author/:path*", destination: "/blogs", permanent: false },
+  { source: "/blogs/tag/:path*", destination: "/blogs", permanent: false },
   // An article whose address had a picture's file name stuck to it ("...-2-ajmanwebp"); it is now called "...-2-ajman".
-  { source: "/blog/ac-repair-al-jurf-2-ajmanwebp", destination: "/blog/ac-repair-al-jurf-2-ajman", permanent: true },
+  { source: "/blog/ac-repair-al-jurf-2-ajmanwebp", destination: "/blogs/ac-repair-al-jurf-2-ajman", permanent: true },
+  // The blog used to live at /blog (the list, every article, every category); it is /blogs now, with the same names after it.
+  { source: "/blog", destination: "/blogs", permanent: true },
+  { source: "/blog/:path*", destination: "/blogs/:path*", permanent: true },
 ];
 
 // Old articles (/blogs/post/<name>): where each goes while there is no article with the same name here (see the route of that address).
 // An article not listed goes to the blog.
 export const OLD_POSTS: Record<string, string> = {
-  "ac-repair-al-jurf-1-ajman": "/blog/ac-repair-al-jurf-ajman",
-  "ac-repair-al-jurf-2-ajman": "/blog/ac-repair-al-jurf-2-ajman",
-  "ac-repair-al-jurf-3-ajman": "/blog/ac-repair-al-jurf-3-ajman",
-  "ac-bad-smell-first-start-uae": "/blog/ac-bad-smell-first-start-uae",
-  "why-ac-leaking-water-inside-uae": "/blog/why-ac-leaking-water-inside-uae",
+  "ac-repair-al-jurf-1-ajman": "/blogs/ac-repair-al-jurf-ajman",
+  "ac-repair-al-jurf-2-ajman": "/blogs/ac-repair-al-jurf-2-ajman",
+  "ac-repair-al-jurf-3-ajman": "/blogs/ac-repair-al-jurf-3-ajman",
+  "ac-bad-smell-first-start-uae": "/blogs/ac-bad-smell-first-start-uae",
+  "why-ac-leaking-water-inside-uae": "/blogs/why-ac-leaking-water-inside-uae",
 };

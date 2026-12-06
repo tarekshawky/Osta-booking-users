@@ -6,12 +6,12 @@ const B = "https://www.ostaservices.com";
 
 describe("tidySitemap", () => {
   it("lists an address once and keeps a real last-changed date", () => {
-    const out = tidySitemap([{ url: `${B}/about` }, { url: `${B}/blog/a` }, { url: `${B}/about`, lastModified: "2026-12-01" }]);
-    expect(out.map((i) => i.url)).toEqual([`${B}/about`, `${B}/blog/a`]);
+    const out = tidySitemap([{ url: `${B}/about` }, { url: `${B}/blogs/a` }, { url: `${B}/about`, lastModified: "2026-12-01" }]);
+    expect(out.map((i) => i.url)).toEqual([`${B}/about`, `${B}/blogs/a`]);
     expect(out[0].lastModified).toBe("2026-12-01");
   });
   it("leaves out the plain-text AI pages", () => {
-    expect(tidySitemap([{ url: `${B}/llms-txt` }, { url: `${B}/blog/llms-txt` }, { url: `${B}/blog/x` }]).map((i) => i.url)).toEqual([`${B}/blog/x`]);
+    expect(tidySitemap([{ url: `${B}/llms-txt` }, { url: `${B}/blogs/llms-txt` }, { url: `${B}/blogs/x` }]).map((i) => i.url)).toEqual([`${B}/blogs/x`]);
   });
 });
 

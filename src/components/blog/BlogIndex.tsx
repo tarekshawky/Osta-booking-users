@@ -23,7 +23,7 @@ export function BlogIndex({
   const heading = active ? name(active) : t("blog.pageTitle");
   const description = active ? (lang === "ar" ? active.descriptionAr || active.descriptionEn : active.descriptionEn || active.descriptionAr) : t("blog.pageSubtitle");
   const crumbs = active
-    ? [{ label: t("blog.home"), href: "/" }, { label: t("blog.pageTitle"), href: "/blog" }, { label: name(active) }]
+    ? [{ label: t("blog.home"), href: "/" }, { label: t("blog.pageTitle"), href: "/blogs" }, { label: name(active) }]
     : [{ label: t("blog.home"), href: "/" }, { label: t("blog.pageTitle") }];
 
   return (
@@ -51,7 +51,7 @@ export function BlogIndex({
           <nav aria-label={t("blog.categoriesNav")} className="mx-auto w-full max-w-6xl px-5">
             <ul className="flex flex-wrap justify-center gap-2">
               <li>
-                <Link href="/blog" aria-current={!active ? "page" : undefined} className={`inline-block rounded-full border px-4 py-1.5 text-sm transition-colors ${!active ? "border-accent bg-accent/15 font-semibold text-text" : "border-card-border text-text-muted hover:border-accent hover:text-text"}`}>
+                <Link href="/blogs" aria-current={!active ? "page" : undefined} className={`inline-block rounded-full border px-4 py-1.5 text-sm transition-colors ${!active ? "border-accent bg-accent/15 font-semibold text-text" : "border-card-border text-text-muted hover:border-accent hover:text-text"}`}>
                   {t("blog.allArticles")}
                 </Link>
               </li>

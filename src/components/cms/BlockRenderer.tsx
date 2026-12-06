@@ -464,7 +464,7 @@ function BlogPreview({ p, posts }: { p: P; posts: BlockData["posts"] }) {
       </div>
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((post) => (
-          <Link key={post.slug} href={`/blog/${post.slug}`} className="osta-card flex flex-col overflow-hidden">
+          <Link key={post.slug} href={`/blogs/${post.slug}`} className="osta-card flex flex-col overflow-hidden">
             {post.coverImageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={post.coverImageUrl} alt={lang === "ar" ? post.titleAr : post.titleEn} loading="lazy" width={640} height={160} className="h-40 w-full bg-bg-elevated object-contain" />
