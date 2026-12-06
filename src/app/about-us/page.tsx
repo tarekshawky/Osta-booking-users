@@ -8,10 +8,10 @@ export const revalidate = 300;
 const BUILT_IN: Metadata = {
   title: "About Us",
   description: "OSTA Services was founded to make home maintenance in the UAE faster, easier, and more reliable.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about-us" },
 };
 
-export const generateMetadata = () => overrideMetadata("about", BUILT_IN);
+export const generateMetadata = () => overrideMetadata("about", BUILT_IN, "/about-us");
 
 export default async function AboutPage() {
   const cms = await publishedOverride("about");

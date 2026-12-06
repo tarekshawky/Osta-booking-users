@@ -20,7 +20,6 @@ const PAGES: OldRedirect[] = [
   { source: "/areas-we-cover-uae", destination: "/locations", permanent: true },
   { source: "/ac-services-al-ain", destination: "/locations", permanent: false },
   { source: "/llms", destination: "/llms.txt", permanent: true },
-  { source: "/about-us", destination: "/about", permanent: true },
   { source: "/osta-services-chatgpt", destination: "/", permanent: false },
   { source: "/osta-services-vs-others", destination: "/", permanent: false },
   { source: "/our-client", destination: "/", permanent: false },
@@ -61,6 +60,8 @@ export const OLD_SITE_REDIRECTS: OldRedirect[] = [
   { source: "/blogs/tag/:path*", destination: "/blogs", permanent: false },
   // An article whose address had a picture's file name stuck to it ("...-2-ajmanwebp"); it is now called "...-2-ajman".
   { source: "/blog/ac-repair-al-jurf-2-ajmanwebp", destination: "/blogs/ac-repair-al-jurf-2-ajman", permanent: true },
+  // About used to be /about; the page is at /about-us (the address of the old website too).
+  { source: "/about", destination: "/about-us", permanent: true },
   // The blog used to live at /blog (the list, every article, every category); it is /blogs now, with the same names after it.
   { source: "/blog", destination: "/blogs", permanent: true },
   { source: "/blog/:path*", destination: "/blogs/:path*", permanent: true },

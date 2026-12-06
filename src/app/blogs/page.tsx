@@ -27,7 +27,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
     alternates: { canonical: blogListPath("/blogs", page) },
     ...(q ? { robots: { index: false, follow: true } } : {}),
   };
-  return overrideMetadata("blog", built);
+  return overrideMetadata("blog", built, "/blogs");
 }
 
 export default async function BlogPage({ searchParams }: { searchParams: Search }) {
