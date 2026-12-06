@@ -40,11 +40,16 @@ export type CmsPage = {
 
 export type CmsLookup = { page: CmsPage } | { redirect: string } | null;
 
-// Server-side fetch of a published page. Cached 60s with the same "site" tag as the header/footer data, so one ping from
+// Server-side fetch of a published page. Cached 5 minutes with the same "site" tag as the header/footer data, so one ping from
 // the admin refreshes both and a menu link and the page it points to appear and disappear together.
+// A page or a redirect can only have a slug like this (the admin refuses anything else), so any other address is a probe
+// (bots asking for wp-login.php, .env, uppercase guesses...): answer "not found" here instead of asking the admin each time.
+export const isPageSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+
 export async function fetchPublishedPage(slug: string): Promise<CmsLookup> {
+  if (!isPageSlug(slug)) return null;
   try {
-    const res = await fetch(`${API_BASE}/cms/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 60, tags: ["site"] } });
+    const res = await fetch(`${API_BASE}/cms/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return null;
     const json = await res.json();
     if (json?.data?.notFound) return null;
@@ -58,7 +63,7 @@ export async function fetchPublishedPage(slug: string): Promise<CmsLookup> {
 // The editable homepage, once the owner has published it. null (404) means "keep using the built-in homepage".
 export async function fetchHomepage(): Promise<CmsPage | null> {
   try {
-    const res = await fetch(`${API_BASE}/cms/home`, { next: { revalidate: 60, tags: ["site"] } });
+    const res = await fetch(`${API_BASE}/cms/home`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return null;
     const data = (await res.json())?.data;
     return data && !data.notFound ? (data as CmsPage) : null;

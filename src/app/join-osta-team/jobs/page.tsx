@@ -5,7 +5,7 @@ import { JOBS_PATH } from "@/lib/jobsPaths";
 import { tx } from "@/lib/jobsText";
 import { serverLang } from "@/lib/serverLang";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await serverLang();

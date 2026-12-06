@@ -23,8 +23,8 @@ export type Place = PlaceRow & {
   pending?: boolean; // not published yet: only "coming soon"
 };
 
-// Tagged so that publishing in the admin refreshes these at once; otherwise within a minute.
-const cached = { next: { revalidate: 60, tags: ["places"] } };
+// Tagged so that publishing in the admin refreshes these at once; otherwise within 5 minutes.
+const cached = { next: { revalidate: 300, tags: ["places"] } };
 
 export async function fetchPlaces(): Promise<PlaceRow[]> {
   try {

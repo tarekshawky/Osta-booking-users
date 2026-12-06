@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/pageTitle";
 import { notFound } from "next/navigation";
 import { ServiceDetailClient } from "./ServiceDetailClient";
 import { api, ApiError } from "@/lib/api";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = pick(lang, service.seoTitleEn || service.nameEn, service.seoTitleAr || service.nameAr);
   const description = pick(lang, service.seoDescriptionEn || service.shortDescriptionEn, service.seoDescriptionAr || service.shortDescriptionAr);
   return {
-    title,
+    title: pageTitle(title),
     description,
     keywords: keywordList(pick(lang, service.seoKeywordsEn, service.seoKeywordsAr)),
     alternates: { canonical: `/services/${slug}` },

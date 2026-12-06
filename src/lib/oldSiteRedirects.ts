@@ -60,13 +60,15 @@ export const OLD_SITE_REDIRECTS: OldRedirect[] = [
   { source: "/blogs/post", destination: "/blog", permanent: true },
   { source: "/blogs/author/:path*", destination: "/blog", permanent: false },
   { source: "/blogs/tag/:path*", destination: "/blog", permanent: false },
+  // An article whose address had a picture's file name stuck to it ("...-2-ajmanwebp"); it is now called "...-2-ajman".
+  { source: "/blog/ac-repair-al-jurf-2-ajmanwebp", destination: "/blog/ac-repair-al-jurf-2-ajman", permanent: true },
 ];
 
 // Old articles (/blogs/post/<name>): where each goes while there is no article with the same name here (see the route of that address).
 // An article not listed goes to the blog.
 export const OLD_POSTS: Record<string, string> = {
   "ac-repair-al-jurf-1-ajman": "/blog/ac-repair-al-jurf-ajman",
-  "ac-repair-al-jurf-2-ajman": "/blog/ac-repair-al-jurf-2-ajmanwebp",
+  "ac-repair-al-jurf-2-ajman": "/blog/ac-repair-al-jurf-2-ajman",
   "ac-repair-al-jurf-3-ajman": "/blog/ac-repair-al-jurf-3-ajman",
   "ac-bad-smell-first-start-uae": "/blog/ac-bad-smell-first-start-uae",
   "why-ac-leaking-water-inside-uae": "/blog/why-ac-leaking-water-inside-uae",

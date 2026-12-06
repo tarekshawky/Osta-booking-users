@@ -3,7 +3,7 @@ import { ContactClient } from "./ContactClient";
 import { CmsRouteView } from "@/components/cms/CmsRouteView";
 import { overrideMetadata, publishedOverride } from "@/lib/builtInPage";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 const BUILT_IN: Metadata = {
   title: "Contact Us",

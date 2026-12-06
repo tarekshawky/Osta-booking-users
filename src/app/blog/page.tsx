@@ -6,7 +6,7 @@ import { loadBlogIndex } from "@/lib/blogData";
 import { blogListPath, parsePage } from "@/lib/blogPaths";
 import { pick, serverLang } from "@/lib/serverLang";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 type Search = Promise<{ page?: string; q?: string }>;
 

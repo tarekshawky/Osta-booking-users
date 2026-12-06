@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/pageTitle";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CmsPageView } from "@/components/cms/CmsPageView";
 import { fetchPublishedPage, type CmsPage } from "@/lib/cms";
 import { loadBlockData } from "@/lib/cms-data";
 import { fetchPlaces } from "@/lib/places";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 async function load(slug: string): Promise<CmsPage> {
   const found = await fetchPublishedPage(slug);
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = page.seo.titleEn || page.titleEn;
   const description = page.seo.descriptionEn || undefined;
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: page.seo.canonical || `/${page.slug}` },
     robots: page.seo.noindex ? { index: false, follow: false } : undefined,

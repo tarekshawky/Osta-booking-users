@@ -41,7 +41,7 @@ export function crumbs(page: { slug: string; titleEn: string; titleAr: string; p
 
 export async function fetchLocations(): Promise<PublicBranch[]> {
   try {
-    const res = await fetch(`${API_BASE}/locations`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_BASE}/locations`, { next: { revalidate: 300 } });
     if (!res.ok) return [];
     const json = (await res.json()) as { data?: { locations?: PublicBranch[] } };
     return Array.isArray(json.data?.locations) ? json.data.locations : [];

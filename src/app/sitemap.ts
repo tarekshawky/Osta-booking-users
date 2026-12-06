@@ -7,6 +7,7 @@ import { legalIndex } from "@/lib/legal";
 import { fetchKnowledge } from "@/lib/knowledge";
 import { fetchPlaces } from "@/lib/places";
 import { fetchKnowledgeSitemap } from "@/lib/knowledgePages";
+import { tidySitemap } from "@/lib/sitemapList";
 
 const BASE_URL = SITE_URL;
 
@@ -104,5 +105,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
-  return [...areaRoutes, ...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes];
+  return tidySitemap([...areaRoutes, ...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes]);
 }

@@ -9,7 +9,7 @@ const NONE: TechnicalFiles = { aiPolicy: "allow", robotsExtra: "", llms: null, l
 // safe defaults apply (standard robots.txt, no optional files).
 export async function fetchTechnical(): Promise<TechnicalFiles> {
   try {
-    const res = await fetch(`${API_BASE}/cms/technical`, { next: { revalidate: 60, tags: ["site"] } });
+    const res = await fetch(`${API_BASE}/cms/technical`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return NONE;
     const d = (await res.json())?.data as Partial<TechnicalFiles> | undefined;
     return d ? { ...NONE, ...d } : NONE;

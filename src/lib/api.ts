@@ -25,10 +25,10 @@ async function apiFetch<T>(
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
-    // Public lists (services, blog, homepage sections) are identical for everyone: reuse them for 60 s instead of
+    // Public lists (services, blog, homepage sections) are identical for everyone: reuse them for 5 minutes instead of
     // hitting the admin API and database on every page view. Anything with a login token is never cached.
     // Blog requests carry a tag so the admin can refresh them the moment an article or category changes.
-    ...(fresh ? { cache: "no-store" as const } : method === "GET" && !token ? { next: { revalidate: 60, ...(path.startsWith("/blog") ? { tags: ["blog"] } : {}) } } : {}),
+    ...(fresh ? { cache: "no-store" as const } : method === "GET" && !token ? { next: { revalidate: 300, ...(path.startsWith("/blog") ? { tags: ["blog"] } : {}) } } : {}),
   });
 
   const json = await res.json().catch(() => ({}));
@@ -345,7 +345,7 @@ async function apiFetchPage<T>(
   const { token } = options;
   const headers: Record<string, string> = {};
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`${API_BASE}${path}`, { headers, ...(token ? {} : { next: { revalidate: 60, ...(path.startsWith("/blog") ? { tags: ["blog"] } : {}) } }) });
+  const res = await fetch(`${API_BASE}${path}`, { headers, ...(token ? {} : { next: { revalidate: 300, ...(path.startsWith("/blog") ? { tags: ["blog"] } : {}) } }) });
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new ApiError(json?.error?.message || `Request failed (${res.status})`, res.status, json?.error?.code);
@@ -593,7 +593,7 @@ export const api = {
 
   pricingConfig: () => apiFetch<PricingConfig>("/pricing/config"),
 
-  // Jobs that are open for applications (Jobs & Workforce). Cached for 60 s like the other public lists.
+  // Jobs that are open for applications (Jobs & Workforce). Cached for 5 minutes like the other public lists.
   jobDetail: (slug: string) => apiFetch<JobDetail>(`/jobs/${encodeURIComponent(slug)}`),
   openJobs: (params: { limit?: number; type?: string } = {}) => {
     const qs = new URLSearchParams();

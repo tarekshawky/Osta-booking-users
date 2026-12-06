@@ -5,7 +5,7 @@ import { api, ApiError, type JobDetail } from "@/lib/api";
 import { jobPath } from "@/lib/jobsPaths";
 import { serverLang } from "@/lib/serverLang";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 async function getJob(slug: string): Promise<JobDetail | null> {
   try {

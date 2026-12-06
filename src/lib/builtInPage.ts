@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/pageTitle";
 import { fetchPublishedPage, type CmsPage } from "@/lib/cms";
 
 // About, Contact, Services, Blog and Pricing are built into the site. If the owner has published an editable page with
@@ -14,7 +15,7 @@ export async function overrideMetadata(slug: string, fallback: Metadata): Promis
   const title = page.seo.titleEn || page.titleEn;
   const description = page.seo.descriptionEn || undefined;
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: page.seo.canonical || `/${slug}` },
     robots: page.seo.noindex ? { index: false, follow: false } : undefined,

@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/siteUrl";
 import { fetchLocations } from "@/lib/locations";
 import { officeLd } from "@/lib/businessLd";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 const DEFAULT_TITLE = "OSTA Services — AC Repair & Home Maintenance in the UAE";
 const DEFAULT_DESCRIPTION =

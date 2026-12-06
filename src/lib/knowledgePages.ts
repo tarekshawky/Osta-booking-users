@@ -15,8 +15,8 @@ export type KEntryPage = { indexable: boolean; entry: KEntry; breadcrumb: KCateg
 export type KSearch = { indexable: boolean; q: string; entries: KCard[]; page: number; pages: number; total: number };
 export type KSitemap = { indexable: boolean; items: { path: string; lastmod: string | null }[] };
 
-// Refreshed within a minute, and at once when something is saved in the admin (the "site" tag).
-const cached = { next: { revalidate: 60, tags: ["site"] } };
+// Refreshed within 5 minutes, and at once when something is saved in the admin (the "site" tag).
+const cached = { next: { revalidate: 300, tags: ["site"] } };
 
 async function get<T>(params: Record<string, string>, init: RequestInit | { next: { revalidate: number; tags: string[] } } = cached): Promise<T | null> {
   try {

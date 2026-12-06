@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/pageTitle";
 import { notFound } from "next/navigation";
 import { BlogDetailClient } from "./BlogDetailClient";
 import { api, ApiError } from "@/lib/api";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = pick(lang, post.seoTitleEn || post.titleEn, post.seoTitleAr || post.titleAr);
   const description = pick(lang, post.seoDescriptionEn || post.excerptEn, post.seoDescriptionAr || post.excerptAr);
   return {
-    title,
+    title: pageTitle(title),
     description,
     keywords: keywordList(pick(lang, post.seoKeywordsEn, post.seoKeywordsAr)),
     // One address per article: the plain /blog/<slug>, whatever category the visitor came from.

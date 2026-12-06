@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/pageTitle";
 import { notFound } from "next/navigation";
 import { BlogIndex } from "@/components/blog/BlogIndex";
 import { api, ApiError, type BlogCategory } from "@/lib/api";
@@ -8,7 +9,7 @@ import { keywordList } from "@/lib/keywords";
 import { pick, serverLang } from "@/lib/serverLang";
 import { SITE_URL } from "@/lib/siteUrl";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ page?: string; q?: string }> };
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const title = pick(lang, cat.seoTitleEn, cat.seoTitleAr) || name;
   const description = pick(lang, cat.seoDescriptionEn, cat.seoDescriptionAr) || pick(lang, cat.descriptionEn, cat.descriptionAr) || undefined;
   return {
-    title,
+    title: pageTitle(title),
     description,
     keywords: keywordList(pick(lang, cat.seoKeywordsEn, cat.seoKeywordsAr)),
     alternates: { canonical: blogListPath(categoryPath(slug), parsePage(p)) },
