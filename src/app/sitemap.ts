@@ -7,7 +7,7 @@ import { legalIndex } from "@/lib/legal";
 import { fetchKnowledge } from "@/lib/knowledge";
 import { fetchPlaces } from "@/lib/places";
 import { fetchKnowledgeSitemap } from "@/lib/knowledgePages";
-import { tidySitemap } from "@/lib/sitemapList";
+import { publicPathOf, tidySitemap } from "@/lib/sitemapList";
 
 const BASE_URL = SITE_URL;
 
@@ -94,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cmsRoutes: MetadataRoute.Sitemap = (await fetchPublishedList())
     // A page hidden from search engines must not be advertised in the sitemap.
     .filter((p) => p.showInSitemap && !p.noindex)
-    .map((p) => ({ url: `${BASE_URL}/${p.slug}`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 }));
+    .map((p) => ({ url: `${BASE_URL}${publicPathOf(p.slug)}`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 }));
 
   // Area pages that are on the website and may be indexed ("coming soon" ones may not), and the list that links them.
   const areas = (await fetchPlaces()).filter((a) => !a.noindex);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tidySitemap } from "./sitemapList";
+import { publicPathOf, tidySitemap } from "./sitemapList";
 import { siteOrigin } from "./siteUrl";
 
 const B = "https://www.ostaservices.com";
@@ -12,6 +12,15 @@ describe("tidySitemap", () => {
   });
   it("leaves out the plain-text AI pages", () => {
     expect(tidySitemap([{ url: `${B}/llms-txt` }, { url: `${B}/blogs/llms-txt` }, { url: `${B}/blogs/x` }]).map((i) => i.url)).toEqual([`${B}/blogs/x`]);
+  });
+});
+
+describe("publicPathOf", () => {
+  it("lists a built-in page under the address it has on the website", () => {
+    expect(publicPathOf("about")).toBe("/about-us");
+    expect(publicPathOf("blog")).toBe("/blogs");
+    expect(publicPathOf("contact")).toBe("/contact");
+    expect(publicPathOf("ac-repair-dubai")).toBe("/ac-repair-dubai");
   });
 });
 
