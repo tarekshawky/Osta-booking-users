@@ -3,6 +3,7 @@ import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { fetchPlace, fetchPlaces, placeJsonLd } from "@/lib/places";
 import { PlacePageView } from "@/components/places/PlacePageView";
 import { PlacesIndex } from "@/components/places/PlacesIndex";
+import { withOtherAreas } from "@/lib/otherAreas";
 import { fetchSite } from "@/lib/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import { serverLang } from "@/lib/serverLang";
@@ -43,7 +44,7 @@ export default async function LocationRoute({ params }: Props) {
 
   // /locations/{emirate}: the emirate's own page when it has one, otherwise the list of its areas.
   if (path.length === 1) {
-    const places = (await fetchPlaces()).filter((p) => p.emirate.slug === path[0] && !p.noindex);
+    const places = withOtherAreas(await fetchPlaces()).filter((p) => p.emirate.slug === path[0]);
     if (!places.length) notFound();
     if (places[0].emirate.pageSlug) redirect(`/${places[0].emirate.pageSlug}`);
     return <PlacesIndex places={places} emirate={places[0].emirate} />;

@@ -1,10 +1,9 @@
-// Logic of the homepage "Find our services in your area" block. The areas come from Website → Location Manager (the published ones
-// only, through the admin's list); nothing here names an area, an emirate or an address.
+// Logic of the homepage "Find our services in your area" block. It works on the rows it is given and names no area itself.
 import type { PlaceRow } from "@/lib/places";
 
 export type FinderEmirate = { slug: string; nameEn: string; nameAr: string; places: PlaceRow[] };
 
-// A row is used only if it has a real address on this website: the page address configured in Location Manager, never one made up here.
+// A row is used only if it leads somewhere on this website: its area page, or the booking form.
 const usable = (r: PlaceRow) => typeof r.path === "string" && r.path.startsWith("/") && !r.path.startsWith("//") && !!(r.nameEn || r.nameAr);
 
 // The emirates that have at least one area, in the order the admin lists them, each with its areas.

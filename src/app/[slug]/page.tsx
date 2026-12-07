@@ -5,6 +5,7 @@ import { CmsPageView } from "@/components/cms/CmsPageView";
 import { fetchPublishedPage, type CmsPage } from "@/lib/cms";
 import { loadBlockData } from "@/lib/cms-data";
 import { fetchPlaces } from "@/lib/places";
+import { withOtherAreas } from "@/lib/otherAreas";
 
 export const revalidate = 300;
 
@@ -35,7 +36,7 @@ export default async function CmsRoute({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = await load(slug);
   const data = await loadBlockData(page.blocks);
-  const areas = page.type === "area" ? (await fetchPlaces()).filter((a) => !a.noindex && a.emirate.pageSlug === page.slug) : [];
+  const areas = page.type === "area" ? withOtherAreas(await fetchPlaces()).filter((a) => a.emirate.pageSlug === page.slug) : [];
   return (
     <>
       {/* The API only sends structured data that passed validation. "<" is escaped so content can't close the script tag. */}

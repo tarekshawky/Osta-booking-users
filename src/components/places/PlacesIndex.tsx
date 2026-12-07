@@ -4,13 +4,14 @@ import Link from "next/link";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { useLanguage } from "@/lib/language-context";
+import { withOtherAreas } from "@/lib/otherAreas";
 import type { PlaceEmirate, PlaceRow } from "@/lib/places";
 
-// The list of areas that have their own page, by emirate. "Coming soon" areas are not offered here.
+// Every area we list, by emirate: the ones with their own page, and the others, which open the booking form.
 export function PlacesIndex({ places, emirate }: { places: PlaceRow[]; emirate?: PlaceEmirate }) {
   const { lang } = useLanguage();
   const t = (en: string, ar: string) => (lang === "ar" ? ar || en : en || ar);
-  const shown = places.filter((p) => !p.noindex);
+  const shown = withOtherAreas(places).filter((p) => !emirate || p.emirate.slug === emirate.slug);
   const groups = [...new Map(shown.map((p) => [p.emirate.slug, p.emirate])).values()];
   return (
     <div className="flex min-h-screen flex-col">
@@ -23,7 +24,7 @@ export function PlacesIndex({ places, emirate }: { places: PlaceRow[]; emirate?:
             {!emirate && <h2 className="text-xl font-bold text-text"><Link href={g.pageSlug ? `/${g.pageSlug}` : `/locations/${g.slug}`} className="hover:text-accent-2">{t(g.nameEn, g.nameAr)}</Link></h2>}
             <ul className="mt-3 flex flex-wrap gap-2">
               {shown.filter((p) => p.emirate.slug === g.slug).map((p) => (
-                <li key={p.path}><Link href={p.path} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-card-border bg-card px-4 text-sm text-text hover:border-accent"><span aria-hidden className={`h-2 w-2 rounded-full ${p.coverage === "limited" ? "bg-amber-400" : "bg-emerald-500"}`} />{t(p.nameEn, p.nameAr)}</Link></li>
+                <li key={p.path}><Link href={p.path} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-card-border bg-card px-4 text-sm text-text hover:border-accent"><span aria-hidden className={`h-2 w-2 rounded-full ${p.coverage === "limited" ? "bg-amber-400" : p.coverage === "soon" ? "bg-slate-400" : "bg-emerald-500"}`} />{t(p.nameEn, p.nameAr)}</Link></li>
               ))}
             </ul>
           </section>
