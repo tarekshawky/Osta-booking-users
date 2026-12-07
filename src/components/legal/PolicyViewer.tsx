@@ -11,7 +11,7 @@ const T = {
   ar: { contents: "المحتويات", search: "ابحث في هذه الوثيقة", noMatch: "لا يوجد بند مطابق.", home: "المركز القانوني", effective: "تاريخ السريان", updated: "آخر تحديث", version: "الإصدار", read: "دقيقة قراءة", country: "الدولة", language: "اللغة", tools: "أدوات الوثيقة", pdf: "تنزيل PDF", print: "طباعة", share: "مشاركة", copy: "نسخ الرابط", history: "سجل الإصدارات", copied: "تم نسخ الرابط.", pdfHint: "في نافذة الطباعة اختر «حفظ كملف PDF» كوجهة.", uae: "الإمارات العربية المتحدة", soon: "قريبًا", older: "أنت تقرأ إصدارًا سابقًا", current: "اقرأ الإصدار الحالي", related: "وثائق ذات صلة", prev: "السابق", next: "التالي", close: "إغلاق", live: "الحالي", docNo: "رقم الوثيقة", hide: "إخفاء المحتويات", show: "إظهار المحتويات", noHistory: "لا توجد إصدارات سابقة.", company: "شركة أسطا للخدمات الفنية ذ.م.م – ش.ش.و. · رخصة رقم 1601375" },
 } as const;
 
-const fmt = (iso: string | null, lang: "en" | "ar") => (iso ? new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "long", year: "numeric" }) : "");
+const fmt = (iso: string | null, lang: "en" | "ar") => (iso ? new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dubai" }) : "");
 
 export function PolicyViewer({ doc, index, lang, requestedVersion }: { doc: LegalDoc; index: LegalCategory[]; lang: "en" | "ar"; requestedVersion: number | null }) {
   const t = T[lang];

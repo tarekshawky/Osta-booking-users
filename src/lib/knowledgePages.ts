@@ -2,6 +2,7 @@
 // categories, a page of entries, one entry, search, and the list of addresses for the sitemap.
 import { API_BASE } from "@/lib/cms";
 import { richToText } from "@/lib/richText";
+import { readJson } from "./media";
 
 export type Lang = "en" | "ar";
 export type KCategory = { key: string; parentKey: string | null; titleEn: string; titleAr: string; descriptionEn: string; descriptionAr: string; count: number; directCount: number };
@@ -22,7 +23,7 @@ async function get<T>(params: Record<string, string>, init: RequestInit | { next
   try {
     const res = await fetch(`${API_BASE}/knowledge/pages?${new URLSearchParams(params)}`, init as RequestInit);
     if (!res.ok) return null;
-    const data = (await res.json())?.data;
+    const data = (await readJson(res))?.data;
     return data && !data.notFound ? (data as T) : null;
   } catch {
     return null;

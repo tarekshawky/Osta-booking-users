@@ -1,3 +1,4 @@
+import { readJson } from "./media";
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
 
 export type Bi = { en: string; ar: string };
@@ -51,7 +52,7 @@ export async function fetchPublishedPage(slug: string): Promise<CmsLookup> {
   try {
     const res = await fetch(`${API_BASE}/cms/pages/${encodeURIComponent(slug)}`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return null;
-    const json = await res.json();
+    const json = await readJson(res);
     if (json?.data?.notFound) return null;
     if (json?.data?.redirect) return { redirect: json.data.redirect as string };
     return json?.data ? { page: json.data as CmsPage } : null;
@@ -65,7 +66,7 @@ export async function fetchHomepage(): Promise<CmsPage | null> {
   try {
     const res = await fetch(`${API_BASE}/cms/home`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return null;
-    const data = (await res.json())?.data;
+    const data = (await readJson(res))?.data;
     return data && !data.notFound ? (data as CmsPage) : null;
   } catch {
     return null;
@@ -76,7 +77,7 @@ export async function fetchPreviewPage(id: string, token: string): Promise<CmsPa
   try {
     const res = await fetch(`${API_BASE}/cms/preview/${encodeURIComponent(id)}?token=${encodeURIComponent(token)}`, { cache: "no-store" });
     if (!res.ok) return null;
-    return ((await res.json())?.data as CmsPage) ?? null;
+    return ((await readJson(res))?.data as CmsPage) ?? null;
   } catch {
     return null;
   }
@@ -86,7 +87,7 @@ export async function fetchPublishedList(): Promise<{ slug: string; showInSitema
   try {
     const res = await fetch(`${API_BASE}/cms/pages`, { next: { revalidate: 300 } });
     if (!res.ok) return [];
-    return (await res.json()).data ?? [];
+    return (await readJson(res)).data ?? [];
   } catch {
     return [];
   }

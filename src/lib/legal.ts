@@ -1,3 +1,4 @@
+import { readJson } from "./media";
 // The Legal Center on the public site: published documents come from the ERP (/api/v1/legal). Text is the frozen published version.
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
 
@@ -20,7 +21,7 @@ async function get<T>(path: string, revalidate?: number): Promise<T | null> {
   try {
     const res = await fetch(`${API_BASE}${path}`, revalidate ? { next: { revalidate } } : { cache: "no-store" });
     if (!res.ok) return null;
-    return ((await res.json()) as { data: T }).data;
+    return ((await readJson(res)) as { data: T }).data;
   } catch {
     return null;
   }

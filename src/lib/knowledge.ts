@@ -1,3 +1,4 @@
+import { readJson } from "./media";
 // The Knowledge Center on the public site. The facts come from the ERP (/api/v1/knowledge), which sends only what the owner has
 // checked plus the lines read from its own screens (contact, packages, areas, profiles). `null` = the page is switched off.
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
@@ -13,7 +14,7 @@ export async function fetchKnowledge(revalidate?: number): Promise<Knowledge | n
   try {
     const res = await fetch(`${API_BASE}/knowledge`, revalidate ? { next: { revalidate } } : { cache: "no-store" });
     if (!res.ok) return null;
-    return ((await res.json()) as { data: Knowledge | null }).data ?? null;
+    return ((await readJson(res)) as { data: Knowledge | null }).data ?? null;
   } catch {
     return null;
   }

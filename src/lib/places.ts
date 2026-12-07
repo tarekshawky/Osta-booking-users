@@ -1,5 +1,6 @@
 // The area pages made in the admin's Location Manager (/locations/{emirate}/{area}).
 import { API_BASE } from "@/lib/cms";
+import { readJson } from "./media";
 
 export type PlaceLink = { path: string; nameEn: string; nameAr: string };
 export type PlaceEmirate = { slug: string; nameEn: string; nameAr: string; pageSlug: string | null };
@@ -30,7 +31,7 @@ export async function fetchPlaces(): Promise<PlaceRow[]> {
   try {
     const res = await fetch(`${API_BASE}/places`, cached);
     if (!res.ok) return [];
-    const data = (await res.json())?.data;
+    const data = (await readJson(res))?.data;
     return Array.isArray(data) ? (data as PlaceRow[]) : [];
   } catch {
     return [];
@@ -41,7 +42,7 @@ export async function fetchPlace(path: string): Promise<{ page: Place } | { redi
   const res = await fetch(`${API_BASE}/places/page?path=${encodeURIComponent(path)}`, cached);
   // A failure is not "this page does not exist": let it show as an error, so a good page is never replaced by "not found".
   if (!res.ok) throw new Error(`places ${res.status}`);
-  const data = (await res.json())?.data;
+  const data = (await readJson(res))?.data;
   if (data?.redirect && typeof data.redirect === "string" && data.redirect.startsWith("/")) return { redirect: data.redirect };
   return data?.page ? { page: data.page as Place } : null;
 }
@@ -50,7 +51,7 @@ export async function fetchPlacePreview(id: string, token: string): Promise<Plac
   try {
     const res = await fetch(`${API_BASE}/places/preview/${encodeURIComponent(id)}?token=${encodeURIComponent(token)}`, { cache: "no-store" });
     if (!res.ok) return null;
-    return ((await res.json())?.data?.page as Place) ?? null;
+    return ((await readJson(res))?.data?.page as Place) ?? null;
   } catch {
     return null;
   }

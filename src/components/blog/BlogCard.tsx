@@ -8,7 +8,7 @@ import type { BlogSummary } from "@/lib/api";
 
 export function formatBlogDate(iso: string | null | undefined, lang: "en" | "ar") {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "short", year: "numeric" });
+  return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Dubai" });
 }
 
 // One article card: cover, category label (a link to the category page), date, title, short excerpt and Read more.

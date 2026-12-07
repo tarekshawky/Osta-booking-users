@@ -14,7 +14,7 @@ import type { PlaceRow } from "@/lib/places";
 
 export function CmsPageView({ page, data, banner, areas }: { page: CmsPage; data: BlockData; banner?: string; areas?: PlaceRow[] }) {
   const { lang } = useLanguage();
-  const updated = new Date(page.updatedAt).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "long", year: "numeric" });
+  const updated = new Date(page.updatedAt).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Dubai" });
   return (
     <div className="flex min-h-screen flex-col">
       {/* Custom code for this page: never in the admin preview (the banner marks a preview). */}

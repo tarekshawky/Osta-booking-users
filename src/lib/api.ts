@@ -1,4 +1,5 @@
 import type { Bi, CmsBlock } from "@/lib/cms";
+import { readJson } from "./media";
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
 // The ERP itself (the job application form posts straight to it).
 export const ERP_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
@@ -31,7 +32,7 @@ async function apiFetch<T>(
     ...(fresh ? { cache: "no-store" as const } : method === "GET" && !token ? { next: { revalidate: 300, ...(path.startsWith("/blog") ? { tags: ["blog"] } : {}) } } : {}),
   });
 
-  const json = await res.json().catch(() => ({}));
+  const json = await readJson(res).catch(() => ({}));
 
   if (!res.ok) {
     throw new ApiError(
@@ -346,7 +347,7 @@ async function apiFetchPage<T>(
   const headers: Record<string, string> = {};
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(`${API_BASE}${path}`, { headers, ...(token ? {} : { next: { revalidate: 300, ...(path.startsWith("/blog") ? { tags: ["blog"] } : {}) } }) });
-  const json = await res.json().catch(() => ({}));
+  const json = await readJson(res).catch(() => ({}));
   if (!res.ok) {
     throw new ApiError(json?.error?.message || `Request failed (${res.status})`, res.status, json?.error?.code);
   }
@@ -679,7 +680,7 @@ export async function uploadAcFile(file: File, uploadKey: string): Promise<{ id:
   const form = new FormData();
   form.append("file", file); form.append("uploadKey", uploadKey);
   const res = await fetch(`${API_BASE}/ac-quote/uploads`, { method: "POST", body: form });
-  const json = await res.json().catch(() => ({}));
+  const json = await readJson(res).catch(() => ({}));
   if (!res.ok) throw new ApiError(json?.error?.message || "The upload failed.", res.status, json?.error?.code);
   return json.data;
 }
@@ -698,7 +699,7 @@ export async function uploadDuctFile(file: File, uploadKey: string, category: "d
   const form = new FormData();
   form.append("file", file); form.append("uploadKey", uploadKey); form.append("category", category);
   const res = await fetch(`${API_BASE}/duct-quote/uploads`, { method: "POST", body: form });
-  const json = await res.json().catch(() => ({}));
+  const json = await readJson(res).catch(() => ({}));
   if (!res.ok) throw new ApiError(json?.error?.message || "The upload failed.", res.status, json?.error?.code);
   return json.data;
 }

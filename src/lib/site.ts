@@ -1,3 +1,4 @@
+import { readJson } from "./media";
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
 
 export type SiteMenuItem = {
@@ -75,7 +76,7 @@ export async function fetchSite(): Promise<SiteData> {
   try {
     const res = await fetch(`${API_BASE}/cms/site`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return DEFAULT_SITE;
-    const data = (await res.json())?.data as SiteData | null;
+    const data = (await readJson(res))?.data as SiteData | null;
     if (!data?.settings) return DEFAULT_SITE;
     return {
       settings: { ...DEFAULT_SITE.settings, ...data.settings },

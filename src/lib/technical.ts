@@ -1,5 +1,6 @@
 import { API_BASE } from "@/lib/cms";
 import type { AiPolicy } from "@/lib/technicalFiles";
+import { readJson } from "./media";
 
 export type TechnicalFiles = { aiPolicy: AiPolicy; robotsExtra: string; llms: string | null; llmsFull: string | null; ads: string | null; security: string | null };
 
@@ -11,7 +12,7 @@ export async function fetchTechnical(): Promise<TechnicalFiles> {
   try {
     const res = await fetch(`${API_BASE}/cms/technical`, { next: { revalidate: 300, tags: ["site"] } });
     if (!res.ok) return NONE;
-    const d = (await res.json())?.data as Partial<TechnicalFiles> | undefined;
+    const d = (await readJson(res))?.data as Partial<TechnicalFiles> | undefined;
     return d ? { ...NONE, ...d } : NONE;
   } catch {
     return NONE;

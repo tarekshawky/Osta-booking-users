@@ -26,6 +26,8 @@ export function BlogDetailClient({ post, blockData, services = [] }: { post: Blo
       day: "2-digit",
       month: "short",
       year: "numeric",
+      // the same day on the server and in every visitor's browser (otherwise the page fails to hydrate)
+      timeZone: "Asia/Dubai",
     });
   }
 

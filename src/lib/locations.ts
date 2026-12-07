@@ -1,4 +1,5 @@
 import { API_BASE } from "@/lib/cms";
+import { readJson } from "./media";
 
 // A real branch (office) as the admin API sends it. The website only shows it: every address, link and map comes from Website → Locations.
 export type PublicBranch = {
@@ -43,7 +44,7 @@ export async function fetchLocations(): Promise<PublicBranch[]> {
   try {
     const res = await fetch(`${API_BASE}/locations`, { next: { revalidate: 300 } });
     if (!res.ok) return [];
-    const json = (await res.json()) as { data?: { locations?: PublicBranch[] } };
+    const json = (await readJson(res)) as { data?: { locations?: PublicBranch[] } };
     return Array.isArray(json.data?.locations) ? json.data.locations : [];
   } catch {
     return [];
