@@ -18,7 +18,6 @@ const PAGES: OldRedirect[] = [
   { source: "/general-maintenance", destination: "/services/ac-repair-uae", permanent: false },
   { source: "/interior-finishing-service-uae", destination: "/services/painting-decoration-uae", permanent: false },
   { source: "/areas-we-cover-uae", destination: "/locations", permanent: true },
-  { source: "/ac-services-al-ain", destination: "/locations", permanent: false },
   { source: "/llms", destination: "/llms.txt", permanent: true },
   { source: "/osta-services-chatgpt", destination: "/", permanent: false },
   { source: "/osta-services-vs-others", destination: "/", permanent: false },

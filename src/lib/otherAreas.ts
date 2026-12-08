@@ -32,7 +32,7 @@ const OTHER: { emirate: PlaceEmirate; areas: Area[] }[] = [
     ],
   },
   {
-    emirate: { slug: "al-ain", nameEn: "Al Ain", nameAr: "العين", pageSlug: "ac-service-al-ain" },
+    emirate: { slug: "al-ain", nameEn: "Al Ain", nameAr: "العين", pageSlug: "ac-services-al-ain" },
     areas: [
       ["al-yahar", "Al Yahar", "اليحر"],
       ["al-foah", "Al Foah", "الفوعة"],

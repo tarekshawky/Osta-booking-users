@@ -15,7 +15,7 @@ describe("old website addresses", () => {
   });
   it("never takes over a page of this website", () => {
     const sources = new Set(OLD_SITE_REDIRECTS.map((r) => r.source));
-    for (const page of ["/", "/services", "/pricing", "/blogs", "/about-us", "/contact", "/book", "/locations", "/knowledge", "/knowledge-center", "/contact-us", "/policies", "/sitemap.xml", "/robots.txt", "/llms.txt"]) expect(sources.has(page), page).toBe(false);
+    for (const page of ["/", "/services", "/pricing", "/ac-services-al-ain", "/blogs", "/about-us", "/contact", "/book", "/locations", "/knowledge", "/knowledge-center", "/contact-us", "/policies", "/sitemap.xml", "/robots.txt", "/llms.txt"]) expect(sources.has(page), page).toBe(false);
     // nothing may send a visitor to an address that is itself redirected
     for (const r of OLD_SITE_REDIRECTS) expect(sources.has(r.destination), `${r.source} -> ${r.destination}`).toBe(false);
   });

@@ -31,6 +31,7 @@ describe("emirateFromPath", () => {
     expect(emirateFromPath("/ac-services-ajman")).toBe("Ajman");
     expect(emirateFromPath("/ac-water-leakage-repair-umm-al-quwain")).toBe("Umm Al Quwain");
     expect(emirateFromPath("/ac-service-al-ain")).toBe("Al Ain");
+    expect(emirateFromPath("/ac-services-al-ain")).toBe("Al Ain");
     expect(emirateFromPath("/blog/ajmanish")).toBe("");
     expect(emirateFromPath("/")).toBe("");
   });
