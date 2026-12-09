@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSun, Droplets, Moon, Snowflake, Sun, Thermometer, Wind } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { RichLine } from "@/components/cms/RichInline";

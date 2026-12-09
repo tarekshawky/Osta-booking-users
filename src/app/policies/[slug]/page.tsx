@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
 import { notFound } from "next/navigation";
 import { legalDoc, legalIndex } from "@/lib/legal";
 import { PolicyViewer } from "@/components/legal/PolicyViewer";
@@ -29,7 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title, description,
     // Earlier versions are for reading, not for search results.
     ...(version && !doc.isLatest ? { robots: { index: false, follow: true } } : {}),
-    alternates: { canonical: `/policies/${slug}`, languages: { en: `${SITE_URL}/policies/${slug}?lang=en`, ar: `${SITE_URL}/policies/${slug}?lang=ar`, "x-default": `${SITE_URL}/policies/${slug}` } },
+    alternates: await localeAlternates(`/policies/${slug}`),
     openGraph: { title, description, type: "article", url: `${SITE_URL}/policies/${slug}`, modifiedTime: doc.publishedAt, locale: lang === "ar" ? "ar_AE" : "en_AE" },
   };
 }

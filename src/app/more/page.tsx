@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/components/LocaleLink";
 import { Plus, Wrench, ClipboardList, Receipt, User, LogOut, ChevronRight, FileText } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TopBar } from "@/components/TopBar";
 import { FullPageSpinner } from "@/components/Spinner";
 import { useAuth } from "@/lib/auth-context";
 import { useRequireAuth } from "@/lib/use-require-auth";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 
 const links: { href: string; key: TranslationKey; icon: typeof Plus }[] = [
@@ -22,7 +21,7 @@ const links: { href: string; key: TranslationKey; icon: typeof Plus }[] = [
 export default function MorePage() {
   const { ready } = useRequireAuth();
   const { logout } = useAuth();
-  const router = useRouter();
+  const router = useLocaleRouter();
   const { t, lang } = useLanguage();
 
   if (!ready) return <FullPageSpinner />;

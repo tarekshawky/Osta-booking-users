@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { jobPath } from "@/lib/jobsPaths";
 import { tx } from "@/lib/jobsText";
 import { useLanguage } from "@/lib/language-context";

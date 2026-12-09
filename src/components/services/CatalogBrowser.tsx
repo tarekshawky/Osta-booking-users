@@ -1,12 +1,11 @@
 "use client";
 
 import { bookServiceLink } from "@/lib/quickBooking";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Check, ChevronLeft, ChevronRight, Plus, Search, X } from "lucide-react";
 import { DynamicIcon } from "@/components/DynamicIcon";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import type { CatalogCategory } from "@/lib/api";
 
 const MAX_RESULTS = 60;
@@ -33,7 +32,7 @@ export function CatalogBrowser({ categories, heading, subtitle }: { categories: 
   const ar = lang === "ar";
   const name = (x: { nameEn: string; nameAr: string }) => (ar ? x.nameAr || x.nameEn : x.nameEn || x.nameAr);
   const [q, setQ] = useState("");
-  const router = useRouter();
+  const router = useLocaleRouter();
   const [open, setOpen] = useState<number | null>(null);
   const [basket, setBasket] = useState<Item[]>([]);
   useEffect(() => { void Promise.resolve().then(() => setBasket(readBasket())); }, []);

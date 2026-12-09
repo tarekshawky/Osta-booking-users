@@ -2,9 +2,9 @@
 
 import { PREFILL_KEY, type Prefill } from "@/lib/quickBooking";
 import { Suspense, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Minus, Plus } from "lucide-react";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 import type { PricingConfig } from "@/lib/api";
 import { priceQuote, type Quote } from "@/lib/priceQuote";
@@ -21,7 +21,7 @@ export function BookingCalculator({ config }: { config: PricingConfig }) {
 }
 
 function Calculator({ config }: { config: PricingConfig }) {
-  const router = useRouter();
+  const router = useLocaleRouter();
   // "?service=<slug>" (a Book button) or "?services=a,b,c" (the basket on the Services page) opens this with those services chosen:
   // the first is the main one, the others are added to the same visit.
   const params = useSearchParams();

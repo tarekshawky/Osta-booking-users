@@ -13,3 +13,18 @@ export function ownMedia(text: string, own: string = OWN_MEDIA): string {
 export async function readJson(res: Response): Promise<any> {
   return JSON.parse(ownMedia(await res.text()));
 }
+
+// The origin of the admin that keeps the pictures (the API address without /api/v1).
+export const ADMIN_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
+
+const ADMIN_PICTURE = /^https:\/\/[^/\s]+\/api\/media\/([A-Za-z0-9_-]+)(\?[^#\s]*)?$/;
+
+// The address of a picture for Open Graph / Twitter cards. A picture kept by the admin is given on this website's own address
+// (/media/<id>, which next.config.ts forwards to the admin), so cards never name the admin's host. Anything else is passed on
+// unchanged when it is a web address, and dropped otherwise.
+export function shareImage(url: string | null | undefined, origin: string): string | undefined {
+  const u = (url ?? "").trim();
+  if (!/^https?:\/\//.test(u)) return undefined;
+  const m = ADMIN_PICTURE.exec(u);
+  return m ? `${origin}/media/${m[1]}${m[2] ?? ""}` : u;
+}

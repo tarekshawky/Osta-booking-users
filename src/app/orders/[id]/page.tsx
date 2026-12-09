@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Calendar, Clock, MapPin, FileText, Users, StickyNote, Star, Lock } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TopBar } from "@/components/TopBar";
@@ -9,7 +9,7 @@ import { FullPageSpinner } from "@/components/Spinner";
 import { StatusBadge } from "@/components/StatusBadge";
 import { useAuth } from "@/lib/auth-context";
 import { useRequireAuth } from "@/lib/use-require-auth";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 import { api, ApiError, OrderDetail } from "@/lib/api";
 
@@ -41,7 +41,7 @@ export default function OrderDetailPage() {
   const { ready } = useRequireAuth();
   const { token } = useAuth();
   const params = useParams<{ id: string }>();
-  const router = useRouter();
+  const router = useLocaleRouter();
   const { t, lang } = useLanguage();
 
   function formatDate(iso: string | null) {

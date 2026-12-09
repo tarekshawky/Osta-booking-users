@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { Alert, Checkbox, Field, PasswordInput, PhoneInput, SubmitButton, TextInput } from "@/components/auth/AuthFields";
 import { api } from "@/lib/api";
@@ -10,13 +9,13 @@ import { useAuth } from "@/lib/auth-context";
 import { authErrorKey } from "@/lib/authErrors";
 import { isEmail, mobileDigits } from "@/lib/authRules";
 import { hasDraft } from "@/lib/bookingDraft";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 
 type Method = "email" | "mobile";
 
 export default function LoginPage() {
-  const router = useRouter();
+  const router = useLocaleRouter();
   const { token, loading, login } = useAuth();
   const { t, lang } = useLanguage();
 

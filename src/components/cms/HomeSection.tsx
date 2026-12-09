@@ -1,7 +1,7 @@
 "use client";
 
 import { bookingLink } from "@/lib/quickBooking";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, Check, ChevronRight, MapPin, Phone, Plus, Star, User } from "lucide-react";
 import { SmartLink, imgProps, oneOf, useBi } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
@@ -46,7 +46,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
       <ul className={s.four}>
         {list.map((x, n) => (
           <li key={x.slug}>
-            <Link href={`/services/${x.slug}`} className={`${s.card} ${s.service}`}>
+            <Link prefetch={false} href={`/services/${x.slug}`} className={`${s.card} ${s.service}`}>
               <span className={`${s.tile} ${s[`t${n % TINT_COUNT}`]}`} aria-hidden><DynamicIcon name={x.iconName || "Wrench"} size={20} /></span>
               <strong>{ar ? x.nameAr || x.nameEn : x.nameEn}</strong>
               <small className={s.clamp}>{ar ? x.shortDescriptionAr || x.shortDescriptionEn : x.shortDescriptionEn}</small>
@@ -108,7 +108,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
           <ul className={`${s.card} ${s.chips}`}>
             {serviceAreas.map((a) => {
               const name = <><MapPin size={13} aria-hidden />{ar ? a.nameAr || a.nameEn : a.nameEn}</>;
-              return <li key={a.slug}>{a.pageSlug ? <Link href={`/${a.pageSlug}`} className={s.chip}>{name}</Link> : <span className={s.chip}>{name}</span>}</li>;
+              return <li key={a.slug}>{a.pageSlug ? <Link prefetch={false} href={`/${a.pageSlug}`} className={s.chip}>{name}</Link> : <span className={s.chip}>{name}</span>}</li>;
             })}
           </ul>
         )}
@@ -145,7 +145,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
       <ul className={s.three}>
         {posts.map((post, n) => (
           <li key={post.slug}>
-            <Link href={`/blogs/${post.slug}`} className={`${s.card} ${s.guide}`}>
+            <Link prefetch={false} href={`/blogs/${post.slug}`} className={`${s.card} ${s.guide}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <span className={`${s.cover} ${s[`t${[0, 4, 3][n % 3]}`]}`}>{post.coverImageUrl ? <img {...imgProps(post.coverImageUrl, "(max-width: 639px) 90vw, 400px")} alt="" /> : <DynamicIcon name="Snowflake" size={34} aria-hidden />}</span>
               {post.category && <small>{ar ? post.category.nameAr || post.category.nameEn : post.category.nameEn}</small>}

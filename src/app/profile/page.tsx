@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { User, Phone, MessageCircle, Mail, MapPin, Building2, Globe, LogOut } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TopBar } from "@/components/TopBar";
 import { FullPageSpinner } from "@/components/Spinner";
 import { useAuth } from "@/lib/auth-context";
 import { useRequireAuth } from "@/lib/use-require-auth";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 import { Customer } from "@/lib/api";
 
@@ -28,7 +27,7 @@ function Row({ icon: Icon, label, value }: { icon: typeof User; label: string; v
 export default function ProfilePage() {
   const { ready } = useRequireAuth();
   const { customer, logout, refreshMe } = useAuth();
-  const router = useRouter();
+  const router = useLocaleRouter();
   const { t } = useLanguage();
   const [loaded, setLoaded] = useState(false);
 

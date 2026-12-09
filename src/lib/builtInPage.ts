@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { serverLang } from "@/lib/serverLang";
+import { localeAlternates } from "@/lib/localeMeta";
+import { SITE_URL } from "@/lib/siteUrl";
+import { shareImage } from "@/lib/media";
 import { pageTitle } from "@/lib/pageTitle";
 import { fetchPublishedPage, type CmsPage } from "@/lib/cms";
 
@@ -12,14 +16,15 @@ export async function publishedOverride(slug: string): Promise<CmsPage | null> {
 // The public address of a built-in page is not always its name in the admin (About is /about-us, Blog is /blogs).
 export async function overrideMetadata(slug: string, fallback: Metadata, path = `/${slug}`): Promise<Metadata> {
   const page = await publishedOverride(slug);
-  if (!page) return fallback;
-  const title = page.seo.titleEn || page.titleEn;
-  const description = page.seo.descriptionEn || undefined;
+  if (!page) return { ...fallback, alternates: await localeAlternates(path) };
+  const ar = (await serverLang()) === "ar";
+  const title = (ar && (page.seo.titleAr || page.titleAr)) || page.seo.titleEn || page.titleEn;
+  const description = (ar && page.seo.descriptionAr) || page.seo.descriptionEn || undefined;
   return {
     title: pageTitle(title),
     description,
-    alternates: { canonical: page.seo.canonical || path },
+    alternates: await localeAlternates(path, page.seo.canonical),
     robots: page.seo.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, type: "website", ...(page.seo.ogImage && /^https?:/.test(page.seo.ogImage) ? { images: [page.seo.ogImage] } : {}) },
+    openGraph: { title, description, type: "website", locale: ar ? "ar_AE" : "en_US", ...(shareImage(page.seo.ogImage, SITE_URL) ? { images: [shareImage(page.seo.ogImage, SITE_URL)!] } : {}) },
   };
 }

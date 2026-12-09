@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cairo } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { LANG_HEADER } from "@/lib/localePath";
 import { preconnect } from "react-dom";
 import { ERP_ORIGIN } from "@/lib/api";
 import "./globals.css";
@@ -60,10 +61,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // The logo and the pictures come from the admin's address: open that connection while the page is still being read.
   preconnect(ERP_ORIGIN);
   const cookieStore = await cookies();
-  const stored = cookieStore.get("osta_lang_choice")?.value;
   const site = await fetchSite();
-  // A visitor's own choice (cookie) wins; otherwise use the language the admin picked as default.
-  const initialLang: Lang = stored === "ar" || stored === "en" ? stored : site.settings.defaultLocale;
+  // The address decides the language: /ar/... is Arabic (the proxy marks it), anything else uses the admin's default language.
+  const initialLang: Lang = (await headers()).get(LANG_HEADER) === "ar" ? "ar" : site.settings.defaultLocale;
 
   return (
     <html

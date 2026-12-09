@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowUpRight, BadgeCheck, Building2, Check, Code2, Copy, Database, FileText, Globe, HelpCircle, Layers, MapPin, Plus, RefreshCw, Search, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { useSite } from "@/lib/site-context";
 import { allItems, bodyOf, factsText, glanceItems, safeSource, searchKnowledge, sectionAnchor, splitPhones, titleOf, type Knowledge, type KnowledgeItem, type Lang } from "@/lib/knowledge";

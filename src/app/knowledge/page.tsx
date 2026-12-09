@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { localeAlternates } from "@/lib/localeMeta";
+import Link from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { EntryCards, Pager } from "@/components/knowledge/EntryCards";
 import { KnowledgeFrame } from "@/components/knowledge/KnowledgeFrame";
@@ -23,7 +24,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   return {
     title: searching ? pick(lang, `Search: ${sp.q}`, `بحث: ${sp.q}`) : pick(lang, "Knowledge Center | Guides and answers", "مركز المعرفة | أدلة وإجابات"),
     description: pick(lang, "Guides, answers and verified information about air conditioning and home maintenance in the UAE, from Osta Services.", "أدلة وإجابات ومعلومات موثقة عن التكييف وصيانة المنازل في الإمارات من خدمات آسطا."),
-    alternates: { canonical: "/knowledge" },
+    alternates: await localeAlternates("/knowledge"),
     // Search results are never put in search engines, and the whole area waits for the owner's permission to be indexed.
     ...(!index.indexable || searching ? { robots: { index: false, follow: true } } : {}),
   };

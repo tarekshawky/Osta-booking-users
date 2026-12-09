@@ -73,7 +73,7 @@ describe("new blocks render", () => {
       mk("video", { heading: bi("", ""), url: "https://youtu.be/dQw4w9WgXcQ", poster: "", caption: bi("", ""), ratio: "16:9" }),
     ]);
     expect(html).toContain("Step A"); expect(html).toContain("Great job"); expect(html).toContain("Sara"); expect(html).toContain("/l.png"); expect(html).toContain("Licensed");
-    expect(html).toContain("Omar"); expect(html).toContain('role="separator"'); expect(html).toContain("youtube-nocookie.com/embed/dQw4w9WgXcQ");
+    expect(html).toContain("Omar"); expect(html).toContain('role="separator"'); expect(html).toContain("i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"); expect(html).not.toContain("<iframe");
     expect(render("ar", [mk("steps", { heading: bi("", ""), variant: "cards", items: [{ title: bi("Step", "خطوة"), text: bi("", ""), imageUrl: "" }] })])).toContain("خطوة");
   });
   it("google reviews: summary, chosen reviews and links, in both languages", () => {

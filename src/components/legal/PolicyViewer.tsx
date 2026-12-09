@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { numberSections, policyPath, readingMinutes, type LegalCategory, type LegalDoc } from "@/lib/legal";
 import { PolicyBody } from "./PolicyBody";
 import { SiteLogo } from "@/components/SiteLogo";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { entryLang, entryPath, pickText, withLang, type KCard, type Lang } from "@/lib/knowledgePages";
 
 // A list of entries as cards: the title, the start of the text and where it sits. Real links, so every entry is found by crawlers.

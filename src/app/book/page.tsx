@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
 import { api } from "@/lib/api";
 import { QuickBookingForm } from "@/components/booking/QuickBookingForm";
 import { EMIRATES } from "@/lib/quickBooking";
 
-export const metadata: Metadata = {
-  title: "Book a service",
-  description: "Book AC repair, cleaning, electrical, plumbing and home maintenance without an account. Send your request on WhatsApp in under a minute.",
-  alternates: { canonical: "/book" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Book a service",
+    description: "Book AC repair, cleaning, electrical, plumbing and home maintenance without an account. Send your request on WhatsApp in under a minute.",
+    alternates: await localeAlternates("/book"),
+  };
+}
 
 type Named = { en: string; ar: string };
 

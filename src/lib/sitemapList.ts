@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { isPagePath, localizePath } from "@/lib/localePath";
 
 // Pages that exist for readers but must not be advertised in the sitemap (the plain-text files for AI tools).
 const LEFT_OUT = new Set(["/llms-txt", "/blogs/llms-txt"]);
@@ -17,4 +18,23 @@ export function tidySitemap(items: MetadataRoute.Sitemap): MetadataRoute.Sitemap
     else if (!have.lastModified && item.lastModified) byUrl.set(item.url, { ...have, lastModified: item.lastModified });
   }
   return [...byUrl.values()];
+}
+
+// Every page is listed twice, English and Arabic (/ar/...), each entry naming both versions, which is how a sitemap says "these are the same page in
+// two languages". Files and other addresses that are not pages stay as they are.
+export function withArabicTwins(items: MetadataRoute.Sitemap, origin: string): MetadataRoute.Sitemap {
+  const out: MetadataRoute.Sitemap = [];
+  for (const item of items) {
+    const u = new URL(item.url);
+    const path = u.pathname.replace(/\/$/, "") + u.search || "/";
+    if (u.origin !== origin || !isPagePath(path)) {
+      out.push(item);
+      continue;
+    }
+    const en = `${origin}${localizePath(path, "en")}`;
+    const ar = `${origin}${localizePath(path, "ar")}`;
+    const alternates = { languages: { en, ar, "x-default": en } };
+    out.push({ ...item, url: en, alternates }, { ...item, url: ar, alternates });
+  }
+  return out;
 }

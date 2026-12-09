@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { LANG_HEADER, localizePath } from "@/lib/localePath";
 import { api } from "@/lib/api";
 import { oldPostTarget } from "@/lib/oldPost";
 
@@ -15,5 +16,5 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       return false;
     }
   });
-  return NextResponse.redirect(new URL(path, request.url), permanent ? 308 : 307);
+  return NextResponse.redirect(new URL(request.headers.get(LANG_HEADER) === "ar" ? localizePath(path, "ar") : path, request.url), permanent ? 308 : 307);
 }

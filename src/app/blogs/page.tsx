@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
 import { BlogIndex } from "@/components/blog/BlogIndex";
 import { CmsRouteView } from "@/components/cms/CmsRouteView";
 import { overrideMetadata, publishedOverride } from "@/lib/builtInPage";
@@ -24,7 +25,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
     title: pick(lang, TITLE.en, TITLE.ar),
     description: pick(lang, DESCRIPTION.en, DESCRIPTION.ar),
     // One address per page: ?page=1 is the same page as /blog, and search results are not offered to search engines.
-    alternates: { canonical: blogListPath("/blogs", page) },
+    alternates: await localeAlternates(blogListPath("/blogs", page)),
     ...(q ? { robots: { index: false, follow: true } } : {}),
   };
   return overrideMetadata("blog", built, "/blogs");

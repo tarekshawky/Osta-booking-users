@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/LocaleLink";
 import { Home, ClipboardList, Receipt, User, Menu, Wrench } from "lucide-react";
-import { useLanguage } from "@/lib/language-context";
+import { useBarePathname, useLanguage } from "@/lib/language-context";
 import type { TranslationKey } from "@/lib/i18n";
 
 const items: { href: string; labelKey: TranslationKey; icon: typeof Home }[] = [
@@ -16,7 +15,7 @@ const items: { href: string; labelKey: TranslationKey; icon: typeof Home }[] = [
 ];
 
 export function BottomNav() {
-  const pathname = usePathname();
+  const pathname = useBarePathname();
   const { t } = useLanguage();
 
   return (

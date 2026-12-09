@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useEffect, useState } from "react";
 import { Bell, ClipboardList, Receipt, ChevronRight, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";

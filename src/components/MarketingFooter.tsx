@@ -1,11 +1,10 @@
 "use client";
 
 import { MenuBadge } from "./MenuBadge";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/LocaleLink";
 import { isActivePath } from "@/lib/nav";
 import { SiteLogo } from "./SiteLogo";
-import { useLanguage } from "@/lib/language-context";
+import { useBarePathname, useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { telHref, whatsappHref } from "@/lib/site";
 import { OPEN_CONSENT_EVENT } from "@/components/ConsentManager";
@@ -26,7 +25,7 @@ function LinkList({ items, pathname, pick }: { items: FooterLink[]; pathname: st
       {items.filter((m) => m.showDesktop || m.showMobile).map((m) => (
         <li key={m.url + m.labelEn}>
           {m.url.startsWith("/") && !m.newTab ? (
-            <Link href={m.url} className={`${FOOT_LINK} ${isActivePath(pathname, m.url) ? FOOT_ACTIVE : ""}`} {...(isActivePath(pathname, m.url) ? { "aria-current": "page" as const } : {})}>{pick(m.labelEn, m.labelAr)}<MenuBadge item={m} /></Link>
+            <Link prefetch={false} href={m.url} className={`${FOOT_LINK} ${isActivePath(pathname, m.url) ? FOOT_ACTIVE : ""}`} {...(isActivePath(pathname, m.url) ? { "aria-current": "page" as const } : {})}>{pick(m.labelEn, m.labelAr)}<MenuBadge item={m} /></Link>
           ) : m.url ? (
             <a href={m.url} className={FOOT_LINK} {...(m.newTab || m.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{pick(m.labelEn, m.labelAr)}<MenuBadge item={m} /></a>
           ) : (
@@ -40,7 +39,7 @@ function LinkList({ items, pathname, pick }: { items: FooterLink[]; pathname: st
 
 export function MarketingFooter() {
   const { t, lang } = useLanguage();
-  const pathname = usePathname();
+  const pathname = useBarePathname();
   const { settings, menus, social, integrations, serviceAreas } = useSite();
   const hasTracking = !!(integrations?.requireConsent && (integrations.gtmId || integrations.ga4Id || integrations.metaPixelId));
   const year = new Date().getFullYear();
@@ -108,7 +107,7 @@ export function MarketingFooter() {
             {settings.emailEnc && <li><RevealEmail className={`${FOOT_LINK} text-start`}>{(email) => email ?? t("contact.email")}</RevealEmail></li>}
             {pick(settings.addressEn, settings.addressAr) && <li><address className="whitespace-pre-line not-italic">{pick(settings.addressEn, settings.addressAr)}</address></li>}
             {pick(settings.hoursEn, settings.hoursAr) && <li>{pick(settings.hoursEn, settings.hoursAr)}</li>}
-            <li><Link href="/contact" className={`${FOOT_LINK} ${isActivePath(pathname, "/contact") ? FOOT_ACTIVE : ""}`}>{t("nav.contact")}</Link></li>
+            <li><Link prefetch={false} href="/contact" className={`${FOOT_LINK} ${isActivePath(pathname, "/contact") ? FOOT_ACTIVE : ""}`}>{t("nav.contact")}</Link></li>
           </ul>
         </div>
 

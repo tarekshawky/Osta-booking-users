@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { localeAlternates } from "@/lib/localeMeta";
+import { VideoFacade } from "@/components/ClickToLoad";
+import Link from "@/components/LocaleLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import { EntryCards } from "@/components/knowledge/EntryCards";
 import { KnowledgeFrame } from "@/components/knowledge/KnowledgeFrame";
 import { RichHtml } from "@/components/cms/RichInline";
 import { breadcrumbJsonLd, entryJsonLd, entryLang, entryPath, fetchKnowledgeEntry, fetchKnowledgeIndex, pickText, safeAttachments, withLang, type KEntryPage, type Lang } from "@/lib/knowledgePages";
 import { fetchSite } from "@/lib/site";
-import { serverLang } from "@/lib/serverLang";
+import { langHref, serverLang } from "@/lib/serverLang";
 import { SITE_URL } from "@/lib/siteUrl";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +33,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   return {
     title: pickText(shown, e.titleEn, e.titleAr),
     description: pickText(shown, e.excerptEn, e.excerptAr),
-    alternates: { canonical: entryPath(e) },
+    alternates: await localeAlternates(entryPath(e)),
     ...(!data.indexable ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -40,7 +42,7 @@ export default async function KnowledgeEntryPage({ params, searchParams }: Props
   const [p, sp] = await Promise.all([params, searchParams]);
   const [{ lang, explicit }, data, index, site] = await Promise.all([langOf(sp), load(p), fetchKnowledgeIndex(), fetchSite()]);
   if (!data) notFound();
-  if ("redirect" in data) permanentRedirect(withLang(data.redirect, explicit));
+  if ("redirect" in data) permanentRedirect(withLang(await langHref(data.redirect), explicit));
   const e = data.entry;
   const shown = entryLang(e.langs, lang);
   const t = (en: string, ar: string) => pickText(lang, en, ar);
@@ -68,7 +70,7 @@ export default async function KnowledgeEntryPage({ params, searchParams }: Props
               {safeAttachments(e.attachments).filter((a) => a.kind === "video").map((a) => (
                 <figure key={a.url}>
                   {a.embed?.kind === "embed"
-                    ? <div className="relative aspect-video overflow-hidden rounded-xl border border-card-border"><iframe src={a.embed.src} title={a.name || t("Video", "فيديو")} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="absolute inset-0 h-full w-full" /></div>
+                    ? <div className="relative aspect-video overflow-hidden rounded-xl border border-card-border"><VideoFacade src={a.embed.src} title={a.name || t("Video", "فيديو")} className="absolute inset-0 h-full w-full" /></div>
                     : <video controls preload="metadata" src={a.embed?.src} className="w-full rounded-xl border border-card-border" />}
                   {a.name && <figcaption className="mt-1 text-xs text-text-muted">{a.name}</figcaption>}
                 </figure>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { onDark } from "@/lib/theme";
 import { RevealEmail } from "@/components/RevealEmail";
 import { JOBS_PATH, jobPath } from "@/lib/jobsPaths";
@@ -179,7 +179,7 @@ function ServicesGrid({ p, services, catalog }: { p: P; services: BlockData["ser
           {shownCatalog.map(({ s, category }) => (
             <div key={s.bookSlug ?? s.slug ?? s.nameEn} className="osta-card flex flex-col gap-3 p-5">
               <div>
-                {s.slug ? <Link href={`/${s.slug}`} className="text-base font-semibold text-text hover:text-accent-2">{lang === "ar" ? s.nameAr || s.nameEn : s.nameEn}</Link> : <h3 className="text-base font-semibold text-text">{lang === "ar" ? s.nameAr || s.nameEn : s.nameEn}</h3>}
+                {s.slug ? <Link prefetch={false} href={`/${s.slug}`} className="text-base font-semibold text-text hover:text-accent-2">{lang === "ar" ? s.nameAr || s.nameEn : s.nameEn}</Link> : <h3 className="text-base font-semibold text-text">{lang === "ar" ? s.nameAr || s.nameEn : s.nameEn}</h3>}
                 <p className="mt-1 text-[11px] text-text-faint">{lang === "ar" ? category.nameAr || category.nameEn : category.nameEn}</p>
               </div>
               {s.bookSlug && <Link href={`/book?service=${encodeURIComponent(s.bookSlug)}`} className="osta-btn-primary mt-auto rounded-lg px-4 py-2 text-center text-xs font-semibold text-white">{t("services.book")}</Link>}
@@ -189,7 +189,7 @@ function ServicesGrid({ p, services, catalog }: { p: P; services: BlockData["ser
       ) : (
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((s) => (
-          <Link key={s.slug} href={`/services/${s.slug}`} className="osta-card group p-5">
+          <Link prefetch={false} key={s.slug} href={`/services/${s.slug}`} className="osta-card group p-5">
             <h3 className="text-base font-semibold text-text">{lang === "ar" ? s.nameAr : s.nameEn}</h3>
             <p className="mt-1.5 text-sm text-text-muted">{lang === "ar" ? s.shortDescriptionAr : s.shortDescriptionEn}</p>
             <span className="mt-3 flex items-center gap-0.5 text-xs font-medium text-accent-2">
@@ -433,7 +433,7 @@ function SubPages({ p, items }: { p: P; items: BlockData["subPages"] }) {
       <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((s) => (
           <li key={s.slug}>
-            <Link href={`/${s.slug}`} className="osta-card osta-pick flex h-full items-center justify-between gap-3 px-4 py-3.5 text-sm font-medium text-text">
+            <Link prefetch={false} href={`/${s.slug}`} className="osta-card osta-pick flex h-full items-center justify-between gap-3 px-4 py-3.5 text-sm font-medium text-text">
               <span>{lang === "ar" ? s.titleAr || s.titleEn : s.titleEn || s.titleAr}</span>
               <ChevronRight size={16} aria-hidden className="shrink-0 text-accent-2 rtl:rotate-180" />
             </Link>
@@ -464,7 +464,7 @@ function BlogPreview({ p, posts }: { p: P; posts: BlockData["posts"] }) {
       </div>
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((post) => (
-          <Link key={post.slug} href={`/blogs/${post.slug}`} className="osta-card flex flex-col overflow-hidden">
+          <Link prefetch={false} key={post.slug} href={`/blogs/${post.slug}`} className="osta-card flex flex-col overflow-hidden">
             {post.coverImageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={post.coverImageUrl} alt={lang === "ar" ? post.titleAr : post.titleEn} loading="lazy" width={640} height={160} className="h-40 w-full bg-bg-elevated object-contain" />

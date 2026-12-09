@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { localeAlternates } from "@/lib/localeMeta";
+import Link from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { KnowledgeView } from "@/components/knowledge/KnowledgeView";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { MarketingNav } from "@/components/MarketingNav";
 import { faqJsonLd, fetchKnowledge } from "@/lib/knowledge";
 import { pick, serverLang } from "@/lib/serverLang";
-import { SITE_URL } from "@/lib/siteUrl";
 
 // Read on every request: the owner switches the page on and off, and changes facts, in the admin.
 export const dynamic = "force-dynamic";
@@ -20,7 +20,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: pick(lang, "Knowledge Center | Verified facts about Osta Services", "مركز المعرفة | معلومات موثقة عن خدمات آسطا"),
     description: pick(lang, "Verified information about Osta Services: contact details, services, plans, areas, policies and answers to common questions.", "معلومات موثقة عن خدمات آسطا: بيانات التواصل والخدمات والباقات والمناطق والسياسات وإجابات الأسئلة الشائعة."),
-    alternates: { canonical: "/knowledge-center", languages: { en: `${SITE_URL}/knowledge-center?lang=en`, ar: `${SITE_URL}/knowledge-center?lang=ar` } },
+    alternates: await localeAlternates("/knowledge-center"),
     // Until the owner allows it, search engines and assistants are asked to stay away.
     ...(data.indexable ? {} : { robots: { index: false, follow: false } }),
   };

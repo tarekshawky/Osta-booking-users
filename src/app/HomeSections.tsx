@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { useSite } from "@/lib/site-context";
@@ -151,7 +151,7 @@ export function HomeSections({ sections }: { sections: HomeSection[] }) {
                   const label = lang === "ar" ? a.nameAr : a.nameEn;
                   const chip = "rounded-full border border-card-border px-4 py-2 text-sm text-text";
                   return a.pageSlug ? (
-                    <Link key={a.slug} href={`/${a.pageSlug}`} className={`${chip} hover:border-accent`}>{label}</Link>
+                    <Link prefetch={false} key={a.slug} href={`/${a.pageSlug}`} className={`${chip} hover:border-accent`}>{label}</Link>
                   ) : (
                     <span key={a.slug} className={chip}>{label}</span>
                   );

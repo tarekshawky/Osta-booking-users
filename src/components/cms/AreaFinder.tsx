@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useMemo, useState } from "react";
 import { MapPin, MessageCircle, Search } from "lucide-react";
 import { useBi } from "@/components/cms/blockShared";
@@ -87,7 +87,7 @@ export function AreaFinder({ p, places }: { p: Record<string, unknown>; places: 
               <div key={e.slug} hidden={e.slug !== emirate.slug} className={s.areaList} role="group" aria-label={name(e)}>
                 {e.places.map((x) => (
                   <a
-                    key={x.path} href={x.path} aria-current={x.path === placePath ? "true" : undefined} className={`${s.area} ${x.path === placePath ? s.on : ""}`}
+                    key={x.path} href={x.path} rel={hasAreaPage(x) ? undefined : "nofollow"} aria-current={x.path === placePath ? "true" : undefined} className={`${s.area} ${x.path === placePath ? s.on : ""}`}
                     onClick={(ev) => { if (ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) { ev.preventDefault(); setPlacePath(x.path); } }}
                   >
                     <span className={`${s.dot} ${s[x.coverage]}`} aria-hidden />

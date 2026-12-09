@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { localeAlternates } from "@/lib/localeMeta";
+import Link from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { EntryCards, Pager } from "@/components/knowledge/EntryCards";
 import { KnowledgeFrame } from "@/components/knowledge/KnowledgeFrame";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   return {
     title: pick(lang, c.titleEn, c.titleAr),
     description: pick(lang, c.descriptionEn, c.descriptionAr) || pick(lang, `Articles and answers about ${c.titleEn}, from Osta Services.`, `مقالات وإجابات عن ${c.titleAr} من خدمات آسطا.`),
-    alternates: { canonical: `/knowledge/${c.key}${data.page > 1 ? `?page=${data.page}` : ""}` },
+    alternates: await localeAlternates(`/knowledge/${c.key}${data.page > 1 ? `?page=${data.page}` : ""}`),
     ...(!data.indexable ? { robots: { index: false, follow: false } } : {}),
   };
 }

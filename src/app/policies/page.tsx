@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { localeAlternates } from "@/lib/localeMeta";
+import Link from "@/components/LocaleLink";
 import { legalIndex, policyPath } from "@/lib/legal";
 import { PolicySearch } from "@/components/legal/PolicySearch";
 import { pick, serverLang } from "@/lib/serverLang";
-import { SITE_URL } from "@/lib/siteUrl";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 
@@ -17,7 +17,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
   return {
     title: pick(lang, "Policies & Legal | OSTA Services UAE", "السياسات والشؤون القانونية | خدمات أسطا الإمارات"),
     description: pick(lang, "OSTA Services legal center: terms, booking, cancellation, refund, warranty, privacy and more, in English and Arabic.", "المركز القانوني لخدمات أسطا: الشروط والحجز والإلغاء والاسترداد والضمان والخصوصية وغيرها، بالعربية والإنجليزية."),
-    alternates: { canonical: "/policies", languages: { en: `${SITE_URL}/policies?lang=en`, ar: `${SITE_URL}/policies?lang=ar` } },
+    alternates: await localeAlternates("/policies"),
   };
 }
 

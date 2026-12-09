@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useSite } from "@/lib/site-context";
-import { useLanguage } from "@/lib/language-context";
+import { useBarePathname, useLanguage } from "@/lib/language-context";
 import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, makeConsent, parseConsent, shouldAskConsent, type Consent } from "@/lib/consent";
 import { configureTracking, track } from "@/lib/analytics";
 
@@ -82,7 +81,7 @@ export const OPEN_CONSENT_EVENT = "osta:open-consent";
 export function ConsentManager() {
   const { integrations } = useSite();
   const { lang } = useLanguage();
-  const pathname = usePathname();
+  const pathname = useBarePathname();
   const t = TEXT[lang];
   const [consent, setConsent] = useState<Consent | null>(null);
   const [ready, setReady] = useState(false);

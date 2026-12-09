@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronDown, Clock, MapPin, MessageCircle, Navigation, Phone, Star } from "lucide-react";
+import { MapFacade } from "@/components/ClickToLoad";
 import { useLanguage } from "@/lib/language-context";
 import { branchHeading, isSafeEmbed, reviewsLink, safeLink, whatsappWithText, type PublicBranch } from "@/lib/locations";
 
@@ -55,14 +56,7 @@ export function BranchCard({ branch: b, first = false, map = true, heading = tru
           )}
         </div>
         {map && isSafeEmbed(b.embedUrl) ? (
-          <iframe
-            title={ar ? `خريطة ${name}` : `Map of ${name}`}
-            src={b.embedUrl}
-            className="h-72 w-full rounded-2xl border border-card-border md:h-full md:min-h-72"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+          <MapFacade title={ar ? `خريطة ${name}` : `Map of ${name}`} src={b.embedUrl} className="h-72 w-full rounded-2xl border border-card-border md:h-full md:min-h-72" />
         ) : null}
       </div>
 

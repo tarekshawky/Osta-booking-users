@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import { adminOrigins, securityHeaders } from "./src/lib/securityHeaders";
 import { OLD_SITE_REDIRECTS } from "./src/lib/oldSiteRedirects";
+import { ADMIN_ORIGIN } from "./src/lib/media";
+import { localizePath } from "./src/lib/localePath";
 
 // The admin that shows the website's draft preview in a frame: the API address, plus any extra addresses in ADMIN_FRAME_ORIGINS.
 const framedBy = adminOrigins({ apiBase: process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1", extra: process.env.ADMIN_FRAME_ORIGINS });
@@ -16,7 +18,13 @@ const nextConfig: NextConfig = {
       // company domain with the same path and query. Only this exact host; the per-deployment preview addresses are left alone.
       { source: "/:path*", has: [{ type: "host" as const, value: "osta-invoice-users.vercel.app" }], destination: "https://www.ostaservices.com/:path*", permanent: true },
       ...OLD_SITE_REDIRECTS,
+      // The same old addresses under /ar (the Arabic version of the site) lead to the Arabic page.
+      ...OLD_SITE_REDIRECTS.filter((r) => r.source !== "/").map((r) => ({ ...r, source: `/ar${r.source}`, destination: localizePath(r.destination, "ar") })),
     ];
+  },
+  // Share pictures are given to Facebook, WhatsApp and the others as www.ostaservices.com/media/<id> (see shareImage in src/lib/media.ts).
+  async rewrites() {
+    return [{ source: "/media/:id", destination: `${ADMIN_ORIGIN}/api/media/:id` }];
   },
   async headers() {
     // Development needs eval for hot reload, so the policy is for the real (production) site only.

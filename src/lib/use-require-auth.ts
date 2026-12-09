@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useLocaleRouter } from "@/lib/language-context";
 import { useAuth } from "./auth-context";
 
 export function useRequireAuth() {
   const { token, loading } = useAuth();
-  const router = useRouter();
+  const router = useLocaleRouter();
 
   useEffect(() => {
     if (!loading && !token) {

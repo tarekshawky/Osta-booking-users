@@ -1,5 +1,6 @@
 "use client";
 
+import { VideoFacade } from "@/components/ClickToLoad";
 import { bookingLink } from "@/lib/quickBooking";
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
@@ -861,7 +862,7 @@ export function VideoBlock({ p }: { p: P }) {
       <figure>
         <div className={`overflow-hidden rounded-2xl border border-card-border bg-black ${ratio}`}>
           {v.kind === "embed" ? (
-            <iframe src={v.src} title={title} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="h-full w-full" />
+            <VideoFacade src={v.src} title={title} />
           ) : (
             <video src={v.src} controls preload="none" playsInline poster={str(p.poster) || undefined} className="h-full w-full" />
           )}

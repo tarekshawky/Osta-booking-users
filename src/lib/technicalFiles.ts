@@ -19,7 +19,7 @@ export const AI_ASSISTANT_BOTS = ["ChatGPT-User", "OAI-SearchBot", "PerplexityBo
 export const isAiPolicy = (v: unknown): v is AiPolicy => v === "allow" || v === "block-training" || v === "block-all";
 
 // Private areas of the customer portal stay out of search engines whatever else is configured.
-export const PRIVATE_PATHS = ["/dashboard", "/orders", "/invoices", "/profile", "/more", "/preview"];
+export const PRIVATE_PATHS = ["/dashboard", "/orders", "/invoices", "/profile", "/more", "/preview", "/book?"];
 
 export function buildRobotsTxt(o: { allowIndexing: boolean; aiPolicy: AiPolicy; extra: string; sitemapUrl: string }): string {
   const out: string[] = [];
@@ -28,7 +28,8 @@ export function buildRobotsTxt(o: { allowIndexing: boolean; aiPolicy: AiPolicy; 
     out.push("User-agent: *", "Disallow: /");
     return out.join("\n") + "\n";
   }
-  out.push("User-agent: *", "Allow: /", ...PRIVATE_PATHS.map((p) => `Disallow: ${p}`), "");
+  // The Arabic version (/ar/...) has the same private pages.
+  out.push("User-agent: *", "Allow: /", ...PRIVATE_PATHS.flatMap((p) => [`Disallow: ${p}`, `Disallow: /ar${p}`]), "");
   const blocked = o.aiPolicy === "block-all" ? [...AI_TRAINING_BOTS, ...AI_ASSISTANT_BOTS] : o.aiPolicy === "block-training" ? AI_TRAINING_BOTS : [];
   for (const bot of blocked) out.push(`User-agent: ${bot}`, "Disallow: /", "");
   const extra = o.extra.trim();

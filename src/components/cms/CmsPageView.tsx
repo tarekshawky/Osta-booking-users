@@ -1,5 +1,6 @@
 "use client";
 
+import { hasAreaPage } from "@/lib/otherAreas";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
 import { BlockRenderer } from "@/components/cms/BlockRenderer";
@@ -9,7 +10,7 @@ import { useLanguage } from "@/lib/language-context";
 import { CodeInjection } from "@/components/CodeInjection";
 import { Breadcrumbs } from "@/components/cms/Breadcrumbs";
 import { LocationSection } from "@/components/cms/LocationSection";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import type { PlaceRow } from "@/lib/places";
 
 export function CmsPageView({ page, data, banner, areas }: { page: CmsPage; data: BlockData; banner?: string; areas?: PlaceRow[] }) {
@@ -31,7 +32,7 @@ export function CmsPageView({ page, data, banner, areas }: { page: CmsPage; data
           <section className="mx-auto w-full max-w-5xl px-5 pb-10" aria-label={lang === "ar" ? "المزيد في هذه الإمارة" : "More in this emirate"}>
             <h2 className="text-xl font-bold text-text">{lang === "ar" ? `خدماتنا في ${page.titleAr || page.titleEn}` : `Our services in ${page.titleEn}`}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {page.subPages.map((s) => <li key={s.slug}><Link href={`/${s.slug}`} className="inline-block rounded-full border border-card-border px-3 py-1.5 text-sm text-text hover:border-accent">{lang === "ar" ? s.titleAr || s.titleEn : s.titleEn}</Link></li>)}
+              {page.subPages.map((s) => <li key={s.slug}><Link prefetch={false} href={`/${s.slug}`} className="inline-block rounded-full border border-card-border px-3 py-1.5 text-sm text-text hover:border-accent">{lang === "ar" ? s.titleAr || s.titleEn : s.titleEn}</Link></li>)}
             </ul>
           </section>
         )}
@@ -39,7 +40,7 @@ export function CmsPageView({ page, data, banner, areas }: { page: CmsPage; data
           <section className="mx-auto w-full max-w-5xl px-5 pb-10" aria-label={lang === "ar" ? "المناطق التي نخدمها" : "Areas we serve"}>
             <h2 className="text-xl font-bold text-text">{lang === "ar" ? `مناطق نخدمها في ${areas[0].emirate.nameAr || areas[0].emirate.nameEn}` : `Areas we serve in ${areas[0].emirate.nameEn}`}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {areas.map((a) => <li key={a.path}><Link href={a.path} className="inline-block rounded-full border border-card-border px-3 py-1.5 text-sm text-text hover:border-accent">{lang === "ar" ? a.nameAr || a.nameEn : a.nameEn}</Link></li>)}
+              {areas.map((a) => <li key={a.path}><Link prefetch={false} href={a.path} rel={hasAreaPage(a) ? undefined : "nofollow"} className="inline-block rounded-full border border-card-border px-3 py-1.5 text-sm text-text hover:border-accent">{lang === "ar" ? a.nameAr || a.nameEn : a.nameEn}</Link></li>)}
             </ul>
           </section>
         )}

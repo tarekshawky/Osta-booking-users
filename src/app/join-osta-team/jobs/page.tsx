@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
 import { JobsListView } from "@/components/jobs/JobsListView";
 import { api, type OpenJobs } from "@/lib/api";
 import { JOBS_PATH } from "@/lib/jobsPaths";
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description: tx(lang, "jobsSubtitle"),
-    alternates: { canonical: JOBS_PATH },
+    alternates: await localeAlternates(JOBS_PATH),
     openGraph: { title, description: tx(lang, "jobsSubtitle"), type: "website" },
   };
 }

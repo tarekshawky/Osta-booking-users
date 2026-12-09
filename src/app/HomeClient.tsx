@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ShieldCheck, Clock, BadgeCheck, Wrench, Star, Users, ThumbsUp, MapPin, ChevronRight } from "lucide-react";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
@@ -99,7 +99,7 @@ export function HomeClient({
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`} className="osta-card group p-5">
+            <Link prefetch={false} key={service.slug} href={`/services/${service.slug}`} className="osta-card group p-5">
               <h3 className="text-base font-semibold text-text">
                 {lang === "ar" ? service.nameAr : service.nameEn}
               </h3>
@@ -147,7 +147,7 @@ export function HomeClient({
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {posts.slice(0, 3).map((post) => (
-              <Link key={post.slug} href={`/blogs/${post.slug}`} className="osta-card flex flex-col overflow-hidden">
+              <Link prefetch={false} key={post.slug} href={`/blogs/${post.slug}`} className="osta-card flex flex-col overflow-hidden">
                 {post.coverImageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={post.coverImageUrl} alt={lang === "ar" ? post.titleAr : post.titleEn} loading="lazy" width={640} height={160} className="h-40 w-full bg-bg-elevated object-contain" />

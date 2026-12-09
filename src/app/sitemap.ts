@@ -7,7 +7,8 @@ import { legalIndex } from "@/lib/legal";
 import { fetchKnowledge } from "@/lib/knowledge";
 import { fetchPlaces } from "@/lib/places";
 import { fetchKnowledgeSitemap } from "@/lib/knowledgePages";
-import { publicPathOf, tidySitemap } from "@/lib/sitemapList";
+import { publicPathOf, tidySitemap, withArabicTwins } from "@/lib/sitemapList";
+import { fetchSite } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
 
@@ -105,5 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
-  return tidySitemap([...areaRoutes, ...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes]);
+  const list = tidySitemap([...areaRoutes, ...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes]);
+  // The Arabic twins exist only when the plain addresses are English (the admin's default language).
+  return (await fetchSite()).settings.defaultLocale === "en" ? withArabicTwins(list, BASE_URL) : list;
 }

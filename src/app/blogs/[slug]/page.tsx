@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
+import { shareImage } from "@/lib/media";
 import { pageTitle } from "@/lib/pageTitle";
 import { notFound } from "next/navigation";
 import { BlogDetailClient } from "./BlogDetailClient";
@@ -31,14 +33,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description,
     keywords: keywordList(pick(lang, post.seoKeywordsEn, post.seoKeywordsAr)),
     // One address per article: the plain /blog/<slug>, whatever category the visitor came from.
-    alternates: { canonical: `/blogs/${slug}` },
+    alternates: await localeAlternates(`/blogs/${slug}`),
     openGraph: {
       title,
       description,
       type: "article",
       publishedTime: post.publishedAt ?? undefined,
       ...(post.category ? { section: pick(lang, post.category.nameEn, post.category.nameAr) } : {}),
-      ...(post.coverImageUrl ? { images: [post.coverImageUrl] } : {}),
+      ...(shareImage(post.coverImageUrl, SITE_URL) ? { images: [shareImage(post.coverImageUrl, SITE_URL)!] } : {}),
     },
   };
 }

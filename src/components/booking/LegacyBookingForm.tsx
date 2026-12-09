@@ -1,14 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 import { CheckCircle2, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { TopBar } from "@/components/TopBar";
 import { FullPageSpinner } from "@/components/Spinner";
 import { useAuth } from "@/lib/auth-context";
 import { useRequireAuth } from "@/lib/use-require-auth";
-import { useLanguage } from "@/lib/language-context";
+import { useLanguage, useLocaleRouter } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import type { TranslationKey } from "@/lib/i18n";
 import { api, ApiError } from "@/lib/api";
@@ -28,7 +27,7 @@ const LANGUAGES = ["English", "Arabic"];
 export function LegacyBookingForm() {
   const { ready } = useRequireAuth();
   const { token, customer } = useAuth();
-  const router = useRouter();
+  const router = useLocaleRouter();
   const { t, lang } = useLanguage();
   const { settings: site } = useSite();
 

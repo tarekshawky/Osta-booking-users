@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
 import { pageTitle } from "@/lib/pageTitle";
 import { notFound } from "next/navigation";
 import { ServiceDetailClient } from "./ServiceDetailClient";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: pageTitle(title),
     description,
     keywords: keywordList(pick(lang, service.seoKeywordsEn, service.seoKeywordsAr)),
-    alternates: { canonical: `/services/${slug}` },
+    alternates: await localeAlternates(`/services/${slug}`),
     openGraph: { title, description, type: "website" },
   };
 }

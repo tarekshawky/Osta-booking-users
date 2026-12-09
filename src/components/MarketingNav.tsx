@@ -2,8 +2,7 @@
 
 import { bookingLink } from "@/lib/quickBooking";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/LocaleLink";
 import { isActivePath } from "@/lib/nav";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { SiteLogo } from "./SiteLogo";
@@ -11,12 +10,12 @@ import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 import { MenuBadge } from "./MenuBadge";
 import { useAuth } from "@/lib/auth-context";
-import { useLanguage } from "@/lib/language-context";
+import { useBarePathname, useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import type { SiteMenuItem } from "@/lib/site";
 
 function NavLink({ item, className, activeClass = "", onClick, label }: { item: SiteMenuItem; className: string; activeClass?: string; onClick?: () => void; label: string }) {
-  const pathname = usePathname();
+  const pathname = useBarePathname();
   const active = isActivePath(pathname, item.url);
   className = active ? `${className} ${activeClass}` : className;
   const current = active ? ({ "aria-current": "page" } as const) : {};
@@ -114,7 +113,7 @@ function MoreItems({ items, label, depth }: { items: SiteMenuItem[]; label: (m: 
 }
 
 function BarItem({ item, label }: { item: SiteMenuItem; label: (m: SiteMenuItem) => string }) {
-  const pathname = usePathname();
+  const pathname = useBarePathname();
   const subs = item.children.filter((c) => c.showDesktop);
   const wide = subs.length > ONE_COLUMN_MAX;
   const { ref, place } = useKeepOnScreen(wide);
@@ -211,7 +210,7 @@ function MobileGroup({ item, subs, label, onNavigate, level = 0 }: { item: SiteM
 export function MarketingNav() {
   const { t, lang } = useLanguage();
   const { token } = useAuth();
-  const pathname = usePathname();
+  const pathname = useBarePathname();
   const { settings, menus } = useSite();
   const [open, setOpen] = useState(false);
   const label = (m: SiteMenuItem) => (lang === "ar" ? m.labelAr || m.labelEn : m.labelEn || m.labelAr);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publicPathOf, tidySitemap } from "./sitemapList";
+import { publicPathOf, tidySitemap, withArabicTwins } from "./sitemapList";
 import { siteOrigin } from "./siteUrl";
 
 const B = "https://www.ostaservices.com";
@@ -33,5 +33,18 @@ describe("siteOrigin", () => {
     expect(siteOrigin(undefined)).toBe(B);
     expect(siteOrigin("not a url")).toBe(B);
     expect(siteOrigin("https://example.com/")).toBe("https://example.com");
+  });
+});
+
+describe("withArabicTwins", () => {
+  it("lists every page in English and Arabic, each naming both", () => {
+    const out = withArabicTwins([{ url: `${B}/`, priority: 1 }, { url: `${B}/services/ac-repair` }], B);
+    expect(out.map((i) => i.url)).toEqual([`${B}/`, `${B}/ar`, `${B}/services/ac-repair`, `${B}/ar/services/ac-repair`]);
+    expect(out[1].alternates?.languages).toEqual({ en: `${B}/`, ar: `${B}/ar`, "x-default": `${B}/` });
+    expect(out[1].priority).toBe(1);
+  });
+  it("keeps queries and leaves files and other hosts alone", () => {
+    const out = withArabicTwins([{ url: `${B}/knowledge/faq?page=2` }, { url: `${B}/llms.txt` }, { url: "https://other.example/x" }], B);
+    expect(out.map((i) => i.url)).toEqual([`${B}/knowledge/faq?page=2`, `${B}/ar/knowledge/faq?page=2`, `${B}/llms.txt`, "https://other.example/x"]);
   });
 });

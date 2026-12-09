@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { parseInline } from "@/lib/inlineLinks";
 import { isRichHtml, richToText } from "@/lib/richText";
 

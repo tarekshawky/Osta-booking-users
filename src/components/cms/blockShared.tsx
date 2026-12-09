@@ -1,7 +1,7 @@
 "use client";
 
 import { bookingLink } from "@/lib/quickBooking";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { RichHtml, RichInline, isRichText } from "@/components/cms/RichInline";
 import { useLanguage } from "@/lib/language-context";
 import type { Bi } from "@/lib/cms";

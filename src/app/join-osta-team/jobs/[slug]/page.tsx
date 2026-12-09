@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
 import { notFound } from "next/navigation";
 import { JobDetailView } from "@/components/jobs/JobDetailView";
 import { api, ApiError, type JobDetail } from "@/lib/api";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title,
     description,
-    alternates: { canonical: jobPath(slug) },
+    alternates: await localeAlternates(jobPath(slug)),
     robots: detail.status === "CANCELLED" ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: { title, description, type: "website", locale: lang === "ar" ? "ar_AE" : "en_US" },
     twitter: { card: "summary_large_image", title, description },

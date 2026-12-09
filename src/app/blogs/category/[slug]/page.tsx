@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { localeAlternates } from "@/lib/localeMeta";
+import { shareImage } from "@/lib/media";
 import { pageTitle } from "@/lib/pageTitle";
 import { notFound } from "next/navigation";
 import { BlogIndex } from "@/components/blog/BlogIndex";
@@ -34,10 +36,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     title: pageTitle(title),
     description,
     keywords: keywordList(pick(lang, cat.seoKeywordsEn, cat.seoKeywordsAr)),
-    alternates: { canonical: blogListPath(categoryPath(slug), parsePage(p)) },
+    alternates: await localeAlternates(blogListPath(categoryPath(slug), parsePage(p))),
     // Thin-page protection: a category with only a few articles, and any search result, stays out of search engines.
     ...(!cat.indexable || q ? { robots: { index: false, follow: true } } : {}),
-    openGraph: { title, description, type: "website", ...(cat.coverImageUrl ? { images: [cat.coverImageUrl] } : {}) },
+    openGraph: { title, description, type: "website", ...(shareImage(cat.coverImageUrl, SITE_URL) ? { images: [shareImage(cat.coverImageUrl, SITE_URL)!] } : {}) },
   };
 }
 

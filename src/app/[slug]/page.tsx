@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { langHref, serverLang } from "@/lib/serverLang";
+import { localeAlternates } from "@/lib/localeMeta";
+import { SITE_URL } from "@/lib/siteUrl";
+import { shareImage } from "@/lib/media";
 import { pageTitle } from "@/lib/pageTitle";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CmsPageView } from "@/components/cms/CmsPageView";
@@ -12,7 +16,7 @@ export const revalidate = 300;
 async function load(slug: string): Promise<CmsPage> {
   const found = await fetchPublishedPage(slug);
   if (!found) notFound();
-  if ("redirect" in found) permanentRedirect(found.redirect);
+  if ("redirect" in found) permanentRedirect(await langHref(found.redirect));
   return found.page;
 }
 
@@ -21,14 +25,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const found = await fetchPublishedPage(slug);
   if (!found || "redirect" in found) return {};
   const { page } = found;
-  const title = page.seo.titleEn || page.titleEn;
-  const description = page.seo.descriptionEn || undefined;
+  const ar = (await serverLang()) === "ar";
+  const title = (ar && (page.seo.titleAr || page.titleAr)) || page.seo.titleEn || page.titleEn;
+  const description = (ar && page.seo.descriptionAr) || page.seo.descriptionEn || undefined;
   return {
     title: pageTitle(title),
     description,
-    alternates: { canonical: page.seo.canonical || `/${page.slug}` },
+    alternates: await localeAlternates(`/${page.slug}`, page.seo.canonical),
     robots: page.seo.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, type: "website", ...(page.seo.ogImage && /^https?:/.test(page.seo.ogImage) ? { images: [page.seo.ogImage] } : {}) },
+    openGraph: { title, description, type: "website", locale: ar ? "ar_AE" : "en_US", ...(shareImage(page.seo.ogImage, SITE_URL) ? { images: [shareImage(page.seo.ogImage, SITE_URL)!] } : {}) },
   };
 }
 
