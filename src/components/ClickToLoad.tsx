@@ -16,7 +16,11 @@ export function youtubeIdOf(src: string): string | null {
 }
 
 // A video: YouTube shows its thumbnail with a play button, any other player (Vimeo) a plain dark card.
-export function VideoFacade({ src, title, className = "h-full w-full" }: { src: string; title: string; className?: string }) {
+export const VIDEO_ALT_FALLBACK = "OSTA Services AC repair video";
+
+// `alt` describes the thumbnail picture: callers pass the caption or video title, else the section heading; the last resort is the line above.
+// It is part of the server-rendered HTML (this component is rendered on the server first), never added by the browser.
+export function VideoFacade({ src, title, alt, className = "h-full w-full" }: { src: string; title: string; alt?: string; className?: string }) {
   const { lang } = useLanguage();
   const [on, setOn] = useState(false);
   const id = youtubeIdOf(src);
@@ -28,7 +32,7 @@ export function VideoFacade({ src, title, className = "h-full w-full" }: { src: 
       {id && (
         // Plain <img>: the thumbnail is one small file from YouTube, not worth sending through the image optimiser.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={alt?.trim() || VIDEO_ALT_FALLBACK} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       )}
       <span className="absolute inset-0 bg-black/20 transition group-hover:bg-black/10" aria-hidden />
       <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-lg transition group-hover:scale-105" aria-hidden>

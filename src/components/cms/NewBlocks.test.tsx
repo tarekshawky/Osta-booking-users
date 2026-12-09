@@ -73,7 +73,7 @@ describe("new blocks render", () => {
       mk("video", { heading: bi("", ""), url: "https://youtu.be/dQw4w9WgXcQ", poster: "", caption: bi("", ""), ratio: "16:9" }),
     ]);
     expect(html).toContain("Step A"); expect(html).toContain("Great job"); expect(html).toContain("Sara"); expect(html).toContain("/l.png"); expect(html).toContain("Licensed");
-    expect(html).toContain("Omar"); expect(html).toContain('role="separator"'); expect(html).toContain("i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"); expect(html).not.toContain("<iframe");
+    expect(html).toContain("Omar"); expect(html).toContain('role="separator"'); expect(html).toContain("i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"); expect(html).not.toContain("<iframe"); expect(html).toContain('alt="OSTA Services AC repair video"');
     expect(render("ar", [mk("steps", { heading: bi("", ""), variant: "cards", items: [{ title: bi("Step", "خطوة"), text: bi("", ""), imageUrl: "" }] })])).toContain("خطوة");
   });
   it("google reviews: summary, chosen reviews and links, in both languages", () => {
@@ -244,5 +244,15 @@ describe("maintenance packages block", () => {
     expect(ar).toContain("اختر الباقة"); expect(ar).not.toContain("اشترك الآن");
     expect(renderWith("en", { ...on, showForm: "no" }, smart)).not.toContain("Not sure which package fits");
     expect(renderWith("en", on)).not.toContain("Choose Package"); // a group without the builder is unchanged
+  });
+});
+
+describe("video thumbnail alt text", () => {
+  const video = (heading: string, caption: string) => render("en", [mk("video", { heading: bi(heading, ""), url: "https://youtu.be/dQw4w9WgXcQ", poster: "", caption: bi(caption, ""), ratio: "16:9" })]);
+  it("is in the server-rendered HTML: the caption first, then the section heading, then a fixed description", () => {
+    expect(video("Best AC Services in UAE", "Our team at work")).toContain('alt="Our team at work"');
+    expect(video("Best AC Services in UAE", "")).toContain('alt="Best AC Services in UAE"');
+    expect(video("", "")).toContain('alt="OSTA Services AC repair video"');
+    expect(video("Best AC Services in UAE", "")).not.toContain('alt=""');
   });
 });

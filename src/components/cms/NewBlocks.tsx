@@ -862,7 +862,7 @@ export function VideoBlock({ p }: { p: P }) {
       <figure>
         <div className={`overflow-hidden rounded-2xl border border-card-border bg-black ${ratio}`}>
           {v.kind === "embed" ? (
-            <VideoFacade src={v.src} title={title} />
+            <VideoFacade src={v.src} title={title} alt={bi(p.caption as Bi) || bi(p.heading as Bi)} />
           ) : (
             <video src={v.src} controls preload="none" playsInline poster={str(p.poster) || undefined} className="h-full w-full" />
           )}

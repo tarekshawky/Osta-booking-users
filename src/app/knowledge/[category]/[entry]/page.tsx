@@ -70,7 +70,7 @@ export default async function KnowledgeEntryPage({ params, searchParams }: Props
               {safeAttachments(e.attachments).filter((a) => a.kind === "video").map((a) => (
                 <figure key={a.url}>
                   {a.embed?.kind === "embed"
-                    ? <div className="relative aspect-video overflow-hidden rounded-xl border border-card-border"><VideoFacade src={a.embed.src} title={a.name || t("Video", "فيديو")} className="absolute inset-0 h-full w-full" /></div>
+                    ? <div className="relative aspect-video overflow-hidden rounded-xl border border-card-border"><VideoFacade src={a.embed.src} title={a.name || t("Video", "فيديو")} alt={a.name || pickText(shown, e.titleEn, e.titleAr)} className="absolute inset-0 h-full w-full" /></div>
                     : <video controls preload="metadata" src={a.embed?.src} className="w-full rounded-xl border border-card-border" />}
                   {a.name && <figcaption className="mt-1 text-xs text-text-muted">{a.name}</figcaption>}
                 </figure>
