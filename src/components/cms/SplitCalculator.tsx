@@ -11,6 +11,7 @@ import {
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { whatsappHref } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 type P = Record<string, unknown>;
 type Lang = "en" | "ar";
@@ -191,7 +192,7 @@ function Calculator({ config, defaultLang, heading, subtitle, edit }: { config: 
     const body = { lang, input: quoteInput, customer: { name: cust.name.trim(), phone: cust.phone.trim(), email: cust.email.trim() }, project: { ...proj, location: proj.location.trim(), address: proj.address.trim(), notes: proj.notes.trim() } };
     try {
       if (token) { const r = await api.splitQuoteEdit(token, body); setDone({ number: r.number, version: r.version }); }
-      else { const r = await api.splitQuoteCreate(body); setToken(r.token); setDone({ number: r.number }); }
+      else { const r = await api.splitQuoteCreate(body); setToken(r.token); setDone({ number: r.number }); track("quote_request"); }
       setBooked(false); setStep(6);
       window.setTimeout(() => top.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 0);
     } catch (e) { setError(e instanceof ApiError ? e.message : REQ_ERR(t)); } finally { setBusy(false); }

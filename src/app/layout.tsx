@@ -9,6 +9,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import { LanguageProvider } from "@/lib/language-context";
 import { SiteProvider } from "@/lib/site-context";
 import { ConsentManager } from "@/components/ConsentManager";
+import { Measure } from "@/components/Measure";
 import { fetchSite } from "@/lib/site";
 import type { Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/siteUrl";
@@ -77,6 +78,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <LanguageProvider initialLang={initialLang}>
             <AuthProvider>{children}</AuthProvider>
             <ConsentManager />
+            <Measure />
             <GlobalCode />
             <RememberPage />
           </LanguageProvider>

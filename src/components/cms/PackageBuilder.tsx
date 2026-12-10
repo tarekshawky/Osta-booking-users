@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Download, FileText, Sparkles, X } from "lucide-react";
 import { agreementPdfPath, api, ApiError, downloadAgreementPdf, type AgreementTerms, type BuilderEvaluation, type BuilderNeeds, type BuilderSubmitResult, type MaintenanceData, type MaintenancePackage } from "@/lib/api";
 import { useLanguage } from "@/lib/language-context";
+import { track } from "@/lib/analytics";
 
 type Lang = "en" | "ar";
 const EMIRATES: [string, string][] = [["Abu Dhabi", "أبوظبي"], ["Dubai", "دبي"], ["Sharjah", "الشارقة"], ["Ajman", "عجمان"], ["Al Ain", "العين"], ["Umm Al Quwain", "أم القيوين"], ["Ras Al Khaimah", "رأس الخيمة"], ["Fujairah", "الفجيرة"]];
@@ -105,6 +106,7 @@ export function PackageBuilder({ data, group, initialId, nameOf, onClose }: { da
         property: { type: f.type, bedrooms: num(f.bedrooms), bathrooms: num(f.bathrooms), floors: num(f.floors), size: Number(f.size) || 0 },
       });
       setDone({ quote: res.quoteRequested, contract: res.contract });
+      if (res.quoteRequested) track("quote_request");
     } catch (err) {
       setError(err instanceof ApiError && [400, 404, 429].includes(err.status) ? err.message : t("Something went wrong. Please try again, or contact us on WhatsApp.", "حدث خطأ ما. حاول مرة أخرى أو تواصل معنا عبر واتساب."));
     } finally {

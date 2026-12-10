@@ -7,6 +7,7 @@ import { MarketingFooter } from "@/components/MarketingFooter";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { track } from "@/lib/analytics";
+import { measureEvent } from "@/lib/measure";
 import { API_BASE } from "@/lib/cms";
 import { shrinkPhoto } from "@/lib/shrinkPhoto";
 import {
@@ -80,7 +81,11 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
     });
   }, []);
 
+  // The booking funnel in Website → Analytics. Each step is counted once, and no typed value is ever sent.
   const set = (patch: Partial<BookingForm>) => {
+    if (patch.service) measureEvent("service_selected");
+    if (patch.emirate || patch.area || patch.mapUrl || patch.address) measureEvent("location_selected");
+    if (patch.fullName || patch.phone) measureEvent("details_filled");
     setForm((f) => ({ ...f, ...patch }));
     // A message goes away as soon as its field is touched.
     setProblems((p) => p.filter((k) => !(k in patch) && !(k === "location" && ("area" in patch || "address" in patch || "mapUrl" in patch))));
@@ -145,6 +150,7 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
         const number = body.data.number ?? "";
         const url = whatsappUrl(settings.whatsapp, whatsappMessage(lang, withNote, { reference: number, photos: photos.length }));
         setSent({ number, url });
+        for (const done of ["service_selected", "location_selected", "details_filled"]) measureEvent(done);
         track("booking_submitted");
         window.location.assign(url);
         return;

@@ -10,6 +10,7 @@ import {
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { whatsappHref } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 type P = Record<string, unknown>;
 type Lang = "en" | "ar";
@@ -191,7 +192,7 @@ function Calculator({ config, defaultLang, heading, subtitle, edit }: { config: 
     const body = { lang, input: quoteInput, customer: { ...cust, name: cust.name.trim(), email: cust.email.trim() }, project: { ...project, location: project.location.trim() }, ...(files.length ? { uploadKey } : {}) };
     try {
       if (token) { const r = await api.acQuoteEdit(token, body); setDone({ number: r.number, version: r.version }); }
-      else { const r = await api.acQuoteCreate(body); setToken(r.token); setDone({ number: r.number }); }
+      else { const r = await api.acQuoteCreate(body); setToken(r.token); setDone({ number: r.number }); track("quote_request"); }
       setSent(null);
       window.setTimeout(() => top.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 0);
     } catch (e) {

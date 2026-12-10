@@ -1,4 +1,5 @@
 import { allowed, CONSENT_KEY, parseConsent, type Needs } from "./consent";
+import { measureEvent } from "./measure";
 
 export type TrackingConfig = { gtm: boolean; ga4: boolean; pixel: boolean; requireConsent: boolean };
 
@@ -24,6 +25,8 @@ type W = { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: (...a:
 // Records a conversion/interaction. Does nothing until the visitor has allowed that kind of tracking.
 export function track(name: string, params: Record<string, string | number | boolean> = {}) {
   if (typeof window === "undefined") return;
+  // The site's own counter takes every action, without any identifier unless analytics was accepted.
+  measureEvent(name);
   const w = window as unknown as W;
   const perm = allowed(parseConsent(window.localStorage.getItem(CONSENT_KEY), Date.now()), config.requireConsent);
   const d = destinations(config, perm);
