@@ -10,7 +10,7 @@ import type { BlockData } from "@/lib/cms-data";
 import { BlockRenderer } from "@/components/cms/BlockRenderer";
 import { RichBody } from "@/components/cms/RichInline";
 
-export function ServiceDetailClient({ service, blockData }: { service: ServiceDetail; blockData: BlockData | null }) {
+export function ServiceDetailClient({ service, blockData, after }: { service: ServiceDetail; blockData: BlockData | null; after?: React.ReactNode }) {
   const { t, lang } = useLanguage();
   const name = lang === "ar" ? service.nameAr : service.nameEn;
   const content = lang === "ar" ? service.contentAr : service.contentEn;
@@ -53,6 +53,7 @@ export function ServiceDetailClient({ service, blockData }: { service: ServiceDe
         </Link>
       </section>
 
+      {after}
       </main>
 
       <MarketingFooter />

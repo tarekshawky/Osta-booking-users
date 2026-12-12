@@ -7,6 +7,8 @@ import { api, ApiError } from "@/lib/api";
 import { loadBlockData } from "@/lib/cms-data";
 import { keywordList } from "@/lib/keywords";
 import { pick, serverLang } from "@/lib/serverLang";
+import { RelatedCases } from "@/components/caseStudies/RelatedCases";
+import { fetchCaseStudies } from "@/lib/caseStudies";
 
 export const revalidate = 300;
 
@@ -52,10 +54,16 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       : {}),
   };
 
+  const [{ items }, lang] = await Promise.all([fetchCaseStudies(), serverLang()]);
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ServiceDetailClient service={service} blockData={service.blocks?.length ? await loadBlockData(service.blocks) : null} />
+      <ServiceDetailClient
+        service={service}
+        blockData={service.blocks?.length ? await loadBlockData(service.blocks) : null}
+        after={<RelatedCases items={items} lang={lang} service={{ slug, en: service.nameEn, ar: service.nameAr }} />}
+      />
     </>
   );
 }

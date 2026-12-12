@@ -9,6 +9,7 @@ import { fetchPlaces } from "@/lib/places";
 import { fetchKnowledgeSitemap } from "@/lib/knowledgePages";
 import { publicPathOf, tidySitemap, withArabicTwins } from "@/lib/sitemapList";
 import { fetchSite } from "@/lib/site";
+import { caseSitemap, fetchCaseStudies } from "@/lib/caseStudies";
 
 const BASE_URL = SITE_URL;
 
@@ -108,5 +109,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const list = tidySitemap([...areaRoutes, ...staticRoutes, ...serviceRoutes, ...blogRoutes, ...policyRoutes, ...jobRoutes, ...categoryRoutes, ...cmsRoutes]);
   // The Arabic twins exist only when the plain addresses are English (the admin's default language).
-  return (await fetchSite()).settings.defaultLocale === "en" ? withArabicTwins(list, BASE_URL) : list;
+  const english = (await fetchSite()).settings.defaultLocale === "en";
+  // Case studies are added after the twins: only those written in Arabic have an Arabic page to list.
+  const cases = caseSitemap((await fetchCaseStudies()).items, BASE_URL, english);
+  return [...(english ? withArabicTwins(list, BASE_URL) : list), ...cases];
 }

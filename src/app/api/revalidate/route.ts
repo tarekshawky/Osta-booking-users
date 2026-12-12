@@ -9,8 +9,8 @@ export async function POST(request: NextRequest) {
 
   const paths = (body.paths ?? []).filter((p) => p === "/" || /^(\/[a-z0-9-]+){1,4}$/.test(p)).slice(0, 20);
   for (const path of paths) revalidatePath(path);
-  // Only known tags: the shared header/footer/contact data, the blog (articles and categories), and the area pages.
-  const tags = (body.tags ?? []).filter((t) => t === "site" || t === "blog" || t === "places");
+  // Only known tags: the shared header/footer/contact data, the blog (articles and categories), the area pages and the case studies.
+  const tags = (body.tags ?? []).filter((t) => t === "site" || t === "blog" || t === "places" || t === "cases");
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
   return NextResponse.json({ revalidated: paths, tags });
 }
