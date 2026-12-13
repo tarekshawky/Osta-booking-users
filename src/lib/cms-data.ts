@@ -28,7 +28,7 @@ export async function loadBlockData(blocks: CmsBlock[]): Promise<BlockData> {
     has("bookingCalculator") ? api.pricingConfig().catch(() => null) : Promise.resolve(null),
     jobBlocks.length ? api.openJobs({ limit: Math.min(24, jobLimit), type: jobTypes.size === 1 ? [...jobTypes][0] : "all" }).catch(() => ({ listUrl: "", items: [] }) as OpenJobs) : Promise.resolve({ listUrl: "", items: [] } as OpenJobs),
     wantsCatalog ? api.catalog().then((r) => r.categories).catch(() => [] as CatalogCategory[]) : Promise.resolve([] as CatalogCategory[]),
-    has("locations") || has("mascotHero") || home("why", "areas") ? fetchLocations() : Promise.resolve([] as PublicBranch[]),
+    has("locations") || has("mascotHero") || home("why", "areas", "reviews") ? fetchLocations() : Promise.resolve([] as PublicBranch[]),
     has("areaFinder") ? fetchPlaces() : Promise.resolve([] as PlaceRow[]),
   ]);
   // The maintenance packages block draws the packages, prices, table and terms the admin keeps up to date.

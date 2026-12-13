@@ -16,10 +16,11 @@ const TRUST_FEATURES: { icon: typeof ShieldCheck; key: TranslationKey }[] = [
   { icon: Wrench, key: "home.trustPricing" },
 ];
 
-const STATS = [
-  { icon: Star, value: "5.0", key: "home.statRating" as TranslationKey },
+// The rating and the number of reviews come from the admin; without them those two are left out.
+const stats = (reviews: { value: number; count: number } | null) => [
+  ...(reviews ? [{ icon: Star, value: reviews.value.toFixed(1), key: "home.statRating" as TranslationKey }] : []),
   { icon: Users, value: "10K+", key: "home.statCustomers" as TranslationKey },
-  { icon: ThumbsUp, value: "197+", key: "home.statReviews" as TranslationKey },
+  ...(reviews ? [{ icon: ThumbsUp, value: String(reviews.count), key: "home.statReviews" as TranslationKey }] : []),
   { icon: MapPin, value: "7", key: "home.statEmirates" as TranslationKey },
 ];
 
@@ -27,10 +28,12 @@ export function HomeClient({
   services,
   posts,
   sections,
+  reviews,
 }: {
   services: ServiceSummary[];
   posts: BlogSummary[];
   sections: HomeSection[];
+  reviews: { value: number; count: number } | null;
 }) {
   const { t, lang } = useLanguage();
 
@@ -125,7 +128,7 @@ export function HomeClient({
       {/* Stats */}
       <section className="border-y border-card-border bg-bg-elevated">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 sm:grid-cols-4">
-          {STATS.map(({ icon: Icon, value, key }) => (
+          {stats(reviews).map(({ icon: Icon, value, key }) => (
             <div key={key} className="flex flex-col items-center gap-2 text-center">
               <Icon size={20} className="text-accent-2" />
               <span className="text-xl font-bold text-text">{value}</span>

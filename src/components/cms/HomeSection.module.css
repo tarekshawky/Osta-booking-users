@@ -63,6 +63,18 @@
 .why, .areas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .reasons { display: flex; flex-direction: column; gap: 16px; padding: 22px !important; }
 .reasons li { display: flex; gap: 14px; align-items: flex-start; }
+.google { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 460px; margin: 0 auto 16px; padding: 24px; text-align: center; }
+.google p { margin: 0; }
+.googleTitle { font-size: 17px; font-weight: 700; color: var(--ink); }
+.googleFaces { display: inline-flex; }
+.googleFaces span { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-inline-start: -8px; border-radius: 999px; border: 2px solid var(--surface); background: var(--soft); color: var(--link); }
+.googleFaces span:first-child { margin-inline-start: 0; }
+.googleScore { display: flex; align-items: center; gap: 10px; }
+.root .googleScore strong { font-size: 24px; font-weight: 800; }
+.googleStars { display: inline-flex; gap: 2px; color: #f6b91c; }
+.googleCount { font-size: 44px; line-height: 1.1; font-weight: 800; color: var(--ink); }
+.googleLabel { font-size: 13px; color: var(--muted); }
+.googleLink { margin-top: 6px; padding-top: 12px; width: 100%; border-top: 1px solid var(--edge); font-size: 13px; font-weight: 600; color: var(--link); }
 .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 22px; padding: 26px !important; }
 .figures div { display: flex; flex-direction: column-reverse; }
 .figures dd { margin: 0; font-size: 34px; font-weight: 800; color: var(--ink); text-align: start; }

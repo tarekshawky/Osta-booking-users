@@ -119,7 +119,23 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
 
   if (kind === "reviews") {
     const list = consentedReviews(p.reviews, bi);
-    if (list.length) body = (
+    // The Google rating and count of one location, kept in the admin's Location Manager.
+    const google = p.googleFigures !== "no" ? pickReviews(data.locations, p.reviewsBranch ?? "") : null;
+    const summary = google && (
+      <div className={`${s.card} ${s.google}`}>
+        <p className={s.googleTitle}>{ar ? "تقييمات Google" : "Google Reviews"}</p>
+        {/* Neutral figures: no photograph is shown without the customer's consent. */}
+        <span className={s.googleFaces} aria-hidden>{[0, 1, 2].map((i) => <span key={i}><User size={22} /></span>)}</span>
+        <p className={s.googleScore}>
+          <strong dir="ltr">{google.value.toFixed(1)}</strong>
+          <span className={s.googleStars} role="img" aria-label={`${google.value.toFixed(1)} / 5`}>{Array.from({ length: Math.round(Math.min(5, google.value)) }, (_, i) => <Star key={i} size={22} fill="currentColor" aria-hidden />)}</span>
+        </p>
+        <p className={s.googleCount}>{google.count.toLocaleString("en-US")}</p>
+        <p className={s.googleLabel}>{ar ? "تقييم على Google" : "reviews on Google"}</p>
+        {google.url && <a href={google.url} target="_blank" rel="noopener noreferrer" className={s.googleLink}>{ar ? "اقرأ التقييمات على Google" : "Read the reviews on Google"}</a>}
+      </div>
+    );
+    const written = list.length > 0 && (
       <ul className={`${s.three} ${s.swipe}`} tabIndex={0} aria-label={bi(p.heading)}>
         {list.map((r, n) => (
           <li key={n} className={`${s.card} ${s.review}`}>
@@ -135,6 +151,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
         ))}
       </ul>
     );
+    if (summary || written) body = <>{summary}{written}</>;
   }
 
   if (kind === "brands" && items.length) body = <ul className={s.brands}>{items.map((i, n) => <li key={n} className={s.chip}>{bi(i.title)}</li>)}</ul>;

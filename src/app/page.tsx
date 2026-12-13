@@ -3,6 +3,7 @@ import { serverLang } from "@/lib/serverLang";
 import { localeAlternates } from "@/lib/localeMeta";
 import { shareImage } from "@/lib/media";
 import { HomeClient } from "./HomeClient";
+import { pickReviews } from "@/lib/mascotHero";
 import { api, ServiceSummary, BlogSummary, HomeSection } from "@/lib/api";
 import { fetchSite } from "@/lib/site";
 import { fetchHomepage } from "@/lib/cms";
@@ -60,6 +61,9 @@ export default async function HomePage() {
   }
 
   const [site, offices] = await Promise.all([fetchSite(), fetchLocations().catch(() => [])]);
+  // The same location's Google figures the homepage shows (the Location Manager); left out when there are none.
+  const reviewsBranch = (cms?.blocks ?? []).map((b) => String(b.props.reviewsBranch ?? "")).find(Boolean) ?? "ajman";
+  const reviews = pickReviews(offices, reviewsBranch);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -79,7 +83,7 @@ export default async function HomePage() {
       "Umm Al Quwain",
       "Fujairah",
     ],
-    aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "197" },
+    ...(reviews ? { aggregateRating: { "@type": "AggregateRating", ratingValue: reviews.value.toFixed(1), reviewCount: String(reviews.count) } } : {}),
   };
 
   return (
@@ -87,7 +91,7 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* The questions shown on the editable homepage, as structured data. */}
       {(cms?.jsonLd ?? []).map((item, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />)}
-      {cms ? <CmsPageView page={cms} data={await loadBlockData(cms.blocks)} /> : <HomeClient services={services} posts={posts} sections={sections} />}
+      {cms ? <CmsPageView page={cms} data={await loadBlockData(cms.blocks)} /> : <HomeClient services={services} posts={posts} sections={sections} reviews={reviews} />}
     </>
   );
 }
