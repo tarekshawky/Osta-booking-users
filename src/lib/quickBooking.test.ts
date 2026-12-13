@@ -59,6 +59,14 @@ describe("the WhatsApp message", () => {
     expect(text).toContain("*Photos uploaded with the request:* 2");
     expect(text).not.toContain("Building");
   });
+  it("links to the saved photos, ahead of the map so WhatsApp previews a photo", () => {
+    const photosUrl = "https://admin.test/booking-photos/abc?k=xyz";
+    const text = whatsappMessage("en", { ...form, mapUrl: "https://www.google.com/maps?q=25.4,55.5" }, { reference: "QB-2026-000001", photos: 2, photosUrl });
+    expect(text).toContain(`*Photos (2):* ${photosUrl}`);
+    expect(text.indexOf(photosUrl)).toBeLessThan(text.indexOf("google.com/maps"));
+    expect(text).not.toContain("Photos uploaded");
+    expect(whatsappMessage("en", form, { reference: "", photos: 2, photosUrl })).not.toContain(photosUrl);
+  });
   it("is in Arabic for an Arabic visitor, and says to send photos when nothing was saved", () => {
     const text = whatsappMessage("ar", form, { reference: "", photos: 1 });
     expect(text).toContain("*الإمارة:* عجمان");

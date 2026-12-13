@@ -102,15 +102,19 @@ export function formProblems(f: BookingForm): FieldKey[] {
 
 // --- the WhatsApp message ---------------------------------------------------------------------------------------------------------
 const WORDS = {
-  en: { title: "New booking request — OSTA Services", ref: "Reference", service: "Service", name: "Name", phone: "Mobile / WhatsApp", emirate: "Emirate", area: "Area", unit: "Building / villa", address: "Address", map: "Location", details: "Problem", price: "Price shown", photos: "Photos uploaded with the request", photosHere: "I have photos and will send them here" },
-  ar: { title: "طلب حجز جديد — خدمات آسطا", ref: "رقم الطلب", service: "الخدمة", name: "الاسم", phone: "الموبايل / واتساب", emirate: "الإمارة", area: "المنطقة", unit: "المبنى / الفيلا", address: "العنوان", map: "الموقع", details: "المشكلة", price: "السعر الظاهر", photos: "صور مرفوعة مع الطلب", photosHere: "عندي صور وهبعتها هنا" },
+  en: { title: "New booking request — OSTA Services", ref: "Reference", service: "Service", name: "Name", phone: "Mobile / WhatsApp", emirate: "Emirate", area: "Area", unit: "Building / villa", address: "Address", map: "Location", details: "Problem", price: "Price shown", photos: "Photos uploaded with the request", photosLink: "Photos", photosHere: "I have photos and will send them here" },
+  ar: { title: "طلب حجز جديد — خدمات آسطا", ref: "رقم الطلب", service: "الخدمة", name: "الاسم", phone: "الموبايل / واتساب", emirate: "الإمارة", area: "المنطقة", unit: "المبنى / الفيلا", address: "العنوان", map: "الموقع", details: "المشكلة", price: "السعر الظاهر", photos: "صور مرفوعة مع الطلب", photosLink: "الصور", photosHere: "عندي صور وهبعتها هنا" },
 };
 
-export function whatsappMessage(lang: "en" | "ar", f: BookingForm & { priceNote?: string }, extra: { reference: string; photos: number }): string {
+export function whatsappMessage(lang: "en" | "ar", f: BookingForm & { priceNote?: string }, extra: { reference: string; photos: number; photosUrl?: string }): string {
   const w = WORDS[lang];
   const emirate = EMIRATES.find((e) => e.en === f.emirate)?.[lang] ?? f.emirate;
+  // Photos cannot travel inside a WhatsApp link, so a saved request sends a link to them. It is the first link in the
+  // message, which is the one WhatsApp shows a picture of.
+  const link = extra.photos > 0 && extra.reference && /^https?:\/\//.test(extra.photosUrl ?? "") ? extra.photosUrl! : "";
   const rows: [string, string][] = [
     [w.ref, extra.reference],
+    [`${w.photosLink} (${extra.photos})`, link],
     [w.service, f.service],
     [w.name, f.fullName.trim()],
     [w.phone, normalisePhone(f.phone) ?? f.phone.trim()],
@@ -123,8 +127,8 @@ export function whatsappMessage(lang: "en" | "ar", f: BookingForm & { priceNote?
     [w.price, f.priceNote ?? ""],
   ];
   const lines = rows.filter(([, v]) => v).map(([k, v]) => `*${k}:* ${v}`);
-  // Photos cannot travel inside a WhatsApp link. With a reference they are saved with the request; without one they are not.
-  if (extra.photos > 0) lines.push(extra.reference ? `*${w.photos}:* ${extra.photos}` : w.photosHere);
+  // Without a reference nothing was saved, so the customer is asked to send them in the chat.
+  if (extra.photos > 0 && !link) lines.push(extra.reference ? `*${w.photos}:* ${extra.photos}` : w.photosHere);
   return `*${w.title}*\n\n${lines.join("\n")}`;
 }
 

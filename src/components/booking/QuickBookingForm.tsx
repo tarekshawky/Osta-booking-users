@@ -145,10 +145,10 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
         body: JSON.stringify({ ...withNote, language: lang, sourcePath: lastPage.current || "/book", idempotencyKey: key.current, photos, website: trap.current?.value ?? "", elapsedMs: Date.now() - started.current }),
         signal: AbortSignal.timeout(30_000),
       });
-      const body = (await response.json().catch(() => null)) as { data?: { number?: string }; error?: { fields?: Record<string, string> } } | null;
+      const body = (await response.json().catch(() => null)) as { data?: { number?: string; photosUrl?: string }; error?: { fields?: Record<string, string> } } | null;
       if (response.ok && body?.data) {
         const number = body.data.number ?? "";
-        const url = whatsappUrl(settings.whatsapp, whatsappMessage(lang, withNote, { reference: number, photos: photos.length }));
+        const url = whatsappUrl(settings.whatsapp, whatsappMessage(lang, withNote, { reference: number, photos: photos.length, photosUrl: body.data.photosUrl }));
         setSent({ number, url });
         for (const done of ["service_selected", "location_selected", "details_filled"]) measureEvent(done);
         track("booking_submitted");
