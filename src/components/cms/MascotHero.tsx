@@ -1,7 +1,8 @@
 "use client";
 
 import { bookingLink } from "@/lib/quickBooking";
-import { ArrowUpRight, Phone, Star, User } from "lucide-react";
+import { ArrowUpRight, Phone, Star } from "lucide-react";
+import { ReviewerFaces } from "@/components/cms/ReviewerFaces";
 import { SmartLink, oneOf, useBi } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { useLanguage } from "@/lib/language-context";
@@ -58,12 +59,13 @@ export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }
     </div>
   ) : null);
 
-  const reviewText = reviews ? (ar ? `${reviews.count} تقييم على Google · ${reviews.value.toFixed(1)}` : `${reviews.count} reviews on Google · ${reviews.value.toFixed(1)}`) : "";
   const reviewBody = reviews && (
     <>
-      {/* Neutral figures: no photograph is shown without the customer's consent. */}
-      <span className={s.faces} aria-hidden>{[0, 1, 2].map((i) => <span key={i}><User size={20} /></span>)}</span>
-      <span className={s.reviewText}>{reviewText} <span className={s.stars} aria-hidden>{Array.from({ length: Math.round(Math.min(5, reviews.value)) }, (_, i) => <Star key={i} size={13} fill="currentColor" />)}</span></span>
+      <ReviewerFaces reviewers={reviews.reviewers} className={s.faces} iconSize={20} />
+      <span className={s.reviewText}>
+        <span className={s.stars} aria-hidden>{Array.from({ length: Math.round(Math.min(5, reviews.value)) }, (_, i) => <Star key={i} size={13} fill="currentColor" />)}</span>
+        <span>{ar ? `${reviews.count.toLocaleString("en-US")} تقييم على Google · ${reviews.value.toFixed(1)}` : `Google · ${reviews.value.toFixed(1)} · ${reviews.count.toLocaleString("en-US")} Reviews`}</span>
+      </span>
     </>
   );
 

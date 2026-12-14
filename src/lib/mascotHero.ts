@@ -35,13 +35,13 @@ export function pickService(services: ServiceSummary[], slug: string): (ServiceS
 
 export const priceFromLabel = (price: number, lang: Lang) => (lang === "ar" ? `يبدأ من ${money(price)} درهم` : `from AED ${money(price)}`);
 
-export type Reviews = { count: number; value: number; url: string };
+export type Reviews = { count: number; value: number; url: string; reviewers?: { name: string; photoUrl: string }[] };
 
 export function pickReviews(branches: PublicBranch[], area: string): Reviews | null {
   const b = branches.find((x) => norm(x.areaSlug) === norm(area));
   if (!b?.rating || b.rating.count < 1) return null;
   const url = [b.reviewsUrl, b.businessProfileUrl, b.mapsUrl].find((u) => /^https:\/\//.test(u)) ?? "";
-  return { count: b.rating.count, value: b.rating.value, url };
+  return { count: b.rating.count, value: b.rating.value, url, reviewers: b.reviewers };
 }
 
 export const headingLines = (v: string) => v.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);

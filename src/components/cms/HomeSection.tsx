@@ -2,7 +2,7 @@
 
 import { bookingLink } from "@/lib/quickBooking";
 import Link from "@/components/LocaleLink";
-import { ArrowRight, Check, ChevronRight, MapPin, Phone, Plus, Star, User } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, MapPin, Phone, Plus, Star, User, RefreshCw } from "lucide-react";
 import { SmartLink, imgProps, oneOf, useBi } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { RichInline } from "@/components/cms/RichInline";
@@ -10,6 +10,7 @@ import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import type { Bi, CmsBlock, Cta } from "@/lib/cms";
 import type { BlockData } from "@/lib/cms-data";
+import { ReviewerFaces } from "@/components/cms/ReviewerFaces";
 import { pickReviews, priceFromLabel, whatsappHref } from "@/lib/mascotHero";
 import { consentedReviews, pickServices, planFeatures, planPrice, provenFigures, type Figure, type HomeItem, type Review } from "@/lib/homeSections";
 import s from "./HomeSection.module.css";
@@ -124,8 +125,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
     const summary = google && (
       <div className={`${s.card} ${s.google}`}>
         <p className={s.googleTitle}>{ar ? "تقييمات Google" : "Google Reviews"}</p>
-        {/* Neutral figures: no photograph is shown without the customer's consent. */}
-        <span className={s.googleFaces} aria-hidden>{[0, 1, 2].map((i) => <span key={i}><User size={22} /></span>)}</span>
+        <ReviewerFaces reviewers={google.reviewers} className={s.googleFaces} iconSize={22} />
         <p className={s.googleScore}>
           <strong dir="ltr">{google.value.toFixed(1)}</strong>
           <span className={s.googleStars} role="img" aria-label={`${google.value.toFixed(1)} / 5`}>{Array.from({ length: Math.round(Math.min(5, google.value)) }, (_, i) => <Star key={i} size={22} fill="currentColor" aria-hidden />)}</span>
@@ -133,6 +133,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
         <p className={s.googleCount}>{google.count.toLocaleString("en-US")}</p>
         <p className={s.googleLabel}>{ar ? "تقييم على Google" : "reviews on Google"}</p>
         {google.url && <a href={google.url} target="_blank" rel="noopener noreferrer" className={s.googleLink}>{ar ? "اقرأ التقييمات على Google" : "Read the reviews on Google"}</a>}
+        {google.reviewers && <p className={s.googleSync}><RefreshCw size={12} aria-hidden /> {ar ? "يتحدّث تلقائياً من Google" : "Updates automatically from Google"}</p>}
       </div>
     );
     const written = list.length > 0 && (

@@ -21,6 +21,14 @@ describe("Google reviews card on the homepage", () => {
     expect(html).toContain("https://example.test/reviews");
     expect(draw("en", section({}), [{ ...branch, rating: { value: 4.8, count: 1234 } }])).toContain("1,234");
   });
+  it("shows the newest reviewers' photos from Google, or their initial", () => {
+    const reviewers = [{ name: "Mona", photoUrl: "https://lh3.googleusercontent.com/a/x" }, { name: "sara", photoUrl: "" }];
+    const html = draw("en", section({}), [{ ...branch, reviewers }]);
+    expect(html).toContain("https://lh3.googleusercontent.com/a/x");
+    expect(html).toContain(">S</b>");
+    expect(html).toContain("Updates automatically from Google");
+    expect(draw("en", section({}), [branch])).not.toContain("Updates automatically");
+  });
   it("draws nothing without numbers, or when switched off", () => {
     expect(draw("en", section({}), [])).not.toContain("What customers say");
     expect(draw("en", section({ googleFigures: "no" }), [branch])).not.toContain("206");

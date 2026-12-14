@@ -69,6 +69,9 @@
 .googleFaces { display: inline-flex; }
 .googleFaces span { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-inline-start: -8px; border-radius: 999px; border: 2px solid var(--surface); background: var(--soft); color: var(--link); }
 .googleFaces span:first-child { margin-inline-start: 0; }
+.googleFaces span { overflow: hidden; font-size: 18px; }
+.googleFaces img { width: 100%; height: 100%; object-fit: cover; }
+.googleSync { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
 .googleScore { display: flex; align-items: center; gap: 10px; }
 .root .googleScore strong { font-size: 24px; font-weight: 800; }
 .googleStars { display: inline-flex; gap: 2px; color: #f6b91c; }

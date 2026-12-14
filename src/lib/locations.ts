@@ -12,6 +12,7 @@ export type PublicBranch = {
   phone: string; telHref: string; whatsappUrl: string; email: string;
   hoursSummary: { en: string; ar: string };
   images: string[]; rating: { value: number; count: number } | null;
+  reviewers?: { name: string; photoUrl: string }[]; // newest Google reviewers; present once the admin syncs with Google
   coverage: { nameEn: string; nameAr: string }[];
   faqs: { question: { en: string; ar: string }; answer: { en: string; ar: string } }[];
   categories: { nameEn: string; nameAr: string; href: string | null }[];
