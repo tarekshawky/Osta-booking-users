@@ -1,5 +1,5 @@
 import { readJson } from "./media";
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1";
 
 export type SiteMenuItem = {
   labelEn: string;

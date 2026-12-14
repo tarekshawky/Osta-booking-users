@@ -1,6 +1,6 @@
 import { readJson } from "./media";
 // The Legal Center on the public site: published documents come from the ERP (/api/v1/legal). Text is the frozen published version.
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1";
 
 export type LegalSection = { id: string; level: 1 | 2 | 3; headingEn: string; headingAr: string; bodyEn: string; bodyAr: string };
 export type LegalSummary = { number: number; code: string; slug: string; kind: string; countries: string[]; titleEn: string; titleAr: string; summaryEn: string; summaryAr: string; version: number; effectiveDate: string | null; publishedAt: string };

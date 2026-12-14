@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "@/components/LocaleLink";
 import { policyPath, type LegalCategory, type LegalHit } from "@/lib/legal";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1";
 const T = {
   en: { ph: "Search the policies, e.g. “Can I cancel my AC booking?”", all: "All categories", none: "No matching clause. Try other words, or contact us.", searching: "Searching…", clause: "Clause", error: "Search is not available right now." },
   ar: { ph: "ابحث في السياسات، مثال: «هل يمكنني إلغاء حجز المكيف؟»", all: "كل التصنيفات", none: "لا يوجد بند مطابق. جرّب كلمات أخرى أو تواصل معنا.", searching: "جارٍ البحث…", clause: "البند", error: "البحث غير متاح حاليًا." },

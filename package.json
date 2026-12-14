@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "cf:build": "NEXT_PUBLIC_API_BASE=${CF_API_BASE:-https://osta-invoices.vercel.app/api/v1} opennextjs-cloudflare build",
+    "cf:build": "NEXT_PUBLIC_API_BASE=${CF_API_BASE:-https://osta-invoices.com/api/v1} opennextjs-cloudflare build",
     "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
     "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },

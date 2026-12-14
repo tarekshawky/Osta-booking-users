@@ -1,5 +1,5 @@
 import { readJson } from "./media";
-export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
+export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1";
 
 export type Bi = { en: string; ar: string };
 export type Cta = { label: Bi; url: string };

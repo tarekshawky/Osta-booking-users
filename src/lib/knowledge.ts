@@ -1,7 +1,7 @@
 import { readJson } from "./media";
 // The Knowledge Center on the public site. The facts come from the ERP (/api/v1/knowledge), which sends only what the owner has
 // checked plus the lines read from its own screens (contact, packages, areas, profiles). `null` = the page is switched off.
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1";
 
 export type KnowledgeItem = { id: string; type: string; titleEn: string; titleAr: string; bodyEn: string; bodyAr: string; sourceUrl: string; verifiedAt: string | null; automatic: boolean; schema: boolean };
 export type KnowledgeSection = { key: string; titleEn: string; titleAr: string; items: KnowledgeItem[] };

@@ -5,7 +5,7 @@ import { ADMIN_ORIGIN } from "./src/lib/media";
 import { localizePath } from "./src/lib/localePath";
 
 // The admin that shows the website's draft preview in a frame: the API address, plus any extra addresses in ADMIN_FRAME_ORIGINS.
-const framedBy = adminOrigins({ apiBase: process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1", extra: process.env.ADMIN_FRAME_ORIGINS });
+const framedBy = adminOrigins({ apiBase: process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1", extra: process.env.ADMIN_FRAME_ORIGINS });
 
 const nextConfig: NextConfig = {
   // The page's styles stay in their own two files, not inside every page: measured on the home page, putting them inside made the page about

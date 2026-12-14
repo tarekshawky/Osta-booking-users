@@ -1,6 +1,6 @@
 import type { Bi, CmsBlock } from "@/lib/cms";
 import { readJson } from "./media";
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.vercel.app/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://osta-invoices.com/api/v1";
 // The ERP itself (the job application form posts straight to it).
 export const ERP_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
 
