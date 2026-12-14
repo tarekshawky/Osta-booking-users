@@ -31,8 +31,9 @@ const nextConfig: NextConfig = {
     if (process.env.NODE_ENV !== "production") return [];
     return [
       { source: "/:path*", headers: securityHeaders() },
-      // The Cloudflare copy's own *.workers.dev address is not the website either: keep search engines from listing it beside the real one.
-      { source: "/:path*", has: [{ type: "host" as const, value: ".*\\.workers\\.dev" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // The temporary addresses of the other copies (Cloudflare's *.workers.dev, Hostinger's *.hostingersite.com) are not the website
+      // either: keep search engines from listing them beside the real one.
+      { source: "/:path*", has: [{ type: "host" as const, value: ".*\\.(workers\\.dev|hostingersite\\.com)" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       // the draft preview is shown inside the admin's page editor: only that address may frame it (later rule overrides the policy above)
       { source: "/preview/:path*", headers: securityHeaders({ framedBy }) },
     ];
