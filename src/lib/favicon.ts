@@ -33,7 +33,7 @@ export async function faviconResponse(size: number, requestUrl: string): Promise
     const bytes = await sourceBytes(settings.faviconUrl);
     if (!bytes) return fallback();
     const cache = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
-    // sharp is a native library: it runs on Vercel but not on Cloudflare Workers, where the chosen picture is served as it is
+    // sharp is a native library: where the server cannot load it, the chosen picture is served as it is
     // (browsers scale it down themselves).
     const sharp = await import("sharp").then((m) => m.default).catch(() => null);
     if (!sharp) {

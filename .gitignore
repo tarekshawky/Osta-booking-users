@@ -43,10 +43,5 @@ next-env.d.ts
 # claude code
 .claude
 
-# Cloudflare build output
-.open-next/
-.wrangler/
-.dev.vars
-
 # written by scripts/hostinger-build.mjs
 next.config.mjs

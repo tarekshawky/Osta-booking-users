@@ -8,10 +8,7 @@
     "build:hostinger": "node scripts/hostinger-build.mjs",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
-    "cf:build": "NEXT_PUBLIC_API_BASE=${CF_API_BASE:-https://osta-invoices.com/api/v1} opennextjs-cloudflare build",
-    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
-    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
+    "test": "vitest run"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
@@ -21,7 +18,6 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.21.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -31,7 +27,6 @@
     "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^3.2.7",
-    "wrangler": "^4.173.1"
+    "vitest": "^3.2.7"
   }
 }
