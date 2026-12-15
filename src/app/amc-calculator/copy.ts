@@ -37,8 +37,8 @@ const en = {
   fixThese: "Please check the highlighted details before sending.",
   p: {
     legalName: "Enter your company's legal name.", companyType: "Choose the company type.", contactName: "Enter the contact person's name.", email: "Enter a valid e-mail address.",
-    mobile: "Enter a valid mobile number, for example +971 50 123 4567.", trn: "A TRN has 15 digits.", branchName: "Give this branch a name.", emirate: "Choose the emirate.", address: "Enter the branch address.",
-    mapUrl: "Enter a full link starting with https://", contactPhone: "Enter a valid phone number.", inspectionDate: "Choose a valid date.", noServices: "Choose at least one service.",
+    mobile: "Enter a UAE mobile number, for example +971 50 123 4567.", trn: "A TRN has 15 digits.", branchName: "Give this branch a name.", emirate: "Choose the emirate.", address: "Enter the branch address.",
+    mapUrl: "Enter a full link starting with https://", contactPhone: "Enter a UAE phone number, for example +971 4 123 4567.", inspectionDate: "Choose a valid date.", noServices: "Choose at least one service.",
     lineIncomplete: "Complete the quantity and visits for this service.", notVerified: "Please verify your e-mail first.",
   },
   errors: {
@@ -90,8 +90,8 @@ const ar: Copy = {
   fixThese: "يرجى مراجعة الحقول المميزة قبل الإرسال.",
   p: {
     legalName: "أدخل الاسم القانوني للشركة.", companyType: "اختر نوع الشركة.", contactName: "أدخل اسم الشخص المسؤول.", email: "أدخل بريداً إلكترونياً صحيحاً.",
-    mobile: "أدخل رقم جوال صحيحاً، مثل ‎+971 50 123 4567‎.", trn: "رقم التسجيل الضريبي من 15 رقماً.", branchName: "أعطِ هذا الفرع اسماً.", emirate: "اختر الإمارة.", address: "أدخل عنوان الفرع.",
-    mapUrl: "أدخل رابطاً كاملاً يبدأ بـ https://", contactPhone: "أدخل رقم هاتف صحيحاً.", inspectionDate: "اختر تاريخاً صحيحاً.", noServices: "اختر خدمة واحدة على الأقل.",
+    mobile: "أدخل رقم جوال إماراتياً، مثل ‎+971 50 123 4567‎.", trn: "رقم التسجيل الضريبي من 15 رقماً.", branchName: "أعطِ هذا الفرع اسماً.", emirate: "اختر الإمارة.", address: "أدخل عنوان الفرع.",
+    mapUrl: "أدخل رابطاً كاملاً يبدأ بـ https://", contactPhone: "أدخل رقم هاتف إماراتياً، مثل ‎+971 4 123 4567‎.", inspectionDate: "اختر تاريخاً صحيحاً.", noServices: "اختر خدمة واحدة على الأقل.",
     lineIncomplete: "أكمل الكمية وعدد الزيارات لهذه الخدمة.", notVerified: "يرجى تأكيد بريدك الإلكتروني أولاً.",
   },
   errors: {

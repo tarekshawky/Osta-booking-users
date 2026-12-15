@@ -1,6 +1,6 @@
 "use client";
 
-import type { Catalog, FormCompany, Lang, Problem } from "@/lib/amcCalc";
+import { formatUaePhone, type Catalog, type FormCompany, type Lang, type Problem } from "@/lib/amcCalc";
 import type { Copy } from "./copy";
 import s from "./calculator.module.css";
 
@@ -43,7 +43,7 @@ export function CompanySection({ company, onChange, catalog, lang, copy, problem
       {f("contactName", copy.contactName, { autoComplete: "name", maxLength: 120 })}
       {f("jobTitle", copy.jobTitle, { autoComplete: "organization-title", maxLength: 100 })}
       {f("email", copy.email, { type: "email", autoComplete: "email", inputMode: "email", maxLength: 160 }, true)}
-      {f("mobile", copy.mobile, { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30, placeholder: "+971 50 123 4567" }, true)}
+      {f("mobile", copy.mobile, { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30, placeholder: "+971 50 123 4567", onBlur: () => onChange({ ...company, mobile: formatUaePhone(company.mobile, false) ?? company.mobile }) }, true)}
       {f("website", copy.website, { type: "url", autoComplete: "url", maxLength: 200, placeholder: "https://" }, true)}
       {f("trn", copy.trn, { inputMode: "numeric", maxLength: 15 }, true)}
     </div>

@@ -2,7 +2,7 @@
 "use client";
 
 import { useRef } from "react";
-import { newLine, type Catalog, type CatalogService, type FormBranch, type FormLine, type Lang, type Problem } from "@/lib/amcCalc";
+import { formatUaePhone, newLine, type Catalog, type CatalogService, type FormBranch, type FormLine, type Lang, type Problem } from "@/lib/amcCalc";
 import { fill, type Copy } from "./copy";
 import { Field, problemText } from "./CompanySection";
 import s from "./calculator.module.css";
@@ -63,7 +63,7 @@ export function BranchCard(p: Props) {
         {text("mapUrl", copy.mapUrl, { type: "url", maxLength: 500, placeholder: "https://maps.google.com/…" }, true)}
         {text("address", copy.address, { maxLength: 500, autoComplete: "street-address" }, false, true)}
         {text("contactName", copy.siteContact, { maxLength: 120 })}
-        {text("contactPhone", copy.sitePhone, { type: "tel", inputMode: "tel", maxLength: 30 }, true)}
+        {text("contactPhone", copy.sitePhone, { type: "tel", inputMode: "tel", maxLength: 30, placeholder: "+971 4 123 4567", onBlur: () => p.onChange({ ...b, contactPhone: formatUaePhone(b.contactPhone, true) ?? b.contactPhone }) }, true)}
         <Field id={id("inspectionDate")} label={copy.inspectionDate} error={dateErr}>
           <input id={id("inspectionDate")} type="date" className={`${s.input} ${dateErr ? s.invalid : ""} ${s.ltr}`} value={b.inspectionDate} onChange={set("inspectionDate")} min={new Date().toISOString().slice(0, 10)} />
         </Field>

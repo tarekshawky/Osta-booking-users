@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allProblems, buildSelections, companyProblems, defaultVisits, fromPayload, initialForm, lineSelection, newBranch, newIdempotencyKey, newLine, parseQuantity, parseResume, submitBranches, toPayload, type Catalog, type CatalogService } from "./amcCalc";
+import { formatUaePhone, allProblems, buildSelections, companyProblems, defaultVisits, fromPayload, initialForm, lineSelection, newBranch, newIdempotencyKey, newLine, parseQuantity, parseResume, submitBranches, toPayload, type Catalog, type CatalogService } from "./amcCalc";
 
 const scope = { en: [], ar: [] };
 const svc = (o: Partial<CatalogService>): CatalogService => ({ code: "SPLIT_AC", nameEn: "Split AC", nameAr: "سبليت", quantityLabelEn: "Units", quantityLabelAr: "وحدات", pricingUnit: "PER_UNIT_VISIT", frequencyRule: "VISITS", visitOptions: [2, 4, 6, 12], needsQuantity: true, manualQuote: false, included: scope, notIncluded: scope, conditions: scope, ...o });
@@ -92,5 +92,31 @@ describe("saving and resuming", () => {
   it("makes request keys the server accepts", () => {
     expect(newIdempotencyKey()).toMatch(/^[A-Za-z0-9_-]{16,64}$/);
     expect(newIdempotencyKey()).not.toBe(newIdempotencyKey());
+  });
+});
+
+describe("UAE phone numbers", () => {
+  it("accepts UAE mobiles in the usual spellings and writes them one way", () => {
+    for (const v of ["+971 50 123 4567", "+971501234567", "00971501234567", "971501234567", "050 123 4567", "0501234567", "+971 (50) 123-4567"]) {
+      expect(formatUaePhone(v, false)).toBe("+971 50 123 4567");
+    }
+    expect(formatUaePhone("0551234567", false)).toBe("+971 55 123 4567");
+  });
+  it("rejects other countries, wrong lengths and non-mobile numbers", () => {
+    for (const v of ["+44 7911 123456", "+1 415 555 2671", "501234567", "+971 50 123 456", "+971 50 123 45678", "+971 51 123 4567", "+971 4 123 4567", "abc", ""]) {
+      expect(formatUaePhone(v, false)).toBeNull();
+    }
+  });
+  it("lets the on-site phone be a landline", () => {
+    expect(formatUaePhone("04 123 4567", true)).toBe("+971 4 123 4567");
+    expect(formatUaePhone("+971 6 123 4567", true)).toBe("+971 6 123 4567");
+    expect(formatUaePhone("+971 1 123 4567", true)).toBeNull();
+  });
+  it("reports a non-UAE company mobile before sending", () => {
+    const f = initialForm();
+    f.company.mobile = "+44 7911 123456";
+    expect(companyProblems(f.company).some((p) => p.kind === "mobile")).toBe(true);
+    f.company.mobile = "+971 50 123 4567";
+    expect(companyProblems(f.company).some((p) => p.kind === "mobile")).toBe(false);
   });
 });

@@ -106,7 +106,20 @@ export function buildSelections(branches: FormBranch[], catalog: Catalog, fallba
 
 // ---------- checks before sending ----------
 
-export const MOBILE_RE = /^\+?[0-9][0-9 ()-]{6,19}$/;
+// UAE numbers only. Accepts +971 50 123 4567, 00971501234567, 971501234567 and 050 123 4567; returns "+971 50 123 4567", or null.
+// A mobile is 5X followed by seven digits (50, 52, 54, 55, 56, 58); with landline on, an area code (2, 3, 4, 6, 7, 9) and seven digits also pass.
+export function formatUaePhone(input: string, landline: boolean): string | null {
+  let d = input.replace(/[\s().-]/g, "");
+  if (!/^\+?\d+$/.test(d)) return null;
+  d = d.replace(/^\+/, "");
+  if (d.startsWith("00971")) d = d.slice(5);
+  else if (d.startsWith("971")) d = d.slice(3);
+  else if (d.startsWith("0")) d = d.slice(1);
+  else return null;
+  if (/^5[024568]\d{7}$/.test(d)) return `+971 ${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}`;
+  if (landline && /^[234679]\d{7}$/.test(d)) return `+971 ${d[0]} ${d.slice(1, 4)} ${d.slice(4)}`;
+  return null;
+}
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const TRN_RE = /^(\d{15})?$/;
 
@@ -118,7 +131,7 @@ export function companyProblems(c: FormCompany): Problem[] {
   if (c.companyType.trim() === "") p.push({ id: "company-companyType", kind: "companyType" });
   if (c.contactName.trim().length < 2) p.push({ id: "company-contactName", kind: "contactName" });
   if (!EMAIL_RE.test(c.email.trim())) p.push({ id: "company-email", kind: "email" });
-  if (!MOBILE_RE.test(c.mobile.trim())) p.push({ id: "company-mobile", kind: "mobile" });
+  if (!formatUaePhone(c.mobile, false)) p.push({ id: "company-mobile", kind: "mobile" });
   if (!TRN_RE.test(c.trn.trim())) p.push({ id: "company-trn", kind: "trn" });
   return p;
 }
@@ -132,7 +145,7 @@ export function branchProblems(b: FormBranch, i: number, catalog: Catalog): Prob
   if (!catalog.emirates.some((e) => e.key === b.emirate)) p.push({ id: id("emirate"), kind: "emirate" });
   if (b.address.trim().length < 5) p.push({ id: id("address"), kind: "address" });
   if (b.mapUrl.trim() && !isHttpUrl(b.mapUrl.trim())) p.push({ id: id("mapUrl"), kind: "mapUrl" });
-  if (b.contactPhone.trim() && !MOBILE_RE.test(b.contactPhone.trim())) p.push({ id: id("contactPhone"), kind: "contactPhone" });
+  if (b.contactPhone.trim() && !formatUaePhone(b.contactPhone, true)) p.push({ id: id("contactPhone"), kind: "contactPhone" });
   if (b.inspectionDate && !/^\d{4}-\d{2}-\d{2}$/.test(b.inspectionDate)) p.push({ id: id("inspectionDate"), kind: "inspectionDate" });
   if (b.lines.length === 0) p.push({ id: id("services"), kind: "noServices" });
   const byCode = new Map(catalog.services.map((s) => [s.code, s]));
@@ -154,7 +167,7 @@ export function submitBranches(form: FormState, catalog: Catalog) {
   return form.branches.map((b) => ({
     key: b.key, name: b.name.trim(), emirate: b.emirate, type: b.type || "Other", address: b.address.trim(),
     ...(b.mapUrl.trim() ? { mapUrl: b.mapUrl.trim() } : {}),
-    contactName: b.contactName.trim(), contactPhone: b.contactPhone.trim(),
+    contactName: b.contactName.trim(), contactPhone: formatUaePhone(b.contactPhone, true) ?? b.contactPhone.trim(),
     ...(b.inspectionDate ? { preferredInspectionDate: b.inspectionDate } : {}),
     ...(b.notes.trim() ? { notes: b.notes.trim() } : {}),
     lines: b.lines.map((l) => { const s = byCode.get(l.code); return s ? lineSelection(s, l) : null; }).filter((l): l is ApiLine => l !== null),
@@ -162,7 +175,7 @@ export function submitBranches(form: FormState, catalog: Catalog) {
 }
 
 export const companyBody = (c: FormCompany) => ({
-  legalName: c.legalName.trim(), contactName: c.contactName.trim(), jobTitle: c.jobTitle.trim(), email: c.email.trim().toLowerCase(), mobile: c.mobile.trim(),
+  legalName: c.legalName.trim(), contactName: c.contactName.trim(), jobTitle: c.jobTitle.trim(), email: c.email.trim().toLowerCase(), mobile: formatUaePhone(c.mobile, false) ?? c.mobile.trim(),
   website: c.website.trim(), trn: c.trn.trim(), companyType: c.companyType,
 });
 
