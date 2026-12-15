@@ -190,15 +190,30 @@ export function AmcCalculator() {
     const branches = selections.map((sel) => ({ ...sel, type: infoByKey.get(sel.key)?.type ?? "", address: infoByKey.get(sel.key)?.address ?? "" }));
     return branches.length ? { lang, company: companyBody(form.company), branches } : null;
   };
+  const printHtml = (html: string) => {
+    const frame = document.createElement("iframe");
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = "position:fixed;inset-inline-start:-9999px;top:0;width:794px;height:1123px;border:0";
+    frame.onload = () => { const w = frame.contentWindow; if (w) { w.focus(); w.print(); } setTimeout(() => frame.remove(), 60_000); };
+    frame.srcdoc = html;
+    document.body.appendChild(frame);
+  };
+
   const downloadPreview = async () => {
     const body = previewBody();
     if (!body) return;
     setPdfBusy(true); setSubmitErr("");
     try {
-      const blob = await amcApi.previewPdf(body);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "OSTA-AMC-preliminary-estimate.pdf"; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      try {
+        const blob = await amcApi.previewPdf(body);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = "OSTA-AMC-preliminary-estimate.pdf"; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      } catch (e) {
+        // The server could not draw the PDF: print the same estimate from here, so the visitor can save it as a PDF.
+        if (!(e instanceof AmcApiError) || e.code !== "server_error") throw e;
+        printHtml((await amcApi.previewHtml(body)).html);
+      }
     } catch (e) { setSubmitErr(apiMessage(copy, e)); }
     setPdfBusy(false);
   };

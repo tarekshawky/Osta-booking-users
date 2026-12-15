@@ -2,9 +2,9 @@
 "use client";
 
 import { useRef } from "react";
-import { formatUaePhone, newLine, type Catalog, type CatalogService, type FormBranch, type FormLine, type Lang, type Problem } from "@/lib/amcCalc";
+import { newLine, type Catalog, type CatalogService, type FormBranch, type FormLine, type Lang, type Problem } from "@/lib/amcCalc";
 import { fill, type Copy } from "./copy";
-import { Field, problemText } from "./CompanySection";
+import { Field, PhoneInput, problemText } from "./CompanySection";
 import s from "./calculator.module.css";
 
 export type PhotoItem = { id: string; name: string; ref: string; preview?: string };
@@ -21,7 +21,7 @@ export function BranchCard(p: Props) {
   const set = (k: keyof FormBranch) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => p.onChange({ ...b, [k]: e.target.value });
   const fileRef = useRef<HTMLInputElement>(null);
   const id = (f: string) => `branch-${i}-${f}`;
-  const text = (k: "name" | "address" | "mapUrl" | "contactName" | "contactPhone", label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}, ltr = false, full = false) => {
+  const text = (k: "name" | "address" | "mapUrl" | "contactName", label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}, ltr = false, full = false) => {
     const err = problemText(copy, problems, id(k));
     return (
       <Field id={id(k)} label={label} error={err} full={full}>
@@ -63,7 +63,9 @@ export function BranchCard(p: Props) {
         {text("mapUrl", copy.mapUrl, { type: "url", maxLength: 500, placeholder: "https://maps.google.com/…" }, true)}
         {text("address", copy.address, { maxLength: 500, autoComplete: "street-address" }, false, true)}
         {text("contactName", copy.siteContact, { maxLength: 120 })}
-        {text("contactPhone", copy.sitePhone, { type: "tel", inputMode: "tel", maxLength: 30, placeholder: "+971 4 123 4567", onBlur: () => p.onChange({ ...b, contactPhone: formatUaePhone(b.contactPhone, true) ?? b.contactPhone }) }, true)}
+        <Field id={id("contactPhone")} label={copy.sitePhone} error={problemText(copy, problems, id("contactPhone"))}>
+          <PhoneInput id={id("contactPhone")} value={b.contactPhone} onChange={(v) => p.onChange({ ...b, contactPhone: v })} placeholder="4 123 4567" invalid={!!problemText(copy, problems, id("contactPhone"))} />
+        </Field>
         <Field id={id("inspectionDate")} label={copy.inspectionDate} error={dateErr}>
           <input id={id("inspectionDate")} type="date" className={`${s.input} ${dateErr ? s.invalid : ""} ${s.ltr}`} value={b.inspectionDate} onChange={set("inspectionDate")} min={new Date().toISOString().slice(0, 10)} />
         </Field>

@@ -108,6 +108,14 @@ export function buildSelections(branches: FormBranch[], catalog: Catalog, fallba
 
 // UAE numbers only. Accepts +971 50 123 4567, 00971501234567, 971501234567 and 050 123 4567; returns "+971 50 123 4567", or null.
 // A mobile is 5X followed by seven digits (50, 52, 54, 55, 56, 58); with landline on, an area code (2, 3, 4, 6, 7, 9) and seven digits also pass.
+// What the visitor types after the fixed "+971": digits only, without the leading 0. Also takes a whole number pasted or saved earlier.
+export function toNational(input: string): string {
+  let d = input.replace(/\D/g, "");
+  if (d.startsWith("00971")) d = d.slice(5);
+  else if (d.startsWith("971") && d.length >= 11) d = d.slice(3);
+  return d.replace(/^0+/, "").slice(0, 9);
+}
+
 export function formatUaePhone(input: string, landline: boolean): string | null {
   let d = input.replace(/[\s().-]/g, "");
   if (!/^\+?\d+$/.test(d)) return null;
@@ -120,6 +128,12 @@ export function formatUaePhone(input: string, landline: boolean): string | null 
   if (landline && /^[234679]\d{7}$/.test(d)) return `+971 ${d[0]} ${d.slice(1, 4)} ${d.slice(4)}`;
   return null;
 }
+
+// The number to check and send: "+971" plus what was typed. Null when it is not a UAE number.
+export const phoneFull = (typed: string, landline: boolean): string | null => {
+  const n = toNational(typed);
+  return n ? formatUaePhone(`+971${n}`, landline) : null;
+};
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const TRN_RE = /^(\d{15})?$/;
 
@@ -131,7 +145,7 @@ export function companyProblems(c: FormCompany): Problem[] {
   if (c.companyType.trim() === "") p.push({ id: "company-companyType", kind: "companyType" });
   if (c.contactName.trim().length < 2) p.push({ id: "company-contactName", kind: "contactName" });
   if (!EMAIL_RE.test(c.email.trim())) p.push({ id: "company-email", kind: "email" });
-  if (!formatUaePhone(c.mobile, false)) p.push({ id: "company-mobile", kind: "mobile" });
+  if (!phoneFull(c.mobile, false)) p.push({ id: "company-mobile", kind: "mobile" });
   if (!TRN_RE.test(c.trn.trim())) p.push({ id: "company-trn", kind: "trn" });
   return p;
 }
@@ -145,7 +159,7 @@ export function branchProblems(b: FormBranch, i: number, catalog: Catalog): Prob
   if (!catalog.emirates.some((e) => e.key === b.emirate)) p.push({ id: id("emirate"), kind: "emirate" });
   if (b.address.trim().length < 5) p.push({ id: id("address"), kind: "address" });
   if (b.mapUrl.trim() && !isHttpUrl(b.mapUrl.trim())) p.push({ id: id("mapUrl"), kind: "mapUrl" });
-  if (b.contactPhone.trim() && !formatUaePhone(b.contactPhone, true)) p.push({ id: id("contactPhone"), kind: "contactPhone" });
+  if (b.contactPhone.trim() && !phoneFull(b.contactPhone, true)) p.push({ id: id("contactPhone"), kind: "contactPhone" });
   if (b.inspectionDate && !/^\d{4}-\d{2}-\d{2}$/.test(b.inspectionDate)) p.push({ id: id("inspectionDate"), kind: "inspectionDate" });
   if (b.lines.length === 0) p.push({ id: id("services"), kind: "noServices" });
   const byCode = new Map(catalog.services.map((s) => [s.code, s]));
@@ -167,7 +181,7 @@ export function submitBranches(form: FormState, catalog: Catalog) {
   return form.branches.map((b) => ({
     key: b.key, name: b.name.trim(), emirate: b.emirate, type: b.type || "Other", address: b.address.trim(),
     ...(b.mapUrl.trim() ? { mapUrl: b.mapUrl.trim() } : {}),
-    contactName: b.contactName.trim(), contactPhone: formatUaePhone(b.contactPhone, true) ?? b.contactPhone.trim(),
+    contactName: b.contactName.trim(), contactPhone: phoneFull(b.contactPhone, true) ?? b.contactPhone.trim(),
     ...(b.inspectionDate ? { preferredInspectionDate: b.inspectionDate } : {}),
     ...(b.notes.trim() ? { notes: b.notes.trim() } : {}),
     lines: b.lines.map((l) => { const s = byCode.get(l.code); return s ? lineSelection(s, l) : null; }).filter((l): l is ApiLine => l !== null),
@@ -175,7 +189,7 @@ export function submitBranches(form: FormState, catalog: Catalog) {
 }
 
 export const companyBody = (c: FormCompany) => ({
-  legalName: c.legalName.trim(), contactName: c.contactName.trim(), jobTitle: c.jobTitle.trim(), email: c.email.trim().toLowerCase(), mobile: formatUaePhone(c.mobile, false) ?? c.mobile.trim(),
+  legalName: c.legalName.trim(), contactName: c.contactName.trim(), jobTitle: c.jobTitle.trim(), email: c.email.trim().toLowerCase(), mobile: phoneFull(c.mobile, false) ?? c.mobile.trim(),
   website: c.website.trim(), trn: c.trn.trim(), companyType: c.companyType,
 });
 

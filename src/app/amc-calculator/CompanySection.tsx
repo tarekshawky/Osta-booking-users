@@ -1,6 +1,6 @@
 "use client";
 
-import { formatUaePhone, type Catalog, type FormCompany, type Lang, type Problem } from "@/lib/amcCalc";
+import { toNational, type Catalog, type FormCompany, type Lang, type Problem } from "@/lib/amcCalc";
 import type { Copy } from "./copy";
 import s from "./calculator.module.css";
 
@@ -10,6 +10,16 @@ export function Field({ id, label, error, children, full }: { id: string; label:
       <label className={s.label} htmlFor={id}>{label}</label>
       {children}
       {error && <span className={s.err} id={`${id}-err`} role="alert">{error}</span>}
+    </div>
+  );
+}
+
+// "+971" is fixed in front; only digits can be typed after it (a pasted "+971 50 123 4567" or "050 123 4567" is cut down to the digits).
+export function PhoneInput({ id, value, onChange, placeholder, invalid }: { id: string; value: string; onChange: (digits: string) => void; placeholder: string; invalid: boolean }) {
+  return (
+    <div className={`${s.phone} ${invalid ? s.invalid : ""}`}>
+      <span className={s.prefix} aria-hidden="true">+971</span>
+      <input id={id} className={s.phoneInput} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder={placeholder} value={toNational(value)} onChange={(e) => onChange(toNational(e.target.value))} aria-invalid={invalid} aria-describedby={invalid ? `${id}-err` : undefined} />
     </div>
   );
 }
@@ -43,7 +53,9 @@ export function CompanySection({ company, onChange, catalog, lang, copy, problem
       {f("contactName", copy.contactName, { autoComplete: "name", maxLength: 120 })}
       {f("jobTitle", copy.jobTitle, { autoComplete: "organization-title", maxLength: 100 })}
       {f("email", copy.email, { type: "email", autoComplete: "email", inputMode: "email", maxLength: 160 }, true)}
-      {f("mobile", copy.mobile, { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30, placeholder: "+971 50 123 4567", onBlur: () => onChange({ ...company, mobile: formatUaePhone(company.mobile, false) ?? company.mobile }) }, true)}
+      <Field id="company-mobile" label={copy.mobile} error={problemText(copy, problems, "company-mobile")}>
+        <PhoneInput id="company-mobile" value={company.mobile} onChange={(v) => onChange({ ...company, mobile: v })} placeholder="50 123 4567" invalid={!!problemText(copy, problems, "company-mobile")} />
+      </Field>
       {f("website", copy.website, { type: "url", autoComplete: "url", maxLength: 200, placeholder: "https://" }, true)}
       {f("trn", copy.trn, { inputMode: "numeric", maxLength: 15 }, true)}
     </div>

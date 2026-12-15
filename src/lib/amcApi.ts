@@ -54,4 +54,6 @@ export const amcApi = {
     const { res } = await call<void>("/pdf/preview", post(body));
     return res.blob();
   },
+  // The same estimate as a web page, when the server cannot draw the PDF: the browser prints it (Save as PDF).
+  previewHtml: async (body: unknown) => (await call<{ html: string; filename: string }>("/pdf/preview?format=html", post(body))).data,
 };

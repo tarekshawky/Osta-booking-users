@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatUaePhone, allProblems, buildSelections, companyProblems, defaultVisits, fromPayload, initialForm, lineSelection, newBranch, newIdempotencyKey, newLine, parseQuantity, parseResume, submitBranches, toPayload, type Catalog, type CatalogService } from "./amcCalc";
+import { formatUaePhone, phoneFull, toNational, allProblems, buildSelections, companyProblems, defaultVisits, fromPayload, initialForm, lineSelection, newBranch, newIdempotencyKey, newLine, parseQuantity, parseResume, submitBranches, toPayload, type Catalog, type CatalogService } from "./amcCalc";
 
 const scope = { en: [], ar: [] };
 const svc = (o: Partial<CatalogService>): CatalogService => ({ code: "SPLIT_AC", nameEn: "Split AC", nameAr: "سبليت", quantityLabelEn: "Units", quantityLabelAr: "وحدات", pricingUnit: "PER_UNIT_VISIT", frequencyRule: "VISITS", visitOptions: [2, 4, 6, 12], needsQuantity: true, manualQuote: false, included: scope, notIncluded: scope, conditions: scope, ...o });
@@ -111,6 +111,17 @@ describe("UAE phone numbers", () => {
     expect(formatUaePhone("04 123 4567", true)).toBe("+971 4 123 4567");
     expect(formatUaePhone("+971 6 123 4567", true)).toBe("+971 6 123 4567");
     expect(formatUaePhone("+971 1 123 4567", true)).toBeNull();
+  });
+  it("keeps only the digits after the fixed +971", () => {
+    expect(toNational("050 123 4567")).toBe("501234567");
+    expect(toNational("+971 50 123 4567")).toBe("501234567");
+    expect(toNational("00971501234567")).toBe("501234567");
+    expect(toNational("abc50-12x3")).toBe("50123");
+    expect(toNational("5012345678901")).toBe("501234567");
+    expect(phoneFull("501234567", false)).toBe("+971 50 123 4567");
+    expect(phoneFull("41234567", false)).toBeNull();
+    expect(phoneFull("41234567", true)).toBe("+971 4 123 4567");
+    expect(phoneFull("", true)).toBeNull();
   });
   it("reports a non-UAE company mobile before sending", () => {
     const f = initialForm();

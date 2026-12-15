@@ -31,6 +31,11 @@
 .err { color: var(--danger); font-size: 13px; font-weight: 600; }
 .hint { color: var(--muted); font-size: 13px; }
 .ltr { direction: ltr; text-align: start; }
+.phone { display: flex; direction: ltr; align-items: stretch; border: 1px solid #c5cde0; border-radius: 10px; background: #fff; min-block-size: 44px; overflow: hidden; }
+.phone:focus-within { outline: 3px solid rgba(245, 130, 32, 0.45); outline-offset: 1px; border-color: var(--orange); }
+.prefix { display: flex; align-items: center; padding: 0 12px; background: #eef2fa; border-inline-end: 1px solid #c5cde0; font-weight: 700; color: var(--navy); }
+.phoneInput { flex: 1; min-inline-size: 0; border: 0; background: transparent; padding: 10px 12px; font: inherit; color: var(--ink); text-align: start; }
+.phoneInput:focus { outline: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 46px; padding: 0 20px; border-radius: 12px; border: 2px solid transparent; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.15s, transform 0.05s; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
