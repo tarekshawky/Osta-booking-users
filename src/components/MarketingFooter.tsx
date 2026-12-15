@@ -125,6 +125,8 @@ export function MarketingFooter() {
         <a href="https://tarekshawky.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-block py-2 transition-colors hover:text-accent-2 hover:underline">
           © {year} tarekshawky. {pick(settings.copyrightEn, settings.copyrightAr)}
         </a>
+        {/* Always here, whatever the admin's footer menu holds: the terms must be one click away from every page. */}
+        <Link prefetch={false} href="/policies/terms-and-conditions" className="ms-3 inline-block py-2 underline hover:text-text">{ar ? "الشروط والأحكام" : "Terms & Conditions"}</Link>
         {hasTracking && (
           <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} className="ms-3 inline-block py-2 underline hover:text-text">
             {ar ? "إعدادات ملفات تعريف الارتباط" : "Cookie settings"}

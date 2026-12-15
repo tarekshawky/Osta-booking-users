@@ -16,6 +16,14 @@ export const AI_POLICIES: { value: AiPolicy; label: string; hint: string }[] = [
 export const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "CCBot", "Bytespider", "Applebot-Extended", "cohere-ai", "Meta-ExternalAgent"];
 export const AI_ASSISTANT_BOTS = ["ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "Claude-Web", "Claude-SearchBot", "Amazonbot"];
 
+// What the AI choice in the admin means as a Content-Signal line (contentsignals.org): search results, answers written by AI, AI
+// training. With "allow", training is left unsaid: crawlers may read the site, but no written permission to train on it is given.
+export const CONTENT_SIGNALS: Record<AiPolicy, string> = {
+  allow: "search=yes, ai-input=yes",
+  "block-training": "search=yes, ai-input=yes, ai-train=no",
+  "block-all": "search=yes, ai-input=no, ai-train=no",
+};
+
 export const isAiPolicy = (v: unknown): v is AiPolicy => v === "allow" || v === "block-training" || v === "block-all";
 
 // Private areas of the customer portal stay out of search engines whatever else is configured.
@@ -29,7 +37,7 @@ export function buildRobotsTxt(o: { allowIndexing: boolean; aiPolicy: AiPolicy; 
     return out.join("\n") + "\n";
   }
   // The Arabic version (/ar/...) has the same private pages.
-  out.push("User-agent: *", "Allow: /", ...PRIVATE_PATHS.flatMap((p) => [`Disallow: ${p}`, `Disallow: /ar${p}`]), "");
+  out.push("User-agent: *", `Content-Signal: ${CONTENT_SIGNALS[o.aiPolicy]}`, "Allow: /", ...PRIVATE_PATHS.flatMap((p) => [`Disallow: ${p}`, `Disallow: /ar${p}`]), "");
   const blocked = o.aiPolicy === "block-all" ? [...AI_TRAINING_BOTS, ...AI_ASSISTANT_BOTS] : o.aiPolicy === "block-training" ? AI_TRAINING_BOTS : [];
   for (const bot of blocked) out.push(`User-agent: ${bot}`, "Disallow: /", "");
   const extra = o.extra.trim();
