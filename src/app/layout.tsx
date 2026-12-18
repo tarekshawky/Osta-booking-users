@@ -24,14 +24,18 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+// Used in one rare spot (the job application code): fetched only when a page really shows text in it, never preloaded.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
+// The Arabic font: English pages never use it, so it is not preloaded there; the browser fetches the needed part when Arabic text is shown.
 const cairo = Cairo({
   variable: "--font-cairo",
   subsets: ["arabic", "latin"],
+  preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
