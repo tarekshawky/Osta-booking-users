@@ -66,4 +66,9 @@ describe("FAQ structured data", () => {
     expect(r("en")).toContain('"@type":"FAQPage"'); expect(r("en")).toContain('"name":"Is it final?"'); expect(r("en")).toContain('"text":"No, it is an estimate."');
     expect(r("ar")).toContain("هل هو نهائي؟");
   });
+  it("writes no second FAQPage when the page already carries one from the page API (the questions are still shown)", () => {
+    const html = renderToString(<LanguageProvider initialLang="en"><SiteProvider site={DEFAULT_SITE}><BlockRenderer blocks={[faq]} data={{ services: [], posts: [], sections: [], pricing: null, jobs: { listUrl: "", items: [] }, subPages: [], locations: [], catalog: [], faqLdSent: true } as never} /></SiteProvider></LanguageProvider>);
+    expect(html).not.toContain("FAQPage");
+    expect(html).toContain("Is it final?");
+  });
 });

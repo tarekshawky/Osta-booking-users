@@ -24,7 +24,7 @@ export function CmsPageView({ page, data, banner, areas }: { page: CmsPage; data
       <MarketingNav />
       <main className="flex-1">
         {(page.type === "area" || page.parent) && <Breadcrumbs page={page} />}
-        <BlockRenderer blocks={page.blocks} data={{ ...data, subPages: page.subPages ?? [] }} />
+        <BlockRenderer blocks={page.blocks} data={{ ...data, subPages: page.subPages ?? [], faqLdSent: !!page.jsonLd?.some((x) => x["@type"] === "FAQPage") }} />
         {/* An emirate page shows its real branch(es) automatically: address, map, directions, call / WhatsApp, services, coverage, questions. */}
         {page.type === "area" && page.locations && page.locations.length > 0 && <LocationSection branches={page.locations} />}
         {/* The pages under an emirate page (its services there), linked so the emirate and its service pages reinforce each other. */}

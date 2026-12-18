@@ -8,7 +8,7 @@ import { fetchPlaces, type PlaceRow } from "@/lib/places";
 export const slimPosts = (posts: BlogSummary[]): BlogSummary[] =>
   posts.map((p) => ({ ...p, coverImageUrl: p.coverImageUrl?.startsWith("data:") ? null : p.coverImageUrl }));
 
-export type BlockData = { services: ServiceSummary[]; posts: BlogSummary[]; sections: HomeSection[]; pricing: PricingConfig | null; jobs: OpenJobs; subPages: { slug: string; titleEn: string; titleAr: string }[]; catalog: CatalogCategory[]; locations: PublicBranch[]; places: PlaceRow[]; maintenance: Record<string, MaintenanceData | null> ; acQuote?: AcConfig | null; ductQuote?: DuctConfig | null; splitQuote?: SplitConfig | null };
+export type BlockData = { services: ServiceSummary[]; posts: BlogSummary[]; sections: HomeSection[]; pricing: PricingConfig | null; jobs: OpenJobs; subPages: { slug: string; titleEn: string; titleAr: string }[]; catalog: CatalogCategory[]; locations: PublicBranch[]; places: PlaceRow[]; maintenance: Record<string, MaintenanceData | null> ; acQuote?: AcConfig | null; ductQuote?: DuctConfig | null; splitQuote?: SplitConfig | null; /** The page API already sends a FAQPage for this page, so an FAQ block must not write a second one. */ faqLdSent?: boolean };
 
 // Loads only the data the page's blocks actually need, and never lets a briefly unavailable API break the page.
 export async function loadBlockData(blocks: CmsBlock[]): Promise<BlockData> {

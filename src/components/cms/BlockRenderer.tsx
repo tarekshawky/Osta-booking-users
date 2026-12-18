@@ -298,7 +298,8 @@ function Columns({ p }: { p: P }) {
   );
 }
 
-function Faq({ p }: { p: P }) {
+// skipLd: the page already carries one FAQPage built from all its questions, so a second one here would be a duplicate.
+function Faq({ p, skipLd }: { p: P; skipLd?: boolean }) {
   const bi = useBi();
   const items = (p.items as { question: Bi; answer: Bi }[]) ?? [];
   if (!items.length) return null;
@@ -307,7 +308,7 @@ function Faq({ p }: { p: P }) {
   const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.filter((it) => bi(it.question) && plain(bi(it.answer))).map((it) => ({ "@type": "Question", name: plain(bi(it.question)), acceptedAnswer: { "@type": "Answer", text: plain(bi(it.answer)) } })) };
   return (
     <section className="mx-auto w-full max-w-3xl px-5 py-12">
-      {ld.mainEntity.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
+      {!skipLd && ld.mainEntity.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       {bi(p.heading as Bi) && <h2 className="mb-6 text-center text-2xl font-bold text-text sm:text-3xl">{bi(p.heading as Bi)}</h2>}
       <div className="flex flex-col gap-3">
         {items.map((it, i) => (
@@ -796,7 +797,7 @@ function Block({ block, data }: { block: CmsBlock; data: BlockData }) {
     case "image": return <ImageBlock p={p} />;
     case "imagePro": return <ImageProBlock p={p} />;
     case "columns": return <Columns p={p} />;
-    case "faq": return <Faq p={p} />;
+    case "faq": return <Faq p={p} skipLd={!!data.faqLdSent} />;
     case "stats": return <Stats p={p} />;
     case "cta": return <CtaBlock p={p} />;
     case "form": return <FormBlock p={p} />;
