@@ -11,6 +11,7 @@ export type PublicBranch = {
   mapsUrl: string; embedUrl: string; directionsUrl: string; appleMapsUrl: string; businessProfileUrl: string; reviewsUrl: string;
   phone: string; telHref: string; whatsappUrl: string; email: string;
   hoursSummary: { en: string; ar: string };
+  hours?: { days: number[]; opens: string; closes: string }[]; // one row per schedule, days 0 = Sunday; empty until the admin fills it in
   images: string[]; rating: { value: number; count: number } | null;
   reviewers?: { name: string; photoUrl: string }[]; // newest Google reviewers; present once the admin syncs with Google
   coverage: { nameEn: string; nameAr: string }[];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { officeLd } from "./businessLd";
+import { hoursLd, officeLd } from "./businessLd";
 import type { PublicBranch } from "@/lib/locations";
 
 const office = { streetEn: "Paradise Lake Tower B9", localityEn: "Emirates City", areaNameEn: "Ajman", addressEn: "Paradise Lake Tower B9, Emirates City, Ajman, UAE", postalCode: "", latitude: 25.4, longitude: 55.5, mapsUrl: "https://maps.example/x" } as unknown as PublicBranch;
@@ -16,5 +16,23 @@ describe("officeLd", () => {
     expect(officeLd({ ...office, streetEn: "" })).toMatchObject({ address: { streetAddress: "Paradise Lake Tower B9, Emirates City, Ajman, UAE" } });
     expect(officeLd(undefined)).toEqual({});
     expect(officeLd({ ...office, streetEn: "", addressEn: "" })).toEqual({});
+  });
+});
+
+describe("opening hours of the head office", () => {
+  it("writes the hours the admin entered, one row per schedule, midnight as 23:59", () => {
+    expect(hoursLd([{ days: [6, 0, 1, 2, 3, 4], opens: "08:00", closes: "22:00" }, { days: [5], opens: "10:00", closes: "24:00" }])).toEqual([
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"], opens: "08:00", closes: "22:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: "10:00", closes: "23:59" },
+    ]);
+  });
+  it("claims nothing when there are no hours or a row is malformed", () => {
+    expect(hoursLd(undefined)).toEqual([]);
+    expect(hoursLd([])).toEqual([]);
+    expect(hoursLd([{ days: [], opens: "08:00", closes: "22:00" }, { days: [1], opens: "8am", closes: "22:00" }, { days: [9], opens: "08:00", closes: "22:00" }])).toEqual([]);
+    expect(officeLd({ ...office, hours: [] })).not.toHaveProperty("openingHoursSpecification");
+  });
+  it("adds the hours to the office data when present", () => {
+    expect(officeLd({ ...office, hours: [{ days: [1], opens: "08:00", closes: "22:00" }] })).toMatchObject({ openingHoursSpecification: [{ dayOfWeek: ["Monday"], opens: "08:00", closes: "22:00" }] });
   });
 });
