@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CONSENT_MAX_AGE_MS, CONSENT_VERSION, allowed, makeConsent, parseConsent, shouldAskConsent } from "./consent";
+import { CONSENT_MAX_AGE_MS, CONSENT_VERSION, allowed, consentNeeds, makeConsent, parseConsent, shouldAskConsent } from "./consent";
 import { destinations } from "./analytics";
 
 const NOW = 1_800_000_000_000;
@@ -44,4 +44,13 @@ describe("tracking destinations", () => {
     expect(destinations({ ...cfg, gtm: true }, { analytics: true, marketing: false })).toEqual({ dataLayer: true, gtag: false, pixel: false });
   });
   it("sends to nothing that isn't configured", () => expect(destinations({ gtm: false, ga4: false, pixel: false, requireConsent: true }, { analytics: true, marketing: true })).toEqual({ dataLayer: false, gtag: false, pixel: false }));
+});
+
+describe("consentNeeds", () => {
+  it("asks for what the configured integrations would collect", () => {
+    expect(consentNeeds(null)).toEqual({ analytics: false, marketing: false });
+    expect(consentNeeds({ gtmId: "GTM-1" })).toEqual({ analytics: true, marketing: false });
+    expect(consentNeeds({ ga4Id: "G-1", metaPixelId: "123" })).toEqual({ analytics: true, marketing: true });
+    expect(consentNeeds({ gtmId: "", ga4Id: "", metaPixelId: "" })).toEqual({ analytics: false, marketing: false });
+  });
 });

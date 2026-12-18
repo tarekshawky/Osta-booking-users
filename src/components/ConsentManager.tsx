@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "@/components/LocaleLink";
 import { useSite } from "@/lib/site-context";
 import { useBarePathname, useLanguage } from "@/lib/language-context";
-import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, makeConsent, parseConsent, shouldAskConsent, type Consent } from "@/lib/consent";
+import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, consentNeeds, makeConsent, parseConsent, shouldAskConsent, type Consent } from "@/lib/consent";
 import { configureTracking, track } from "@/lib/analytics";
 
 type W = { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown } };
@@ -96,7 +96,7 @@ export function ConsentManager() {
     }),
     [integrations]
   );
-  const needs = useMemo(() => ({ analytics: cfg.gtm || cfg.ga4, marketing: cfg.pixel }), [cfg]);
+  const needs = useMemo(() => consentNeeds(integrations), [integrations]);
 
   // Read the stored choice after hydration (localStorage doesn't exist on the server).
   useEffect(() => {
@@ -166,17 +166,23 @@ export function ConsentManager() {
     [consent]
   );
 
-  const visible = ready && integrations && (open || shouldAskConsent(needs, cfg.requireConsent, consent));
-  // Lets other floating widgets (WhatsApp) sit above the cookie bar while it is on screen.
+  // Until the stored choice is read (after hydration) the visitor counts as one who has not chosen yet, so the server already sends the
+  // banner and it is on screen from the first paint. Painting it only after the page's scripts had run made it the last, and for a short page the
+  // largest, thing to appear (the page's "Largest Contentful Paint"). A returning visitor never sees that first copy: the small script in the
+  // layout hides it (html[data-consent-set]) before it is painted.
+  const pending = !ready;
+  const visible = integrations && (open || shouldAskConsent(needs, cfg.requireConsent, consent));
+  // Lets other floating widgets (WhatsApp) sit above the cookie bar while it is on screen. Until the choice is read, the layout's script sets it.
   useEffect(() => {
+    if (!ready) return;
     document.documentElement.toggleAttribute("data-consent-bar", !!visible);
     return () => document.documentElement.removeAttribute("data-consent-bar");
-  }, [visible]);
+  }, [ready, visible]);
   if (!visible) return null;
 
   const showCustom = custom;
   return (
-    <div role="region" aria-label={t.settings} className="fixed inset-x-0 bottom-0 z-50 border-t border-card-border bg-bg-elevated p-4 shadow-2xl print:hidden">
+    <div role="region" aria-label={t.settings} data-consent-pending={pending ? "" : undefined} className="fixed inset-x-0 bottom-0 z-50 border-t border-card-border bg-bg-elevated p-4 shadow-2xl print:hidden">
       <div className="mx-auto flex max-w-4xl flex-col gap-3">
         <p className="text-xs leading-relaxed text-text-muted">
           {(lang === "ar" ? integrations.consentTextAr : integrations.consentTextEn) || t.msg}{" "}

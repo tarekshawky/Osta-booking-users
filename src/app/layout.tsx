@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Cairo } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { LANG_HEADER } from "@/lib/localePath";
-import { preconnect } from "react-dom";
+import { preconnect, preload } from "react-dom";
 import { ERP_ORIGIN } from "@/lib/api";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
@@ -18,6 +18,7 @@ import { GlobalCode } from "@/components/CodeInjection";
 import { RememberPage } from "@/components/RememberPage";
 import { BAR_COLOR, THEME_COOKIE, themeFrom } from "@/lib/theme";
 import { encodeEmail } from "@/lib/emailMask";
+import { CONSENT_KEY, consentNeeds, shouldAskConsent } from "@/lib/consent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,13 +29,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  preload: false,
-});
-
-// The Arabic font: English pages never use it, so it is not preloaded there; the browser fetches the needed part when Arabic text is shown.
-const cairo = Cairo({
-  variable: "--font-cairo",
-  subsets: ["arabic", "latin"],
   preload: false,
 });
 
@@ -70,15 +64,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const site = await fetchSite();
   // The address decides the language: /ar/... is Arabic (the proxy marks it), anything else uses the admin's default language.
   const initialLang: Lang = (await headers()).get(LANG_HEADER) === "ar" ? "ar" : site.settings.defaultLocale;
+  // The Arabic font (declared in globals.css) is preloaded for Arabic pages only: an English page never shows it.
+  if (initialLang === "ar") for (const f of ["cairo-arabic-350b852752", "cairo-latin-01f0c602c2"]) preload(`/fonts/${f}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  // The cookie bar is part of the page the server sends. This tiny script runs before it is painted: a visitor who already chose never sees it
+  // (see ConsentManager); one who has not gets the floating WhatsApp button moved above it from the first paint.
+  const consentBar = !!site.integrations && shouldAskConsent(consentNeeds(site.integrations), site.integrations.requireConsent ?? true, null);
+  const consentScript = `try{document.documentElement.setAttribute(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})?"data-consent-set":"data-consent-bar","")}catch(e){document.documentElement.setAttribute("data-consent-bar","")}`;
 
   return (
     <html
       lang={initialLang}
       dir={initialLang === "ar" ? "rtl" : "ltr"}
       data-theme={themeFrom(cookieStore.get(THEME_COOKIE)?.value)}
-      className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg">
+        {consentBar && <script dangerouslySetInnerHTML={{ __html: consentScript }} />}
         <SiteProvider site={{ ...site, settings: { ...site.settings, email: "", emailEnc: encodeEmail(site.settings.email) } }}>
           <LanguageProvider initialLang={initialLang}>
             <AuthProvider>{children}</AuthProvider>

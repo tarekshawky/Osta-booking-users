@@ -27,6 +27,9 @@ export function allowed(consent: Consent | null, requireConsent: boolean): Needs
   return { analytics: consent?.analytics === true, marketing: consent?.marketing === true };
 }
 
+// What the configured integrations would collect: decides whether the banner can ever be needed.
+export const consentNeeds = (i: { gtmId?: string; ga4Id?: string; metaPixelId?: string } | null | undefined): Needs => ({ analytics: !!(i?.gtmId || i?.ga4Id), marketing: !!i?.metaPixelId });
+
 // The banner only appears when something that needs consent is configured and the visitor hasn't chosen yet.
 export function shouldAskConsent(needs: Needs, requireConsent: boolean, consent: Consent | null): boolean {
   return requireConsent && (needs.analytics || needs.marketing) && consent === null;

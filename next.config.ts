@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
     if (process.env.NODE_ENV !== "production") return [];
     return [
       { source: "/:path*", headers: securityHeaders() },
+      // The Arabic font files in /public/fonts carry a fingerprint in their name, so browsers may keep them for good.
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // Hostinger's temporary addresses (*.hostingersite.com) are not the website either: keep search engines from listing them beside
       // the real one.
       { source: "/:path*", has: [{ type: "host" as const, value: ".*\\.hostingersite\\.com" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },

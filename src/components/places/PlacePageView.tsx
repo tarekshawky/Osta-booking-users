@@ -27,7 +27,10 @@ export function PlacePageView({ page, banner }: { page: Place; banner?: string }
   const facts = page.facts.map((f) => t(f.textEn, f.textAr)).filter(Boolean);
   const faqs = page.faqs.map((f) => ({ q: t(f.questionEn, f.questionAr), a: t(f.answerEn, f.answerAr) })).filter((f) => f.q && f.a);
   const emirateHref = page.emirate.pageSlug ? `/${page.emirate.pageSlug}` : `/locations/${page.emirate.slug}`;
-  const image = /\/api\/media\/[^/?]+$/.test(page.imageUrl) ? `${page.imageUrl}?w=1200` : page.imageUrl;
+  // The media library serves several widths: a phone gets a small picture instead of the 190 KB one meant for a wide screen.
+  const fromLibrary = /\/api\/media\/[^/?]+$/.test(page.imageUrl);
+  const image = fromLibrary ? `${page.imageUrl}?w=960` : page.imageUrl;
+  const imageSet = fromLibrary ? [480, 640, 960, 1600].map((w) => `${page.imageUrl}?w=${w} ${w}w`).join(", ") : undefined;
 
   const chips = (items: PlaceLink[]) => (
     <ul className="mt-3 flex flex-wrap gap-2">
@@ -92,8 +95,9 @@ export function PlacePageView({ page, banner }: { page: Place; banner?: string }
         </p>
         <div className="mt-5 hidden flex-wrap gap-3 sm:flex">{buttons}</div>
         {image && (
+          // The picture is the page's largest paint, so it loads first. Its space is kept (3:2 until the real shape is known) so the text below does not jump.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt={x("imageAlt")} className="mt-6 h-auto w-full rounded-2xl border border-card-border" />
+          <img src={image} srcSet={imageSet} sizes="(min-width: 896px) 856px, calc(100vw - 2.5rem)" alt={x("imageAlt")} fetchPriority="high" decoding="async" className="mt-6 h-auto w-full rounded-2xl border border-card-border [aspect-ratio:auto_3/2]" />
         )}
 
         {x("intro") && (
