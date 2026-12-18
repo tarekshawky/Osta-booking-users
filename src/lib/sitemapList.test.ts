@@ -15,6 +15,13 @@ describe("tidySitemap", () => {
   });
 });
 
+describe("booking addresses", () => {
+  it("lists only /book, never its pre-filled versions", () => {
+    const urls = [`${B}/book`, `${B}/book/sharjah`, `${B}/book/sharjah/mleiha`, `${B}/book?emirate=Sharjah&area=Mleiha`, `${B}/book?service=ac-cleaning`, `${B}/ar/book/sharjah/mleiha`, `${B}/booking-tips`];
+    expect(tidySitemap(urls.map((url) => ({ url }))).map((i) => i.url)).toEqual([`${B}/book`, `${B}/booking-tips`]);
+  });
+});
+
 describe("publicPathOf", () => {
   it("lists a built-in page under the address it has on the website", () => {
     expect(publicPathOf("about")).toBe("/about-us");

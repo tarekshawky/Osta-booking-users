@@ -24,7 +24,7 @@ export function Measure() {
     const onClick = (e: MouseEvent) => {
       const href = (e.target as Element | null)?.closest?.("a[href]")?.getAttribute("href") ?? "";
       if (href.startsWith("mailto:")) measureEvent("email_click");
-      else if (href.startsWith("/") && /^\/book(?:[?#]|$)/.test(splitLocale(href).path)) measureEvent("booking_click");
+      else if (href.startsWith("/") && /^\/book(?:[/?#]|$)/.test(splitLocale(href).path)) measureEvent("booking_click");
     };
     document.addEventListener("click", onClick);
     document.addEventListener("visibilitychange", measureVisibility);

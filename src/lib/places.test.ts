@@ -13,7 +13,7 @@ describe("area page links", () => {
     expect(breadcrumbs(place).map((c) => c.href)).toEqual(["/", "/locations", "/locations/ajman", "/locations/ajman/test-area"]);
     expect(breadcrumbs({ ...place, parent: { path: "/locations/ajman/big", nameEn: "Big", nameAr: "كبيرة" } })).toHaveLength(5);
   });
-  it("opens the booking form with the area written", () => expect(placeBookLink(place)).toBe("/book?emirate=Ajman&area=Test%20Area"));
+  it("opens the booking form with the area written", () => expect(placeBookLink(place)).toBe("/book/ajman/test-area"));
 });
 
 describe("area page structured data", () => {

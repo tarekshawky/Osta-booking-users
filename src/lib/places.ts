@@ -1,6 +1,7 @@
 // The area pages made in the admin's Location Manager (/locations/{emirate}/{area}).
 import { API_BASE } from "@/lib/cms";
 import { readJson } from "./media";
+import { bookPlacePath } from "./bookPlace";
 
 export type PlaceLink = { path: string; nameEn: string; nameAr: string };
 export type PlaceEmirate = { slug: string; nameEn: string; nameAr: string; pageSlug: string | null };
@@ -63,8 +64,8 @@ export const COVERAGE_TEXT = {
   soon: { en: "Coming soon", ar: "قريباً" },
 } as const;
 
-// "Book" from an area page opens the quick form with the area already written.
-export const placeBookLink = (p: { emirate: { nameEn: string }; nameEn: string }) => `/book?emirate=${encodeURIComponent(p.emirate.nameEn)}&area=${encodeURIComponent(p.nameEn)}`;
+// "Book" from an area page opens the quick form with the area already written, at a readable address: /book/sharjah/mleiha.
+export const placeBookLink = (p: { emirate: { nameEn: string }; nameEn: string }) => bookPlacePath(p.emirate.nameEn, p.nameEn);
 
 // Structured data for what is visible on the page. No business address is claimed for the area: it is a service that
 // reaches it. "<" is escaped where this is written into the page.

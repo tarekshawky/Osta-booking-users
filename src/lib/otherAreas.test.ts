@@ -11,7 +11,7 @@ describe("areas without a page", () => {
     const all = withOtherAreas([row("azha", "AZHA")]);
     expect(all[0].path).toBe("/locations/ajman/azha");
     const jarf = all.find((p) => p.nameEn === "Al Jarf")!;
-    expect(jarf.path).toBe("/book?emirate=Ajman&area=Al%20Jarf");
+    expect(jarf.path).toBe("/book/ajman/al-jarf");
     expect(hasAreaPage(jarf)).toBe(false);
     expect(groupByEmirate(all).map((e) => e.slug).sort()).toEqual(["ajman", "al-ain", "sharjah", "umm-al-quwain"]);
   });

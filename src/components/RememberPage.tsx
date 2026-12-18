@@ -9,7 +9,7 @@ import { LAST_PAGE_KEY } from "@/lib/quickBooking";
 export function RememberPage() {
   const pathname = useBarePathname();
   useEffect(() => {
-    if (pathname === "/book") return;
+    if (pathname === "/book" || pathname.startsWith("/book/")) return;
     try {
       window.sessionStorage.setItem(LAST_PAGE_KEY, pathname);
     } catch {

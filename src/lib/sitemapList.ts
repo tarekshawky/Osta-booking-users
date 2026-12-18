@@ -4,6 +4,9 @@ import { isPagePath, localizePath } from "@/lib/localePath";
 // Pages that exist for readers but must not be advertised in the sitemap (the plain-text files for AI tools).
 const LEFT_OUT = new Set(["/llms-txt", "/blogs/llms-txt"]);
 
+// The booking form is listed once, as /book. Its pre-filled versions (/book/sharjah/mleiha, /book?service=…) are the same form, not pages to find.
+const BOOKING_VARIANT = /^\/(?:ar\/)?book(?:\/|\?)/;
+
 // Built-in pages whose public address differs from their name in the admin (About is /about-us, Blog is /blogs).
 export const publicPathOf = (slug: string): string => ({ about: "/about-us", blog: "/blogs" } as Record<string, string>)[slug] ?? `/${slug}`;
 
@@ -11,8 +14,9 @@ export const publicPathOf = (slug: string): string => ({ about: "/about-us", blo
 export function tidySitemap(items: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
   const byUrl = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const item of items) {
-    const path = new URL(item.url).pathname.replace(/\/$/, "") || "/";
-    if (LEFT_OUT.has(path)) continue;
+    const u = new URL(item.url);
+    const path = u.pathname.replace(/\/$/, "") || "/";
+    if (LEFT_OUT.has(path) || BOOKING_VARIANT.test(path + u.search)) continue;
     const have = byUrl.get(item.url);
     if (!have) byUrl.set(item.url, item);
     else if (!have.lastModified && item.lastModified) byUrl.set(item.url, { ...have, lastModified: item.lastModified });
