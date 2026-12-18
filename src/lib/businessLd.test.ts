@@ -26,6 +26,16 @@ describe("opening hours of the head office", () => {
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: "10:00", closes: "23:59" },
     ]);
   });
+  it("splits hours that close after midnight into the evening and the early morning", () => {
+    expect(hoursLd([{ days: [0, 1, 2, 3, 4], opens: "11:00", closes: "01:00" }, { days: [5], opens: "14:00", closes: "03:00" }, { days: [6], opens: "10:00", closes: "01:00" }])).toEqual([
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "11:00", closes: "23:59" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "00:00", closes: "01:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: "14:00", closes: "23:59" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "00:00", closes: "03:00" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "10:00", closes: "23:59" },
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday"], opens: "00:00", closes: "01:00" },
+    ]);
+  });
   it("claims nothing when there are no hours or a row is malformed", () => {
     expect(hoursLd(undefined)).toEqual([]);
     expect(hoursLd([])).toEqual([]);
