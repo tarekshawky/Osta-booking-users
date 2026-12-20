@@ -643,7 +643,7 @@ export function CtaButtonsBlock({ p }: { p: P }) {
           <SmartLink
             key={i}
             href={b.r.href}
-            className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold ${large ? "px-8 py-4 text-base" : "px-6 py-3 text-sm"} ${b.kind === "whatsapp" ? "bg-[#25D366] text-white hover:opacity-90" : i === 0 ? "osta-btn-primary text-white" : "border border-card-border text-text hover:border-accent"}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold ${large ? "px-8 py-4 text-base" : "px-6 py-3 text-sm"} ${b.kind === "whatsapp" ? "bg-[#107e43] text-white hover:opacity-90" : i === 0 ? "osta-btn-primary text-white" : "border border-card-border text-text hover:border-accent"}`}
           >
             {b.icon && <DynamicIcon name={b.icon} size={large ? 20 : 17} aria-hidden />}
             {b.r.text}
@@ -672,7 +672,7 @@ export function ContactBannerBlock({ p }: { p: P }) {
         </div>
         <div className="flex flex-wrap gap-3">
           {buttons.map((b) => (
-            <SmartLink key={b.kind} href={b.r.href} className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold ${b.kind === "whatsapp" ? "bg-[#25D366] text-white" : b.kind === "book" ? "bg-white text-slate-900" : "border border-current"}`}>
+            <SmartLink key={b.kind} href={b.r.href} className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold ${b.kind === "whatsapp" ? "bg-[#107e43] text-white" : b.kind === "book" ? "bg-white text-slate-900" : "border border-current"}`}>
               <DynamicIcon name={BTN_ICON[b.kind]} size={17} aria-hidden />
               {b.r.text}
             </SmartLink>
