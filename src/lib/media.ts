@@ -28,3 +28,9 @@ export function shareImage(url: string | null | undefined, origin: string): stri
   const m = ADMIN_PICTURE.exec(u);
   return m ? `${origin}/media/${m[1]}${m[2] ?? ""}` : u;
 }
+
+// A picture of the admin's library, asked for on this website's own address (/media/<id>, see next.config.ts), so the browser uses the
+// connection it already has instead of opening a second one to the admin. For the picture at the top of a page; anything else is unchanged.
+export function sameSitePicture(url: string, own: string = OWN_MEDIA): string {
+  return url.startsWith(own) ? `/media/${url.slice(own.length)}` : url;
+}

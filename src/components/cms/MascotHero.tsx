@@ -6,6 +6,7 @@ import { ReviewerFaces } from "@/components/cms/ReviewerFaces";
 import { SmartLink, oneOf, useBi } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { useLanguage } from "@/lib/language-context";
+import { sameSitePicture } from "@/lib/media";
 import { useSite } from "@/lib/site-context";
 import type { Bi, Cta, CmsBlock } from "@/lib/cms";
 import type { BlockData } from "@/lib/cms-data";
@@ -19,7 +20,12 @@ type Props = {
 };
 
 // The admin's media library serves several widths; the mascot is the page's one important picture, so it loads first.
-const mascotSources = (url: string) => (/\/api\/media\/[^/?]+$/.test(url) ? { src: `${url}?w=960`, srcSet: `${url}?w=480 480w, ${url}?w=640 640w, ${url}?w=960 960w, ${url}?w=1600 1600w` } : { src: url });
+// It is asked for on this website's own address, which saves the time of connecting to the admin.
+function mascotSources(url: string) {
+  if (!/\/api\/media\/[^/?]+$/.test(url)) return { src: url };
+  const u = sameSitePicture(url);
+  return { src: `${u}?w=960`, srcSet: `${u}?w=480 480w, ${u}?w=640 640w, ${u}?w=960 960w, ${u}?w=1600 1600w` };
+}
 
 // Line drawings on the panel: decoration only, with no words in them.
 function Drawings() {

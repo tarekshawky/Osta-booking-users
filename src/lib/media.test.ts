@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ownMedia, readJson, shareImage } from "./media";
+import { ownMedia, readJson, shareImage, sameSitePicture } from "./media";
 
 const OLD = "https://osta-invoices.vercel.app/api/media/";
 const NEW = "https://osta-invoice.vercel.app/api/media/";
@@ -35,5 +35,14 @@ describe("share pictures", () => {
     expect(shareImage("javascript:alert(1)", SITE)).toBeUndefined();
     expect(shareImage("", SITE)).toBeUndefined();
     expect(shareImage(undefined, SITE)).toBeUndefined();
+  });
+});
+
+describe("sameSitePicture", () => {
+  const own = "https://osta-invoices.com/api/media/";
+  it("asks for the admin's pictures on this website's address and leaves others alone", () => {
+    expect(sameSitePicture(`${own}abc123`, own)).toBe("/media/abc123");
+    expect(sameSitePicture("https://example.com/api/media/abc123", own)).toBe("https://example.com/api/media/abc123");
+    expect(sameSitePicture("/brand/mascot.png", own)).toBe("/brand/mascot.png");
   });
 });
