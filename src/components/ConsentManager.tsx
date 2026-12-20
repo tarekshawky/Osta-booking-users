@@ -7,7 +7,7 @@ import { useBarePathname, useLanguage } from "@/lib/language-context";
 import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, consentNeeds, makeConsent, parseConsent, shouldAskConsent, type Consent } from "@/lib/consent";
 import { configureTracking, track } from "@/lib/analytics";
 
-type W = { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown } };
+type W = { __ostaGtm?: number; dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown } };
 const loaded = new Set<string>();
 
 function inject(src: string) {
@@ -19,9 +19,10 @@ function inject(src: string) {
 
 // The IDs were validated by the admin (exact provider formats), and are URL-encoded here as well.
 function loadGtm(id: string) {
-  if (loaded.has("gtm")) return;
-  loaded.add("gtm");
   const w = window as unknown as W;
+  // Already started by the snippet the server wrote into the page (see src/lib/gtm.ts).
+  if (loaded.has("gtm") || w.__ostaGtm) return;
+  loaded.add("gtm");
   (w.dataLayer = w.dataLayer || []).push({ "gtm.start": Date.now(), event: "gtm.js" });
   inject(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`);
 }

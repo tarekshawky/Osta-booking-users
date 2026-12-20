@@ -19,6 +19,7 @@ import { RememberPage } from "@/components/RememberPage";
 import { BAR_COLOR, THEME_COOKIE, themeFrom } from "@/lib/theme";
 import { encodeEmail } from "@/lib/emailMask";
 import { CONSENT_KEY, consentNeeds, shouldAskConsent } from "@/lib/consent";
+import { gtmSnippet } from "@/lib/gtm";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // (see ConsentManager); one who has not gets the floating WhatsApp button moved above it from the first paint.
   const consentBar = !!site.integrations && shouldAskConsent(consentNeeds(site.integrations), site.integrations.requireConsent ?? true, null);
   const consentScript = `try{document.documentElement.setAttribute(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})?"data-consent-set":"data-consent-bar","")}catch(e){document.documentElement.setAttribute("data-consent-bar","")}`;
+  const gtm = gtmSnippet(site.integrations);
 
   return (
     <html
@@ -79,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg">
+        {gtm && <script dangerouslySetInnerHTML={{ __html: gtm }} />}
         {consentBar && <script dangerouslySetInnerHTML={{ __html: consentScript }} />}
         <SiteProvider site={{ ...site, settings: { ...site.settings, email: "", emailEnc: encodeEmail(site.settings.email) } }}>
           <LanguageProvider initialLang={initialLang}>
