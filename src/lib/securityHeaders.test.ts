@@ -18,9 +18,9 @@ describe("securityHeaders", () => {
     expect(get(securityHeaders(), "Content-Security-Policy")).toMatch(/frame-ancestors 'self'(;|$)/);
     expect(get(securityHeaders({ framedBy: ["https://osta-invoices.vercel.app"] }), "Content-Security-Policy")).toContain("frame-ancestors 'self' https://osta-invoices.vercel.app");
   });
-  it("keeps what the site needs working: inline and https scripts, and 'use my location'", () => {
+  it("keeps what the site needs working: inline and https scripts, Tag Manager's custom variables, and 'use my location'", () => {
     const h = securityHeaders();
-    expect(get(h, "Content-Security-Policy")).toContain("script-src 'self' 'unsafe-inline' https:");
+    expect(get(h, "Content-Security-Policy")).toContain("script-src 'self' 'unsafe-inline' 'unsafe-eval' https:");
     expect(get(h, "Permissions-Policy")).toContain("geolocation=(self)");
     expect(get(h, "Permissions-Policy")).toContain("camera=()");
   });

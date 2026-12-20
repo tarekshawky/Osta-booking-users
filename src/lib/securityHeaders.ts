@@ -14,7 +14,9 @@ export function securityHeaders(opts: { framedBy?: string[] } = {}): Header[] {
     "object-src 'none'", // no plug-ins (Flash, Java applets …)
     "base-uri 'self'", // an injected <base> tag cannot redirect relative links
     `frame-ancestors ${ancestors}`, // clickjacking protection (the modern X-Frame-Options)
-    "script-src 'self' 'unsafe-inline' https:", // Next.js inline scripts + https tracking scripts; never http:, data: or blob:
+    // Next.js inline scripts + https tracking scripts; never http:, data: or blob:. 'unsafe-eval' is for Tag Manager: its "Custom
+    // JavaScript" variables are run with eval, and are silently empty without it.
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
     "frame-src https:", // embedded maps, video and the bot check: https only
   ].join("; ");
   return [
