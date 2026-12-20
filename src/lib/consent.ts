@@ -27,6 +27,12 @@ export function allowed(consent: Consent | null, requireConsent: boolean): Needs
   return { analytics: consent?.analytics === true, marketing: consent?.marketing === true };
 }
 
+// The same permissions in the words of Google's Consent Mode (see src/lib/gtm.ts).
+export function googleSignals(p: Needs) {
+  const g = (x: boolean) => (x ? "granted" : "denied");
+  return { analytics_storage: g(p.analytics), ad_storage: g(p.marketing), ad_user_data: g(p.marketing), ad_personalization: g(p.marketing) };
+}
+
 // What the configured integrations would collect: decides whether the banner can ever be needed.
 export const consentNeeds = (i: { gtmId?: string; ga4Id?: string; metaPixelId?: string } | null | undefined): Needs => ({ analytics: !!(i?.gtmId || i?.ga4Id), marketing: !!i?.metaPixelId });
 

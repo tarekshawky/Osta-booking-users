@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "@/components/LocaleLink";
 import { useSite } from "@/lib/site-context";
 import { useBarePathname, useLanguage } from "@/lib/language-context";
-import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, consentNeeds, makeConsent, parseConsent, shouldAskConsent, type Consent } from "@/lib/consent";
+import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, consentNeeds, googleSignals, makeConsent, parseConsent, shouldAskConsent, type Consent, type Needs } from "@/lib/consent";
 import { configureTracking, track } from "@/lib/analytics";
 
 type W = { __ostaGtm?: number; dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown } };
@@ -15,6 +15,18 @@ function inject(src: string) {
   s.async = true;
   s.src = src;
   document.head.appendChild(s);
+}
+
+// Tells a Tag Manager that the server already started (in Consent Mode) what the visitor now allows.
+function updateGoogleConsent(perm: Needs) {
+  const w = window as unknown as W;
+  if (!w.__ostaGtm || !w.dataLayer) return;
+  // Google reads this command only as a real `arguments` object.
+  const gtag: (...a: unknown[]) => void = function () {
+    // eslint-disable-next-line prefer-rest-params
+    (w.dataLayer as unknown[]).push(arguments);
+  };
+  gtag("consent", "update", googleSignals(perm));
 }
 
 // The IDs were validated by the admin (exact provider formats), and are URL-encoded here as well.
@@ -159,6 +171,7 @@ export function ConsentManager() {
       setConsent(c);
       setOpen(false);
       setCustom(false);
+      updateGoogleConsent({ analytics, marketing });
       // Tells other parts of the page (custom code) that the visitor's choice changed.
       window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
       // Scripts already running can't be unloaded, so withdrawing a permission reloads the page without them.
