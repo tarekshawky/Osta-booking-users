@@ -7,7 +7,7 @@ import { useBarePathname, useLanguage } from "@/lib/language-context";
 import { allowed, CONSENT_CHANGED_EVENT, CONSENT_KEY, consentNeeds, googleSignals, makeConsent, parseConsent, shouldAskConsent, type Consent, type Needs } from "@/lib/consent";
 import { configureTracking, track } from "@/lib/analytics";
 
-type W = { __ostaGtm?: number; dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown } };
+type W = { __ostaGtm?: number; __ostaPixel?: number; dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown } };
 const loaded = new Set<string>();
 
 function inject(src: string) {
@@ -27,6 +27,12 @@ function updateGoogleConsent(perm: Needs) {
     (w.dataLayer as unknown[]).push(arguments);
   };
   gtag("consent", "update", googleSignals(perm));
+}
+
+// Tells the Meta Pixel that the server already started (revoked) what the visitor now allows.
+function updatePixelConsent(perm: Needs) {
+  const w = window as unknown as W;
+  if (w.__ostaPixel && w.fbq && perm.marketing) w.fbq("consent", "grant");
 }
 
 // The IDs were validated by the admin (exact provider formats), and are URL-encoded here as well.
@@ -53,7 +59,8 @@ function loadGa4(id: string) {
   w.gtag("config", id);
 }
 function loadPixel(id: string) {
-  if (loaded.has("pixel")) return;
+  // Already started by the snippet the server wrote into the page (see src/lib/metaPixel.ts).
+  if (loaded.has("pixel") || (window as unknown as W).__ostaPixel) return;
   loaded.add("pixel");
   const w = window as unknown as W;
   const n = function (...args: unknown[]) {
@@ -146,7 +153,7 @@ export function ConsentManager() {
   // Pixel page views for client-side navigation (GA4/GTM handle history changes themselves).
   useEffect(() => {
     const w = window as unknown as W;
-    if (ready && perm.marketing && w.fbq && loaded.has("pixel")) w.fbq("track", "PageView");
+    if (ready && perm.marketing && w.fbq && (loaded.has("pixel") || w.__ostaPixel)) w.fbq("track", "PageView");
     // first load is already counted by loadPixel
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
@@ -172,6 +179,7 @@ export function ConsentManager() {
       setOpen(false);
       setCustom(false);
       updateGoogleConsent({ analytics, marketing });
+      updatePixelConsent({ analytics, marketing });
       // Tells other parts of the page (custom code) that the visitor's choice changed.
       window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
       // Scripts already running can't be unloaded, so withdrawing a permission reloads the page without them.
