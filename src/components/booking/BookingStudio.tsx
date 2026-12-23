@@ -14,7 +14,7 @@ import { API_BASE } from "@/lib/cms";
 import { shrinkPhoto } from "@/lib/shrinkPhoto";
 import { uaeLocal } from "@/lib/pricingRules";
 import type { MaintenanceData, PricingConfig } from "@/lib/api";
-import { AC_TYPES, TILES, estimate, suggestPackage, type AcType, type Choice, type PriceData, type PropertyType, type TileKey } from "@/lib/bookingEstimate";
+import { AC_TYPES, TILES, appointmentProblem, estimate, pickPrices, suggestPackage, type AppointmentType, type AcType, type Choice, type PriceData, type PropertyType, type TileKey } from "@/lib/bookingEstimate";
 import { bookingFaq, fromPrice } from "@/lib/bookingCopy";
 import {
   EMIRATES, LAST_PAGE_KEY, MAX_PHOTOS, PREFILL_KEY, emirateFromPath, formProblems, linkInside, whatsappMessage, whatsappUrl,
@@ -58,8 +58,20 @@ const PROBLEMS: Record<FieldKey, Named> = {
   location: { en: "Share your location, or write your area and address.", ar: "شارك موقعك، أو اكتب المنطقة والعنوان." },
   mapUrl: { en: "Paste a Google Maps link, or clear this box.", ar: "الصق رابط خرائط جوجل، أو امسح الخانة." },
   emirate: { en: "Choose your emirate.", ar: "اختر الإمارة." },
+  when: { en: "Check the appointment date and time.", ar: "راجع تاريخ ووقت الموعد." },
   fullName: { en: "Write your name.", ar: "اكتب اسمك." },
   phone: { en: "Write a mobile number we can reach, for example 050 123 4567.", ar: "اكتب رقم هاتف يمكننا الوصول إليه، مثلاً 050 123 4567." },
+};
+
+const TYPE_NAMES: Record<AppointmentType, Named> = {
+  STANDARD: { en: "Standard", ar: "عادي" },
+  PRIORITY: { en: "Same-day", ar: "نفس اليوم" },
+  EMERGENCY: { en: "Emergency", ar: "طوارئ" },
+};
+const FEE_NAMES: Record<AppointmentType, Named> = {
+  STANDARD: { en: "Standard booking fee", ar: "رسوم الحجز العادي" },
+  PRIORITY: { en: "Same-day booking fee", ar: "رسوم الحجز في نفس اليوم" },
+  EMERGENCY: { en: "Emergency booking fee", ar: "رسوم حجز الطوارئ" },
 };
 
 const pointOf = (url: string) => /[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(url);
@@ -75,16 +87,18 @@ function readSession(key: string): string {
   }
 }
 
-export function BookingStudio({ data, packages, visitFee, preset, place }: Props) {
+export function BookingStudio({ data: priceList, packages, visitFee, preset, place }: Props) {
   const { lang } = useLanguage();
   const { settings } = useSite();
   const t = (en: string, ar: string) => (lang === "ar" ? ar : en);
   const n = (v: number) => Math.round(v).toLocaleString("en-US");
   const money = (fils: number) => (lang === "ar" ? `${n(fils / 100)} درهم` : `AED ${n(fils / 100)}`);
+  // Read again from the admin if the server says a price changed while the page was open.
+  const [data, setData] = useState(priceList);
 
   const [choice, setChoice] = useState<Choice>(() => ({
     emirate: place.emirate, property: "villa", tiles: preset.tiles, acType: preset.acType, units: 2, rooms: 2, bedrooms: 3, majlis: 1, living: 1,
-    maid: false, emergency: false, when: "", extra: preset.extraSlug ? { slug: preset.extraSlug } : null,
+    maid: false, emergency: false, date: "", time: "", extra: preset.extraSlug ? { slug: preset.extraSlug } : null,
   }));
   const [typed, setTyped] = useState({ fullName: "", phone: "", area: place.area, unit: "", address: "", mapUrl: "", notes: "", company: "", trn: "", job: "" });
   const [handedName, setHandedName] = useState("");
@@ -96,7 +110,7 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
   const [reading, setReading] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState("");
-  const [sent, setSent] = useState<{ number: string; url: string } | null>(null);
+  const [sent, setSent] = useState<{ number: string; url: string; type: AppointmentType; feeFils: number; totalFils: number } | null>(null);
   const [image, setImage] = useState("");
   const started = useRef(0);
   const key = useRef("");
@@ -133,7 +147,7 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
     if (patch.tiles?.length) measureEvent("service_selected");
     if (patch.emirate) measureEvent("location_selected");
     setChoice((c) => ({ ...c, ...patch }));
-    clear(...(patch.tiles ? ["service" as const] : []), ...(patch.emirate !== undefined ? ["emirate" as const] : []));
+    clear(...(patch.tiles ? ["service" as const] : []), ...(patch.emirate !== undefined ? ["emirate" as const] : []), ...("date" in patch || "time" in patch || "emergency" in patch ? ["when" as const] : []));
   };
   const type = (patch: Partial<typeof typed>) => {
     if (patch.area || patch.mapUrl || patch.address) measureEvent("location_selected");
@@ -142,7 +156,12 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
     clear(...(Object.keys(patch) as FieldKey[]), ...("area" in patch || "address" in patch || "mapUrl" in patch ? ["location" as const] : []));
   };
 
-  const est = estimate(data, choice, uaeLocal(new Date()));
+  const now = uaeLocal(new Date());
+  const today = now.slice(0, 10);
+  const est = estimate(data, choice, now);
+  const typeFee = (code: AppointmentType) => data?.types.find((x) => x.code === code)?.defaultFeeFils ?? 0;
+  const wrongWhen = appointmentProblem(choice, now);
+  const whenText = wrongWhen === "past" ? t("This time has passed. Choose a later one.", "هذا الموعد قد مضى. اختر موعداً لاحقاً.") : wrongWhen === "time_needed" ? t("Choose the time: an emergency visit after hours costs more.", "اختر الساعة: زيارة الطوارئ خارج ساعات العمل أعلى سعراً.") : "";
   const tiles = TILES.filter((x) => choice.tiles.includes(x.key));
   const company = choice.property === "company";
   const extraName = preset.extraName ?? (handedName ? { en: handedName, ar: handedName } : null);
@@ -160,8 +179,9 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
     const rows = [
       `${t("Property", "العقار")}: ${property[lang]}`,
       ...est.lines.map((l) => `${l.name[lang]} × ${l.quantity}: ${lineText(l)}`),
-      choice.emergency ? t("Emergency visit", "زيارة طارئة") : "",
-      choice.when ? `${t("Preferred time", "الموعد المطلوب")}: ${choice.when.replace("T", " ")}` : "",
+      `${t("Appointment", "نوع الموعد")}: ${TYPE_NAMES[est.type][lang]} · ${FEE_NAMES[est.type][lang]}: ${money(est.bookingFeeFils)}`,
+      choice.date ? `${t("Preferred time", "الموعد المطلوب")}: ${[choice.date, choice.time].filter(Boolean).join(" ")}` : "",
+      est.surchargeFils ? `${t("Timing surcharge", "رسوم الموعد")} (${est.surchargePercent}%): ${money(est.surchargeFils)}` : "",
       company && typed.company ? `${t("Company", "الشركة")}: ${typed.company}` : "",
       company && typed.trn ? `TRN: ${typed.trn}` : "",
       company && typed.job ? `${t("Job title", "المسمى الوظيفي")}: ${typed.job}` : "",
@@ -212,7 +232,7 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
     event.preventDefault();
     if (sending || reading) return;
     const body = form();
-    const found = formProblems(body);
+    const found: FieldKey[] = [...formProblems(body), ...(appointmentProblem(choice, uaeLocal(new Date())) ? ["when" as const] : [])];
     setProblems(found);
     if (found.length) {
       document.getElementById(`qb-${found[0]}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -226,17 +246,26 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
       const response = await fetch(`${API_BASE}/quick-bookings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...withNote, language: lang, sourcePath: lastPage.current || "/book", idempotencyKey: key.current, photos, website: trap.current?.value ?? "", elapsedMs: msSince(started.current) }),
+        body: JSON.stringify({ ...withNote, appointment: { emergency: choice.emergency, date: choice.date, time: choice.time }, lines: est.lines.map((l) => ({ slug: l.slug, quantity: l.quantity, name: l.name.en })), expectedTotalFils: est.totalFils, language: lang, sourcePath: lastPage.current || "/book", idempotencyKey: key.current, photos, website: trap.current?.value ?? "", elapsedMs: msSince(started.current) }),
         signal: AbortSignal.timeout(30_000),
       });
-      const reply = (await response.json().catch(() => null)) as { data?: { number?: string; photosUrl?: string }; error?: { fields?: Record<string, string> } } | null;
+      const reply = (await response.json().catch(() => null)) as { data?: { number?: string; photosUrl?: string; quote?: { type: AppointmentType; bookingFeeFils: number; totalFils: number } }; error?: { code?: string; fields?: Record<string, string> } } | null;
       if (response.ok && reply?.data) {
         const number = reply.data.number ?? "";
         const url = whatsappUrl(settings.whatsapp, whatsappMessage(lang, withNote, { reference: number, photos: photos.length, photosUrl: reply.data.photosUrl }));
-        setSent({ number, url });
+        const saved = reply.data.quote;
+        setSent({ number, url, type: saved?.type ?? est.type, feeFils: saved?.bookingFeeFils ?? est.bookingFeeFils, totalFils: saved?.totalFils ?? est.totalFils });
         for (const done of ["service_selected", "location_selected", "details_filled"]) measureEvent(done);
         track("booking_submitted");
         window.location.assign(url);
+        return;
+      }
+      // A price changed in the admin since the page was opened: show the new one before anything is sent.
+      if (response.status === 409 && reply?.error?.code === "price_changed") {
+        const fresh = (await (await fetch(`${API_BASE}/pricing/config`, { cache: "no-store", signal: AbortSignal.timeout(30_000) })).json()) as { data: PricingConfig };
+        setData(pickPrices(fresh.data, preset.extraSlug ? [preset.extraSlug] : []));
+        setImage("");
+        setFailed("price");
         return;
       }
       if (response.status === 422 && reply?.error?.fields) {
@@ -262,6 +291,7 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
     rows.push(["—", "", false]);
     if (est.discountFils) rows.push([t("Discounts", "الخصومات"), money(est.discountFils), false]);
     if (est.surchargeFils) rows.push([t("Timing surcharge", "رسوم الموعد"), money(est.surchargeFils), false]);
+    rows.push([FEE_NAMES[est.type][lang], money(est.bookingFeeFils), false]);
     rows.push([t("Total", "الإجمالي"), hasTotal ? money(est.totalFils) : t("After inspection", "بعد المعاينة"), true]);
     rows.push([t("Estimate only. Spare parts and materials are extra.", "سعر تقديري. قطع الغيار والمواد غير مشمولة."), "", false], [settings.phone || "+971 56 867 6036", "", false]);
     canvas.width = width;
@@ -327,6 +357,7 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
               <CheckCircle2 size={44} className={s.good} aria-hidden />
               <h1 className={s.h2}>{t("One step left", "بقيت خطوة واحدة")}</h1>
               {sent.number && <p>{t("Your booking reference", "رقم طلبك")}: <strong dir="ltr">{sent.number}</strong></p>}
+              <p>{TYPE_NAMES[sent.type][lang]} · {FEE_NAMES[sent.type][lang]}: {money(sent.feeFils)}{sent.totalFils > 0 && <> · {t("Estimate", "السعر التقديري")}: <strong>{money(sent.totalFils)}</strong></>}</p>
               <p className={s.muted}>{t("WhatsApp opens with your message ready. Press Send there to confirm your request.", "سيفتح واتساب ورسالتك جاهزة. اضغط إرسال هناك لتأكيد طلبك.")}</p>
               <a href={sent.url} className={`${s.go} ${s.whatsapp}`}><MessageCircle size={18} aria-hidden /> {t("Open WhatsApp", "افتح واتساب")}</a>
               <button type="button" className={s.pick} onClick={() => { key.current = newKey(); started.current = Date.now(); setSent(null); setPhotos([]); setImage(""); }}>{t("Book another service", "احجز خدمة أخرى")}</button>
@@ -443,18 +474,33 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
                 <section className={s.card}>
                   <h2>{t("5. Appointment", "٥. الموعد")}</h2>
                   <div className={s.row}>
-                    <button type="button" className={s.pick} aria-pressed={!choice.emergency} onClick={() => choose({ emergency: false })}>{t("Standard", "عادي")}</button>
-                    <button type="button" className={s.pick} aria-pressed={choice.emergency} onClick={() => choose({ emergency: true })}>{t("Emergency", "طوارئ")}</button>
+                    {(["STANDARD", "PRIORITY", "EMERGENCY"] as const).filter((code) => code === "STANDARD" || data?.types.some((x) => x.code === code)).map((code) => (
+                      <button key={code} type="button" className={s.pick} aria-pressed={est.type === code}
+                        onClick={() => choose(
+                          code === "EMERGENCY" ? { emergency: true }
+                            : code === "PRIORITY" ? { emergency: false, date: today, time: choice.date === today ? choice.time : "" }
+                              : { emergency: false, ...(choice.date === today ? { date: "", time: "" } : {}) },
+                        )}>
+                        {TYPE_NAMES[code][lang]}{typeFee(code) > 0 && <> · {t(`+${money(typeFee(code))}`, `رسوم ${money(typeFee(code))}`)}</>}
+                      </button>
+                    ))}
                   </div>
-                  {choice.emergency && data?.rules && (
-                    <p className={s.muted}>{t(`Emergency visits outside ${data.rules.normalStart}–${data.rules.normalEnd} add ${data.rules.offHoursPercent}%.`, `زيارة الطوارئ خارج الساعات ${data.rules.normalStart}–${data.rules.normalEnd} تضيف ${data.rules.offHoursPercent}%.`)}</p>
-                  )}
-                  <div className={s.row}>
+                  <p className={s.muted}>
+                    {est.type === "STANDARD" && t("A regular appointment, with no booking fee. A visit today is a same-day booking.", "موعد عادي من غير رسوم حجز. الزيارة في نفس اليوم تُحسب حجز نفس اليوم.")}
+                    {est.type === "PRIORITY" && t("A visit today.", "زيارة اليوم.")}
+                    {est.type === "EMERGENCY" && data?.rules && t(`Urgent visit. Outside ${data.rules.normalStart}–${data.rules.normalEnd} the service price also goes up by ${data.rules.offHoursPercent}%.${choice.date ? "" : " With no date chosen, it is priced as a visit now."}`, `زيارة عاجلة. خارج الساعات ${data.rules.normalStart}–${data.rules.normalEnd} يزيد سعر الخدمة أيضاً ${data.rules.offHoursPercent}%.${choice.date ? "" : " من غير تاريخ، يُحسب السعر على أن الزيارة الآن."}`)}
+                  </p>
+                  <div id="qb-when" className={s.row}>
                     <label className={s.label}>
-                      {t("Date and time (optional)", "التاريخ والوقت (اختياري)")}
-                      <input type="datetime-local" value={choice.when} onChange={(e) => choose({ when: e.target.value })} />
+                      {t("Date (optional)", "التاريخ (اختياري)")}
+                      <input type="date" min={today} value={choice.date} onChange={(e) => choose({ date: e.target.value, ...(e.target.value ? {} : { time: "" }) })} />
+                    </label>
+                    <label className={s.label}>
+                      {t("Time (optional)", "الوقت (اختياري)")}
+                      <input type="time" value={choice.time} disabled={!choice.date} onChange={(e) => choose({ time: e.target.value })} />
                     </label>
                   </div>
+                  {whenText ? <p role="alert" className={s.error}>{whenText}</p> : problem("when")}
                   <label className={s.label}>
                     {t("Notes / what is the problem? (optional)", "ملاحظات / ما المشكلة؟ (اختياري)")}
                     <textarea rows={3} maxLength={800} value={typed.notes} onChange={(e) => type({ notes: e.target.value })} />
@@ -494,15 +540,16 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
                       <div className={s.split}><span>{t("Net", "الصافي")}</span><b>{lineText(l)}</b></div>
                     </div>
                   ))}
-                  {hasTotal && (
-                    <div className={s.rule}>
-                      {est.discountFils > 0 && <div className={`${s.split} ${s.good}`}><span>{t("Total discounts", "إجمالي الخصومات")}</span><span>{money(est.discountFils)}</span></div>}
-                      {est.topUpFils > 0 && <div className={s.split}><span>{t("Minimum order top-up", "استكمال الحد الأدنى للطلب")}</span><span>{money(est.topUpFils)}</span></div>}
-                      {est.surchargeFils > 0 && <div className={s.split}><span>{t("Timing surcharge", "رسوم الموعد")} ({est.surchargePercent}%)</span><span>{money(est.surchargeFils)}</span></div>}
-                      {est.vatFils > 0 && <div className={s.split}><span>{t("VAT", "الضريبة")}</span><span>{money(est.vatFils)}</span></div>}
-                    </div>
-                  )}
+                  <div className={s.rule}>
+                    {est.netFils > 0 && <div className={s.split}><span>{t("Selected services", "الخدمات المختارة")}</span><span>{money(est.netFils)}</span></div>}
+                    {est.discountFils > 0 && <div className={`${s.split} ${s.good}`}><span>{t("Total discounts", "إجمالي الخصومات")}</span><span>{money(est.discountFils)}</span></div>}
+                    {est.topUpFils > 0 && <div className={s.split}><span>{t("Minimum order top-up", "استكمال الحد الأدنى للطلب")}</span><span>{money(est.topUpFils)}</span></div>}
+                    {est.surchargeFils > 0 && <div className={s.split}><span>{t("Timing surcharge", "رسوم الموعد")} ({est.surchargePercent}%)</span><span>{money(est.surchargeFils)}</span></div>}
+                    <div className={s.split}><span>{FEE_NAMES[est.type][lang]}</span><b>{money(est.bookingFeeFils)}</b></div>
+                    {est.vatFils > 0 && <div className={s.split}><span>{t("VAT", "الضريبة")}</span><span>{money(est.vatFils)}</span></div>}
+                  </div>
                   <div className={s.total} role="status">{hasTotal ? money(est.totalFils) : "—"}</div>
+                  {hasTotal && est.unpriced > 0 && <p className={s.muted}>{t("Plus the items priced after inspection.", "بالإضافة إلى البنود التي تُسعَّر بعد المعاينة.")}</p>}
                   <div className={s.muted}>{t("Estimate only. Spare parts, refrigerant and extra materials are not included.", "سعر تقديري، غير شامل قطع الغيار والفريون والمواد الإضافية.")}</div>
                   {visitFee && (
                     <details className={s.muted}>
@@ -522,6 +569,12 @@ export function BookingStudio({ data, packages, visitFee, preset, place }: Props
                   {failed && (
                     <div role="alert" className={s.error}>
                       {failed === "check" && t("Please check the marked fields.", "راجع الخانات المحددة.")}
+                      {failed === "price" && (
+                        <>
+                          <p>{t("The price was updated while you were here. Check the new total, then send again.", "السعر تغيّر أثناء وجودك. راجع الإجمالي الجديد ثم أرسل مرة أخرى.")}</p>
+                          <a href={directUrl()} className={`${s.go} ${s.whatsapp}`}>{t("Send on WhatsApp", "أرسل على واتساب")}</a>
+                        </>
+                      )}
                       {failed === "large" && t("The photos are too large. Remove one and try again.", "الصور كبيرة. احذف واحدة وحاول مرة أخرى.")}
                       {failed === "save" && (
                         <>

@@ -21,6 +21,7 @@ const PROBLEMS: Record<FieldKey, { en: string; ar: string }> = {
   service: { en: "Choose a service.", ar: "اختر الخدمة." },
   location: { en: "Share your location, or write your area or address.", ar: "شارك موقعك، أو اكتب المنطقة أو العنوان." },
   mapUrl: { en: "Paste a Google Maps link, or clear this box.", ar: "الصق رابط خرائط جوجل، أو امسح الخانة." },
+  when: { en: "Check the appointment date and time.", ar: "راجع تاريخ ووقت الموعد." },
   emirate: { en: "Choose your emirate.", ar: "اختر الإمارة." },
   fullName: { en: "Write your full name.", ar: "اكتب اسمك الكامل." },
   phone: { en: "Write a mobile number we can reach, for example 050 123 4567.", ar: "اكتب رقم موبايل نقدر نوصلك عليه، مثلاً 050 123 4567." },

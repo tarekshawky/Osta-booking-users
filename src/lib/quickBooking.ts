@@ -87,7 +87,7 @@ export const linkInside = (pasted: string) => /https:\/\/\S+/.exec(pasted)?.[0] 
 export type BookingForm = {
   service: string; fullName: string; phone: string; emirate: string; area: string; unit: string; address: string; mapUrl: string; details: string;
 };
-export type FieldKey = "service" | "fullName" | "phone" | "emirate" | "location" | "mapUrl";
+export type FieldKey = "service" | "fullName" | "phone" | "emirate" | "location" | "mapUrl" | "when";
 
 export function formProblems(f: BookingForm): FieldKey[] {
   const out: FieldKey[] = [];
