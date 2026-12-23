@@ -3,7 +3,8 @@ import { permanentRedirect } from "next/navigation";
 import { localeAlternates } from "@/lib/localeMeta";
 import { EMIRATES } from "@/lib/quickBooking";
 import { cleanBookPath } from "@/lib/bookPlace";
-import { langHref } from "@/lib/serverLang";
+import { langHref, serverLang } from "@/lib/serverLang";
+import { BOOKING_META } from "@/lib/bookingCopy";
 import { BookView, knownAreaNames, type BookQuery } from "./BookView";
 
 type Props = { searchParams: Promise<BookQuery> };
@@ -12,10 +13,8 @@ type Props = { searchParams: Promise<BookQuery> };
 const filled = (q: BookQuery) => [q.service, q.services, q.emirate, q.area].some((v) => typeof v === "string" && v !== "");
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const base = {
-    title: "Book a service",
-    description: "Book AC repair, cleaning, electrical, plumbing and home maintenance without an account. Send your request on WhatsApp in under a minute.",
-  };
+  const meta = BOOKING_META[await serverLang()];
+  const base = { title: { absolute: meta.title }, description: meta.description };
   // /book is the one booking page to be found. The same form with something pre-filled (?service=, ?emirate=&area=) is not a page of its own:
   // kept out of search results, and with no canonical, so a noindex is never paired with a canonical pointing somewhere else.
   if (filled(await searchParams)) return { ...base, robots: { index: false, follow: true } };
