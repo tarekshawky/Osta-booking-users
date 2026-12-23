@@ -29,7 +29,7 @@ export function problemText(copy: Copy, problems: Problem[], id: string): string
   return p ? (copy.p as Record<string, string>)[p.kind] : undefined;
 }
 
-export function CompanySection({ company, onChange, catalog, lang, copy, problems }: { company: FormCompany; onChange: (c: FormCompany) => void; catalog: Catalog; lang: Lang; copy: Copy; problems: Problem[] }) {
+export function CompanySection({ company, onChange, catalog, lang, copy, problems, home = false }: { home?: boolean; company: FormCompany; onChange: (c: FormCompany) => void; catalog: Catalog; lang: Lang; copy: Copy; problems: Problem[] }) {
   const set = (k: keyof FormCompany) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => onChange({ ...company, [k]: e.target.value });
   const f = (k: keyof FormCompany, label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}, ltr = false) => {
     const id = `company-${k}`;
@@ -41,6 +41,20 @@ export function CompanySection({ company, onChange, catalog, lang, copy, problem
     );
   };
   const typeErr = problemText(copy, problems, "company-companyType");
+  const mobile = (
+    <Field id="company-mobile" label={copy.mobile} error={problemText(copy, problems, "company-mobile")}>
+      <PhoneInput id="company-mobile" value={company.mobile} onChange={(v) => onChange({ ...company, mobile: v })} placeholder="50 123 4567" invalid={!!problemText(copy, problems, "company-mobile")} />
+    </Field>
+  );
+  if (home) {
+    return (
+      <div className={s.grid}>
+        {f("legalName", copy.legalName, { autoComplete: "name", maxLength: 120 })}
+        {f("email", copy.email, { type: "email", autoComplete: "email", inputMode: "email", maxLength: 160 }, true)}
+        {mobile}
+      </div>
+    );
+  }
   return (
     <div className={s.grid}>
       {f("legalName", copy.legalName, { autoComplete: "organization", maxLength: 160 })}
@@ -53,9 +67,7 @@ export function CompanySection({ company, onChange, catalog, lang, copy, problem
       {f("contactName", copy.contactName, { autoComplete: "name", maxLength: 120 })}
       {f("jobTitle", copy.jobTitle, { autoComplete: "organization-title", maxLength: 100 })}
       {f("email", copy.email, { type: "email", autoComplete: "email", inputMode: "email", maxLength: 160 }, true)}
-      <Field id="company-mobile" label={copy.mobile} error={problemText(copy, problems, "company-mobile")}>
-        <PhoneInput id="company-mobile" value={company.mobile} onChange={(v) => onChange({ ...company, mobile: v })} placeholder="50 123 4567" invalid={!!problemText(copy, problems, "company-mobile")} />
-      </Field>
+      {mobile}
       {f("website", copy.website, { type: "url", autoComplete: "url", maxLength: 200, placeholder: "https://" }, true)}
       {f("trn", copy.trn, { inputMode: "numeric", maxLength: 15 }, true)}
     </div>

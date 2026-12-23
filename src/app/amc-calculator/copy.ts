@@ -108,3 +108,22 @@ const ar: Copy = {
 
 export const COPY: Record<Lang, Copy> = { en, ar };
 export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+
+// The same calculator for a house or flat: "property" instead of branch and company.
+export function homeCopy(lang: Lang): Copy {
+  const base = COPY[lang];
+  if (lang === "ar") {
+    return {
+      ...base, stepCompany: "بياناتك", stepBranches: "العقار والخدمات", legalName: "الاسم", email: "البريد الإلكتروني", branch: "العقار", branchName: "نوع العقار",
+      addBranch: "إضافة عقار آخر", removeBranch: "حذف العقار", duplicateBranch: "نسخ هذا العقار", branchNotes: "ملاحظات عن هذا العقار (اختياري)",
+      photosOn: "مرفقة بهذا العقار", maxBranches: "يمكنك إضافة حتى 50 عقاراً هنا. للمزيد تواصل معنا.", branchTotal: "إجمالي العقار", needBranch: "أكمل بيانات عقار واحد على الأقل لتنزيل التقدير.",
+      p: { ...base.p, legalName: "أدخل اسمك.", branchName: "اختر نوع العقار.", address: "أدخل عنوان العقار." },
+    };
+  }
+  return {
+    ...base, stepCompany: "Your details", stepBranches: "Property and services", legalName: "Your name", email: "E-mail", branch: "Property", branchName: "Property type",
+    addBranch: "Add another property", removeBranch: "Remove property", duplicateBranch: "Copy this property", branchNotes: "Notes for this property (optional)",
+    photosOn: "Attached to this property", maxBranches: "You can add up to 50 properties here. For more, contact us.", branchTotal: "Property total", needBranch: "Complete at least one property to download the estimate.",
+    p: { ...base.p, legalName: "Enter your name.", branchName: "Choose the property type.", address: "Enter the property address." },
+  };
+}

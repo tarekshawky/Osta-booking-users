@@ -8,10 +8,10 @@ import { useLanguage } from "@/lib/language-context";
 import { ERP_ORIGIN } from "@/lib/api";
 import { amcApi, AmcApiError, type Estimate } from "@/lib/amcApi";
 import {
-  allProblems, buildSelections, companyBody, companyProblems, formatAed, formatWholeAed, fromPayload, initialForm, MAX_BRANCHES, newBranch, newIdempotencyKey, newKey,
-  parseResume, submitBranches, toPayload, EMAIL_RE, type Catalog, type CatalogService, type FormBranch, type FormState, type Problem,
+  allProblems, asHome, buildSelections, companyBody, companyProblems, formatAed, formatWholeAed, fromPayload, initialForm, MAX_BRANCHES, newBranch, newIdempotencyKey, newKey,
+  parseResume, submitBranches, toPayload, withServices, EMAIL_RE, type Catalog, type CatalogService, type FormBranch, type FormState, type Problem,
 } from "@/lib/amcCalc";
-import { COPY, fill } from "./copy";
+import { COPY, fill, homeCopy } from "./copy";
 import { CompanySection } from "./CompanySection";
 import { BranchCard, type PhotoItem } from "./BranchSection";
 import { EstimatePanel } from "./EstimatePanel";
@@ -19,17 +19,20 @@ import { IncludedModal } from "./IncludedModal";
 import { EmailVerify, apiMessage } from "./EmailVerify";
 import s from "./calculator.module.css";
 
-const STORE = "osta_amc_draft";
 const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
 type Draft = { code: string; secret: string };
 type Done = { ref: string; pdfUrl: string; email: string };
 
-export function AmcCalculator() {
+// The calculator itself, without the page around it: /amc-calculator shows it under its own heading, and each contract page embeds it with
+// that contract's services already ticked. "home" is the short form for a house or flat.
+export function AmcCalculatorBody({ preselect = [], home = false }: { preselect?: string[]; home?: boolean }) {
   const { lang } = useLanguage();
-  const copy = COPY[lang];
+  const copy = home ? homeCopy(lang) : COPY[lang];
+  const STORE = home ? "osta_amc_draft_home" : "osta_amc_draft";
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [form, setForm] = useState<FormState>(initialForm);
+  const [typed, setForm] = useState<FormState>(initialForm);
+  const form = useMemo(() => (home ? asHome(typed) : typed), [typed, home]);
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   const [estBusy, setEstBusy] = useState(false);
   const [estFailed, setEstFailed] = useState(false);
@@ -51,6 +54,7 @@ export function AmcCalculator() {
   const [notice, setNotice] = useState("");
   const idemKey = useRef(newIdempotencyKey());
   const lastSaved = useRef("");
+  const topRef = useRef<HTMLDivElement>(null);
 
   // ---- catalog, then a saved form from the e-mailed link or from this device ----
   const loadCatalog = useCallback(async () => {
@@ -58,6 +62,7 @@ export function AmcCalculator() {
     try {
       const c = await amcApi.catalog();
       setCatalog(c);
+      if (preselect.length) setForm((f) => (f.branches[0].lines.length ? f : { ...f, branches: [withServices(f.branches[0], c, preselect), ...f.branches.slice(1)] }));
       const url = new URL(window.location.href);
       const resume = parseResume(url.searchParams.get("resume"));
       let saved: Draft | null = null;
@@ -233,7 +238,7 @@ export function AmcCalculator() {
       });
       window.localStorage.removeItem(STORE);
       setDone({ ref: r.ref, pdfUrl: r.pdfUrl, email: form.company.email.trim() });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      topRef.current?.scrollIntoView({ behavior: "smooth" });
     } catch (e) {
       if (e instanceof AmcApiError && e.code === "not_verified") setToken(null);
       setSubmitErr(e instanceof AmcApiError && e.status === 400 ? copy.fixThese : apiMessage(copy, e));
@@ -241,24 +246,13 @@ export function AmcCalculator() {
     setSubmitting(false);
   };
 
-  const reset = () => { setForm(initialForm()); setEstimate(null); setPhotos([]); setDraft(null); setToken(null); setConsent(false); setAttempted(false); setDone(null); idemKey.current = newIdempotencyKey(); lastSaved.current = ""; };
-  const dir = copy.dir as "ltr" | "rtl";
+  const reset = () => { const blank = initialForm(); setForm(catalog ? { ...blank, branches: [withServices(blank.branches[0], catalog, preselect)] } : blank); setEstimate(null); setPhotos([]); setDraft(null); setToken(null); setConsent(false); setAttempted(false); setDone(null); idemKey.current = newIdempotencyKey(); lastSaved.current = ""; };
   const range = estimate?.displayMode === "range" && estimate.range;
   const consentErr = attempted && !consent;
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <MarketingNav />
-      <main className={s.page} dir={dir}>
-        <header className={s.hero}>
-          <div className={s.heroInner}>
-            <h1>{copy.heroTitle}</h1>
-            <p>{copy.heroText}</p>
-            <ul className={s.points}>{copy.heroPoints.map((t) => <li key={t}>{t}</li>)}</ul>
-          </div>
-        </header>
-
-        <div className={s.shell}>
+    <>
+        <div className={s.shell} ref={topRef}>
           <div>
             {loadError && <div className={s.card}><p className={s.alert}>{copy.loadFailed}</p><button type="button" className={`${s.btn} ${s.navy}`} onClick={() => void loadCatalog()}>{copy.retry}</button></div>}
             {!catalog && !loadError && <div className={s.skeleton} role="status" aria-label={copy.loading} />}
@@ -292,20 +286,20 @@ export function AmcCalculator() {
 
                 <section className={s.card}>
                   <h2 className={s.step}><span className={s.stepNo}>1</span>{copy.stepCompany}</h2>
-                  <CompanySection company={form.company} onChange={(company) => setForm((f) => ({ ...f, company }))} catalog={catalog} lang={lang} copy={copy} problems={problems} />
+                  <CompanySection home={home} company={form.company} onChange={(company) => setForm((f) => ({ ...f, company }))} catalog={catalog} lang={lang} copy={copy} problems={problems} />
                 </section>
 
                 <section className={s.card}>
                   <h2 className={s.step}><span className={s.stepNo}>2</span>{copy.stepBranches}</h2>
                   {form.branches.map((b, i) => (
-                    <BranchCard key={b.key} branch={b} index={i} count={form.branches.length} catalog={catalog} lang={lang} copy={copy} problems={problems}
+                    <BranchCard key={b.key} home={home} branch={b} index={i} count={form.branches.length} catalog={catalog} lang={lang} copy={copy} problems={problems}
                       photos={photos.filter((p) => p.ref === b.key)} uploading={uploading === b.key} photoError={photoErr[b.key] ?? ""}
                       onChange={(nb) => setBranch(i, nb)} onRemove={() => removeBranch(i)}
                       onDuplicate={() => form.branches.length < MAX_BRANCHES && setForm((f) => ({ ...f, branches: [...f.branches.slice(0, i + 1), { ...b, key: newKey(), name: b.name ? `${b.name} (2)` : "" }, ...f.branches.slice(i + 1)] }))}
                       onShowIncluded={setModal} onAddPhotos={(files) => void addPhotos(b, files)} onRemovePhoto={(id) => void removePhoto(id)} />
                   ))}
                   {form.branches.length < MAX_BRANCHES
-                    ? <button type="button" className={`${s.btn} ${s.ghost}`} style={{ marginTop: 16 }} onClick={() => setForm((f) => ({ ...f, branches: [...f.branches, newBranch()] }))}>+ {copy.addBranch}</button>
+                    ? <button type="button" className={`${s.btn} ${s.ghost}`} style={{ marginTop: 16 }} onClick={() => setForm((f) => ({ ...f, branches: [...f.branches, withServices(newBranch(), catalog, preselect)] }))}>+ {copy.addBranch}</button>
                     : <p className={s.hint}>{copy.maxBranches}</p>}
                 </section>
 
@@ -328,10 +322,13 @@ export function AmcCalculator() {
                   </div>
                   {!selections.length && <p className={s.hint}>{copy.needBranch}</p>}
 
+                  {/* The e-mailed link opens the company calculator, so a home form is only kept on this device. */}
+                  {!home && <>
                   <h3 className={s.sub} style={{ marginTop: 26 }}>{copy.saveLater}</h3>
                   <p className={s.hint} style={{ marginBlock: "0 8px" }}>{fill(copy.saveText, { d: catalog.settings.draftExpiryDays })}</p>
                   <button type="button" className={`${s.btn} ${s.navy}`} disabled={saveBusy} onClick={() => void saveLater()}>{saveBusy ? copy.saving : copy.saveSend}</button>
                   {saveMsg && <p className={s.hint} role="status">{saveMsg}</p>}
+                  </>}
                 </section>
               </>
             )}
@@ -351,6 +348,25 @@ export function AmcCalculator() {
           </div>
         )}
         {modal && <IncludedModal service={modal} lang={lang} copy={copy} onClose={() => setModal(null)} />}
+    </>
+  );
+}
+
+export function AmcCalculator() {
+  const { lang } = useLanguage();
+  const copy = COPY[lang];
+  return (
+    <div className="flex min-h-screen flex-col">
+      <MarketingNav />
+      <main className={s.page} dir={copy.dir as "ltr" | "rtl"}>
+        <header className={s.hero}>
+          <div className={s.heroInner}>
+            <h1>{copy.heroTitle}</h1>
+            <p>{copy.heroText}</p>
+            <ul className={s.points}>{copy.heroPoints.map((t) => <li key={t}>{t}</li>)}</ul>
+          </div>
+        </header>
+        <AmcCalculatorBody />
       </main>
       <MarketingFooter />
     </div>

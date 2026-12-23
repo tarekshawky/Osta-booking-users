@@ -11,7 +11,7 @@
 .points li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
 .points li::before { content: ""; inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--orange); flex: none; }
 
-.shell { max-inline-size: 1120px; margin: -44px auto 0; padding: 0 16px 90px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.shell { scroll-margin-block-start: 90px; max-inline-size: 1120px; margin: -44px auto 0; padding: 0 16px 90px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
 @media (max-width: 960px) { .shell { grid-template-columns: minmax(0, 1fr); } }
 
 .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 1px 2px rgba(11, 31, 75, 0.05); }
@@ -125,3 +125,23 @@
 .done h2 { font-size: 26px; font-weight: 800; color: var(--navy); }
 .done h3 { font-size: 17px; font-weight: 800; color: var(--navy); margin: 14px 0 0; }
 .done p { margin: 8px 0; }
+
+/* Inside a contract page: no page background of its own, and it follows the site's dark mode. */
+.embedded { background: transparent; color: inherit; }
+.embedded .shell { margin-block-start: 0; }
+.embedded .card, .embedded .est { color: var(--ink); }
+:global(html[data-theme="dark"]) .embedded { --ink: #eaf4ff; --muted: #afc4e6; --line: #2b4a86; --soft: #081842; }
+:global(html[data-theme="dark"]) .embedded .card, :global(html[data-theme="dark"]) .embedded .est, :global(html[data-theme="dark"]) .embedded .modal { background: #0e2153; border-color: #2b4a86; color: #eaf4ff; }
+:global(html[data-theme="dark"]) .embedded .branch, :global(html[data-theme="dark"]) .embedded .svc, :global(html[data-theme="dark"]) .embedded .thumb { background: #0b1b45; }
+:global(html[data-theme="dark"]) .embedded .svcOn { border-color: #f58220; }
+:global(html[data-theme="dark"]) .embedded :is(.step, .label, .branchTitle, .sub, .estBranchName, .tBig, .range, .ref, .linkBtn, .consent a, .done h2, .done h3, .modal h3, .modal h4) { color: #cfe4ff; }
+:global(html[data-theme="dark"]) .embedded :is(.input, .select, .textarea, .phone) { background: #071437; border-color: #2b4a86; color: #eaf4ff; }
+:global(html[data-theme="dark"]) .embedded .phoneInput { color: #eaf4ff; }
+:global(html[data-theme="dark"]) .embedded .invalid { border-color: #ff8a8a; }
+:global(html[data-theme="dark"]) .embedded .prefix { background: #132a63; border-color: #2b4a86; color: #eaf4ff; }
+:global(html[data-theme="dark"]) .embedded .ghost { background: transparent; border-color: #6ec6ff; color: #eaf4ff; }
+:global(html[data-theme="dark"]) .embedded :is(.ghost:hover:not(:disabled), .xBtn) { background: #132a63; color: #fff; }
+:global(html[data-theme="dark"]) .embedded .danger { background: transparent; border-color: #a85a5a; color: #ff9d9d; }
+:global(html[data-theme="dark"]) .embedded :is(.note, .banner) { background: #3a2408; border-color: #7a4a14; color: #ffd9ae; }
+:global(html[data-theme="dark"]) .embedded .err { color: #ff9d9d; }
+

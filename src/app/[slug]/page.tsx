@@ -10,6 +10,9 @@ import { fetchPublishedPage, type CmsPage } from "@/lib/cms";
 import { loadBlockData } from "@/lib/cms-data";
 import { fetchPlaces } from "@/lib/places";
 import { withOtherAreas } from "@/lib/otherAreas";
+import { api } from "@/lib/api";
+import { ContractPage } from "@/components/contracts/ContractPage";
+import { contractDescription, contractFaq, contractFor } from "@/lib/contractPages";
 
 export const revalidate = 300;
 
@@ -27,7 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { page } = found;
   const ar = (await serverLang()) === "ar";
   const title = (ar && (page.seo.titleAr || page.titleAr)) || page.seo.titleEn || page.titleEn;
-  const description = (ar && page.seo.descriptionAr) || page.seo.descriptionEn || undefined;
+  const fromAdmin = (ar && page.seo.descriptionAr) || page.seo.descriptionEn || "";
+  const contract = contractFor(page.slug);
+  const description = (contract ? contractDescription(contract, fromAdmin, ar ? "ar" : "en") : fromAdmin) || undefined;
   return {
     title: pageTitle(title),
     description,
@@ -42,6 +47,30 @@ export default async function CmsRoute({ params }: { params: Promise<{ slug: str
   const page = await load(slug);
   const data = await loadBlockData(page.blocks);
   const areas = page.type === "area" ? withOtherAreas(await fetchPlaces()).filter((a) => a.emirate.pageSlug === page.slug) : [];
+  // The maintenance contract pages have their own layout with the calculator; their name and SEO title still come from the admin.
+  const contract = contractFor(page.slug);
+  if (contract) {
+    const [packages, lang] = await Promise.all([api.maintenancePackages("").then((d) => d.packages).catch(() => []), serverLang()]);
+    const about = page.blocks.find((b) => b.type === "richText" && !b.hidden);
+    const faq = {
+      "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: contractFaq(contract, packages, lang).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    };
+    const props = about?.props as { heading?: { en: string; ar: string }; body?: { en: string; ar: string } } | undefined;
+    return (
+      <>
+        {[...(page.jsonLd ?? []), faq].map((item, i) => (
+          <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />
+        ))}
+        <ContractPage
+          slug={page.slug}
+          heading={{ en: `${page.titleEn} in the UAE`, ar: `${page.titleAr || page.titleEn} في الإمارات` }}
+          about={props?.heading && props.body ? { heading: props.heading, body: props.body } : null}
+          packages={packages}
+        />
+      </>
+    );
+  }
   return (
     <>
       {/* The API only sends structured data that passed validation. "<" is escaped so content can't close the script tag. */}

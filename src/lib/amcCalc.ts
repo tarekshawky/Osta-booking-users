@@ -53,6 +53,22 @@ export function newIdempotencyKey(): string {
 export const defaultVisits = (s: CatalogService): number | null => (s.frequencyRule !== "VISITS" ? null : s.visitOptions.includes(4) ? 4 : (s.visitOptions[0] ?? null));
 export const newLine = (s: CatalogService): FormLine => ({ code: s.code, quantity: "", unknown: false, visits: defaultVisits(s), area: "", description: "", notes: "" });
 
+// A branch with the services a page is about already ticked. Codes the catalogue no longer has are skipped.
+export function withServices(branch: FormBranch, catalog: Catalog, codes: string[]): FormBranch {
+  const lines = codes.flatMap((code) => { const s = catalog.services.find((x) => x.code === code); return s ? [newLine(s)] : []; });
+  return { ...branch, lines };
+}
+
+// A home owner types only their own name, phone and e-mail. The server's company fields are filled from those: the request is stored under the
+// person's name, as a residential property.
+export function asHome(form: FormState): FormState {
+  return {
+    ...form,
+    company: { ...form.company, contactName: form.company.legalName, companyType: "Other", jobTitle: "", website: "", trn: "" },
+    branches: form.branches.map((b) => ({ ...b, type: "Residential Accommodation", contactName: "", contactPhone: "" })),
+  };
+}
+
 export const parseQuantity = (v: string): number | null => {
   const t = v.trim();
   if (!/^\d{1,6}$/.test(t)) return null;

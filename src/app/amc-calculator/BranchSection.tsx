@@ -12,6 +12,7 @@ export type PhotoItem = { id: string; name: string; ref: string; preview?: strin
 type Props = {
   branch: FormBranch; index: number; count: number; catalog: Catalog; lang: Lang; copy: Copy; problems: Problem[];
   photos: PhotoItem[]; uploading: boolean; photoError: string;
+  home?: boolean;
   onChange: (b: FormBranch) => void; onRemove: () => void; onDuplicate: () => void; onShowIncluded: (s: CatalogService) => void;
   onAddPhotos: (files: File[]) => void; onRemovePhoto: (id: string) => void;
 };
@@ -47,13 +48,20 @@ export function BranchCard(p: Props) {
       </div>
 
       <div className={s.grid}>
-        {text("name", copy.branchName, { maxLength: 120 })}
-        <Field id={id("type")} label={copy.branchType}>
+        {p.home ? (
+          <Field id={id("name")} label={copy.branchName} error={problemText(copy, problems, id("name"))}>
+            <select id={id("name")} className={s.select} value={b.name} onChange={set("name")}>
+              <option value="">{copy.choose}</option>
+              {[["Studio", "استوديو"], ["Apartment", "شقة"], ["Villa", "فيلا"]].map(([en, ar]) => <option key={en} value={en}>{lang === "ar" ? ar : en}</option>)}
+            </select>
+          </Field>
+        ) : text("name", copy.branchName, { maxLength: 120 })}
+        {!p.home && <Field id={id("type")} label={copy.branchType}>
           <select id={id("type")} className={s.select} value={b.type} onChange={set("type")}>
             <option value="">{copy.choose}</option>
             {catalog.branchTypes.map((t) => <option key={t.value} value={t.value}>{lang === "ar" ? t.ar : t.value}</option>)}
           </select>
-        </Field>
+        </Field>}
         <Field id={id("emirate")} label={copy.emirate} error={emirateErr}>
           <select id={id("emirate")} className={`${s.select} ${emirateErr ? s.invalid : ""}`} value={b.emirate} onChange={set("emirate")} aria-invalid={!!emirateErr}>
             <option value="">{copy.choose}</option>
@@ -62,10 +70,12 @@ export function BranchCard(p: Props) {
         </Field>
         {text("mapUrl", copy.mapUrl, { type: "url", maxLength: 500, placeholder: "https://maps.google.com/…" }, true)}
         {text("address", copy.address, { maxLength: 500, autoComplete: "street-address" }, false, true)}
+        {!p.home && <>
         {text("contactName", copy.siteContact, { maxLength: 120 })}
         <Field id={id("contactPhone")} label={copy.sitePhone} error={problemText(copy, problems, id("contactPhone"))}>
           <PhoneInput id={id("contactPhone")} value={b.contactPhone} onChange={(v) => p.onChange({ ...b, contactPhone: v })} placeholder="4 123 4567" invalid={!!problemText(copy, problems, id("contactPhone"))} />
         </Field>
+        </>}
         <Field id={id("inspectionDate")} label={copy.inspectionDate} error={dateErr}>
           <input id={id("inspectionDate")} type="date" className={`${s.input} ${dateErr ? s.invalid : ""} ${s.ltr}`} value={b.inspectionDate} onChange={set("inspectionDate")} min={new Date().toISOString().slice(0, 10)} />
         </Field>
