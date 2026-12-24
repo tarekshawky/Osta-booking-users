@@ -1,0 +1,20 @@
+/* The colours and buttons of the home page's first screen (components/cms/MascotHero.module.css). Dark is the site's own look. */
+.page {
+  --surface: #0f1d47; --surface-edge: #26397a; --ink: #f5f8ff; --muted: #a9b8e0; --code: #6ea0ff;
+  padding: 72px 20px; text-align: center; color: var(--ink);
+  background: radial-gradient(60% 55% at 12% 0%, #12296b 0%, transparent 70%), radial-gradient(45% 60% at 100% 100%, #1b1550 0%, transparent 70%), #060d24;
+}
+:global(html[data-theme="light"]) .page {
+  --surface: #ffffff; --surface-edge: #dfe5f4; --ink: #0f1f4b; --muted: #4c5b85; --code: #2a50c8;
+  background: radial-gradient(60% 55% at 12% 0%, #dfe9ff 0%, transparent 70%), radial-gradient(45% 60% at 100% 100%, #efebfd 0%, transparent 70%), #f3f6fe;
+}
+.code { font-size: 64px; font-weight: 800; line-height: 1; color: var(--code); }
+.title { margin-top: 16px; font-size: clamp(26px, 6vw, 34px); font-weight: 700; }
+.body { max-width: 34rem; margin: 14px auto 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.primary, .secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 26px; font-size: 15px; font-weight: 700; transition: transform 0.15s; }
+.primary { background: linear-gradient(135deg, #4a7dff, #2a50c8); color: #fff; box-shadow: 0 14px 28px rgba(42, 80, 200, 0.3); }
+.secondary { background: var(--surface); border: 1px solid var(--surface-edge); color: var(--ink); }
+.primary:hover, .secondary:hover { transform: translateY(-1px); }
+.primary:focus-visible, .secondary:focus-visible { outline: 3px solid #6ea0ff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .primary, .secondary { transition: none; } }
