@@ -20,11 +20,12 @@ export async function overrideMetadata(slug: string, fallback: Metadata, path = 
   const ar = (await serverLang()) === "ar";
   const title = (ar && (page.seo.titleAr || page.titleAr)) || page.seo.titleEn || page.titleEn;
   const description = (ar && page.seo.descriptionAr) || page.seo.descriptionEn || undefined;
+  const alternates = await localeAlternates(path, page.seo.canonical);
   return {
     title: pageTitle(title),
     description,
-    alternates: await localeAlternates(path, page.seo.canonical),
+    alternates,
     robots: page.seo.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, type: "website", locale: ar ? "ar_AE" : "en_US", ...(shareImage(page.seo.ogImage, SITE_URL) ? { images: [shareImage(page.seo.ogImage, SITE_URL)!] } : {}) },
+    openGraph: { title, description, type: "website", url: alternates.canonical as string, locale: ar ? "ar_AE" : "en_US", ...(shareImage(page.seo.ogImage, SITE_URL) ? { images: [shareImage(page.seo.ogImage, SITE_URL)!] } : {}) },
   };
 }

@@ -9,6 +9,7 @@ import { fetchSite } from "@/lib/site";
 import { fetchHomepage } from "@/lib/cms";
 import { loadBlockData, slimPosts } from "@/lib/cms-data";
 import { CmsPageView } from "@/components/cms/CmsPageView";
+import { oneLanguage, slimBlockData } from "@/lib/slimPage";
 import { SITE_URL } from "@/lib/siteUrl";
 import { fetchLocations } from "@/lib/locations";
 import { homeLd } from "@/lib/homeLd";
@@ -20,12 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const [cms, lang] = await Promise.all([fetchHomepage(), serverLang()]);
   const ar = lang === "ar";
   const { title, description } = homeMeta(cms, lang);
+  const alternates = await localeAlternates("/");
   return {
     title,
     description,
-    alternates: await localeAlternates("/"),
+    alternates,
     robots: cms?.seo.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, type: "website", locale: ar ? "ar_AE" : "en_US", ...(shareImage(cms?.seo.ogImage, SITE_URL) ? { images: [shareImage(cms?.seo.ogImage, SITE_URL)!] } : {}) },
+    openGraph: { title, description, type: "website", url: alternates.canonical as string, locale: ar ? "ar_AE" : "en_US", ...(shareImage(cms?.seo.ogImage, SITE_URL) ? { images: [shareImage(cms?.seo.ogImage, SITE_URL)!] } : {}) },
   };
 }
 
@@ -60,7 +62,14 @@ export default async function HomePage() {
     <>
       {/* Who the company is and what it offers, then the questions shown on the editable homepage, as structured data. */}
       {jsonLd.map((item, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />)}
-      {cms ? <CmsPageView page={cms} data={await loadBlockData(cms.blocks)} /> : <HomeClient services={services} posts={posts} sections={sections} reviews={reviews} />}
+      {cms ? <CmsPageView {...await homeView(cms)} /> : <HomeClient services={services} posts={posts} sections={sections} reviews={reviews} />}
     </>
   );
+}
+
+// What the homepage's blocks need, trimmed to what they show: it is sent to the browser along with the page (see lib/slimPage).
+async function homeView(cms: NonNullable<Awaited<ReturnType<typeof fetchHomepage>>>) {
+  const [data, lang] = await Promise.all([loadBlockData(cms.blocks), serverLang()]);
+  const blocks = cms.blocks.filter((b) => !b.hidden);
+  return { page: oneLanguage({ ...cms, blocks }, lang), data: slimBlockData(blocks, data, lang) };
 }

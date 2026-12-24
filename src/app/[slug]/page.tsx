@@ -33,12 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const fromAdmin = (ar && page.seo.descriptionAr) || page.seo.descriptionEn || "";
   const contract = contractFor(page.slug);
   const description = (contract ? contractDescription(contract, fromAdmin, ar ? "ar" : "en") : fromAdmin) || undefined;
+  const alternates = await localeAlternates(`/${page.slug}`, page.seo.canonical);
   return {
     title: pageTitle(title),
     description,
-    alternates: await localeAlternates(`/${page.slug}`, page.seo.canonical),
+    alternates,
     robots: page.seo.noindex ? { index: false, follow: false } : undefined,
-    openGraph: { title, description, type: "website", locale: ar ? "ar_AE" : "en_US", ...(shareImage(page.seo.ogImage, SITE_URL) ? { images: [shareImage(page.seo.ogImage, SITE_URL)!] } : {}) },
+    openGraph: { title, description, type: "website", url: alternates.canonical as string, locale: ar ? "ar_AE" : "en_US", ...(shareImage(page.seo.ogImage, SITE_URL) ? { images: [shareImage(page.seo.ogImage, SITE_URL)!] } : {}) },
   };
 }
 

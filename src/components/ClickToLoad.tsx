@@ -28,11 +28,11 @@ export function VideoFacade({ src, title, alt, className = "h-full w-full" }: { 
     return <iframe src={withAutoplay(src)} title={title} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className={className} />;
   }
   return (
-    <button type="button" onClick={() => setOn(true)} aria-label={`${lang === "ar" ? "تشغيل الفيديو" : "Play video"}: ${title}`} className={`group relative block bg-black ${className}`}>
+    <button type="button" onClick={() => setOn(true)} aria-label={`${lang === "ar" ? "تشغيل الفيديو" : "Play video"}: ${title}`} className={`group relative block overflow-hidden bg-black ${className}`}>
       {id && (
         // Plain <img>: the thumbnail is one small file from YouTube, not worth sending through the image optimiser.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={alt?.trim() || VIDEO_ALT_FALLBACK} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={alt?.trim() || VIDEO_ALT_FALLBACK} loading="lazy" decoding="async" width={480} height={360} className="absolute left-0 top-1/2 h-auto min-h-full w-full -translate-y-1/2 object-cover" />
       )}
       <span className="absolute inset-0 bg-black/20 transition group-hover:bg-black/10" aria-hidden />
       <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-lg transition group-hover:scale-105" aria-hidden>

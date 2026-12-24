@@ -23,6 +23,12 @@ type Props = {
 // Eight colour pairs for the icon tiles and the covers: classes in the style file (t0 to t7), not a style written on each element.
 const TINT_COUNT = 8;
 
+// The character in the last section is drawn 220px wide on phones and 340px above that: ask for a picture close to it.
+function ctaPicture(url: string) {
+  if (!/\/api\/media\/[^/?]+$/.test(url)) return { src: url };
+  return { src: `${url}?w=360`, srcSet: [240, 360, 480, 640, 960].map((w) => `${url}?w=${w} ${w}w`).join(", "), sizes: "(max-width: 639px) 220px, 340px", width: 360, height: 360 };
+}
+
 export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData }) {
   const p = block.props as Props;
   const bi = useBi();
@@ -207,7 +213,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
               </div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {p.mascotUrl && <img {...imgProps(p.mascotUrl, "360px")} alt={bi(p.mascotAlt)} className={s.ctaMascot} />}
+            {p.mascotUrl && <img {...ctaPicture(p.mascotUrl)} alt={bi(p.mascotAlt)} loading="lazy" decoding="async" className={s.ctaMascot} />}
           </div>
         </div>
       </section>

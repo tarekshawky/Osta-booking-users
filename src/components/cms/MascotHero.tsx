@@ -24,8 +24,11 @@ type Props = {
 function mascotSources(url: string) {
   if (!/\/api\/media\/[^/?]+$/.test(url)) return { src: url };
   const u = sameSitePicture(url);
-  return { src: `${u}?w=960`, srcSet: `${u}?w=480 480w, ${u}?w=640 640w, ${u}?w=960 960w, ${u}?w=1600 1600w` };
+  return { src: `${u}?w=640`, srcSet: `${u}?w=480 480w, ${u}?w=640 640w, ${u}?w=960 960w, ${u}?w=1600 1600w` };
 }
+
+// The width the picture is drawn at (see .mascot in the style file): on computer screens it follows the height of the window.
+const mascotSizes = (size: number) => `(max-width: 639px) 80vw, (max-width: 1023px) 520px, calc(clamp(520px, 100vh - 120px, 650px) * ${size})`;
 
 // Line drawings on the panel: decoration only, with no words in them.
 function Drawings() {
@@ -108,7 +111,7 @@ export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }
         {p.mascotUrl && (
           <div className={s.mascot} data-size={Math.round(size * 100)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...mascotSources(p.mascotUrl)} sizes="(max-width: 639px) 80vw, 720px" alt={bi(p.mascotAlt)} width={1254} height={1254} fetchPriority="high" decoding="async" />
+            <img {...mascotSources(p.mascotUrl)} sizes={mascotSizes(size)} alt={bi(p.mascotAlt)} width={1254} height={1254} fetchPriority="high" decoding="async" />
           </div>
         )}
 

@@ -18,6 +18,7 @@ import { GlobalCode } from "@/components/CodeInjection";
 import { RememberPage } from "@/components/RememberPage";
 import { BAR_COLOR, THEME_COOKIE, themeFrom } from "@/lib/theme";
 import { encodeEmail } from "@/lib/emailMask";
+import { oneLanguage } from "@/lib/slimPage";
 import { CONSENT_KEY, consentNeeds, shouldAskConsent } from "@/lib/consent";
 import { gtmSnippet } from "@/lib/gtm";
 import { pixelSnippet } from "@/lib/metaPixel";
@@ -86,7 +87,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {gtm && <script dangerouslySetInnerHTML={{ __html: gtm }} />}
         {pixel && <script dangerouslySetInnerHTML={{ __html: pixel }} />}
         {consentBar && <script dangerouslySetInnerHTML={{ __html: consentScript }} />}
-        <SiteProvider site={{ ...site, settings: { ...site.settings, email: "", emailEnc: encodeEmail(site.settings.email) } }}>
+        <SiteProvider site={oneLanguage({ ...site, settings: { ...site.settings, email: "", emailEnc: encodeEmail(site.settings.email) } }, initialLang)}>
           <LanguageProvider initialLang={initialLang}>
             <AuthProvider>{children}</AuthProvider>
             <ConsentManager />
