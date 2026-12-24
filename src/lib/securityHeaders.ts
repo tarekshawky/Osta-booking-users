@@ -7,6 +7,10 @@
 
 export type Header = { key: string; value: string };
 
+// A browser that has seen this goes straight to https for a year, even when http is typed or linked. No includeSubDomains or preload:
+// they would force https on every other address under the domain too, and preload is slow to undo.
+export const HSTS: Header = { key: "Strict-Transport-Security", value: "max-age=31536000" };
+
 export function securityHeaders(opts: { framedBy?: string[] } = {}): Header[] {
   // Who may show this page inside a frame: the site itself, and (for the preview route only) the admin that embeds it.
   const ancestors = ["'self'", ...(opts.framedBy ?? [])].join(" ");
@@ -21,6 +25,7 @@ export function securityHeaders(opts: { framedBy?: string[] } = {}): Header[] {
   ].join("; ");
   return [
     { key: "Content-Security-Policy", value: csp },
+    HSTS,
     // Keeps other sites' windows from reaching this page through window.opener. Pop-ups this site opens (WhatsApp, maps) still work, and
     // the admin's preview frame is not affected: the policy only applies to a page opened on its own, never to one shown inside a frame.
     { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },

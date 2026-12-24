@@ -11,6 +11,9 @@ describe("securityHeaders", () => {
     expect(get(h, "X-Content-Type-Options")).toBe("nosniff");
     expect(get(h, "Referrer-Policy")).toBe("strict-origin-when-cross-origin");
   });
+  it("tells browsers to use https only, for this address and not every subdomain", () => {
+    expect(get(securityHeaders(), "Strict-Transport-Security")).toBe("max-age=31536000");
+  });
   it("separates the page from windows of other sites, and still lets it open pop-ups", () => {
     expect(get(securityHeaders(), "Cross-Origin-Opener-Policy")).toBe("same-origin-allow-popups");
   });
