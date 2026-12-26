@@ -22,3 +22,11 @@
 .form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--input-bg); color: var(--text); font-size: 16px; }
 .form input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .form button:disabled { opacity: 0.5; cursor: default; }
+
+/* The floating window, as in the draft widget: orange for the visitor's words and every button. */
+.draft .msg:not(.warn) { border-color: transparent; }
+.draft .me { background: #f5821f; color: #08122e; }
+.draft .book, .draft .row .chip, .draft .form button { background: #f5821f; border-color: transparent; color: #08122e; box-shadow: none; }
+.draft .handoff > * { flex: 1 1 0; font-size: 15px; }
+.draft .form button { min-width: 64px; }
+.draft .form input:focus { border-color: #f5821f; box-shadow: 0 0 0 3px rgba(245, 130, 31, 0.35); }

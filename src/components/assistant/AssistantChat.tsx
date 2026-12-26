@@ -21,9 +21,11 @@ type Props = {
   request?: { id: number; text: string };
   /** Brand and model the visitor chose, added to the WhatsApp summary. */
   device?: string;
+  /** In the floating window: the look and the two fixed buttons of the draft widget. */
+  widget?: boolean;
 };
 
-export function AssistantChat({ onMood, request, device }: Props) {
+export function AssistantChat({ onMood, request, device, widget }: Props) {
   const { lang } = useLanguage();
   const { settings } = useSite();
   const chat = useSyncExternalStore(chatStore.subscribe, chatStore.get, chatStore.server);
@@ -93,9 +95,9 @@ export function AssistantChat({ onMood, request, device }: Props) {
   const last = chat.items.at(-1);
 
   return (
-    <div className={s.chat}>
+    <div className={widget ? `${s.chat} ${s.draft}` : s.chat}>
       <div ref={log} className={s.log} aria-live="polite">
-        <p className={s.msg}>{T("أهلاً بك في أسطا. ما المشكلة؟ اكتبها بكلماتك.", "Welcome to OSTA. What is wrong? Write it in your own words.")}</p>
+        <p className={s.msg}>{widget ? T("أهلاً، أنا مساعد أسطا الذكي. كيف أساعدك؟", "Hi, I am the OSTA assistant. How can I help?") : T("أهلاً بك في أسطا. ما المشكلة؟ اكتبها بكلماتك.", "Welcome to OSTA. What is wrong? Write it in your own words.")}</p>
         {chat.items.map((m) => {
           const diagram = m.picture ? DIAGRAMS[m.picture] : undefined;
           return (
@@ -134,15 +136,15 @@ export function AssistantChat({ onMood, request, device }: Props) {
           {(last.options ?? [T("نعم", "Yes"), T("لا", "No")]).map((x) => <button key={x} type="button" className={s.chip} onClick={() => void send(x)}>{x}</button>)}
         </p>
       )}
-      {last?.handoff && (
+      {(widget || last?.handoff) && (
         <div className={s.handoff}>
           <Link href="/book" className={`osta-btn-primary ${s.book}`} onClick={() => mood("success", 3000)}>{T("احجز فني", "Book a technician")}</Link>
-          <a href={whatsappHref(settings, lang, summary())} target="_blank" rel="noopener noreferrer" className={s.wa}>{T("أرسل الملخص على واتساب", "Send the summary on WhatsApp")}</a>
+          <a href={whatsappHref(settings, lang, summary())} target="_blank" rel="noopener noreferrer" className={s.wa}>{widget ? "WhatsApp" : T("أرسل الملخص على واتساب", "Send the summary on WhatsApp")}</a>
         </div>
       )}
       <form className={s.form} onSubmit={(e) => { e.preventDefault(); void send(text); }}>
         <input value={text} onChange={(e) => { setText(e.target.value); mood("listening", 1800); }} maxLength={MAX_QUESTION} aria-label={T("اكتب سؤالك", "Type your question")} placeholder={T("اكتب سؤالك…", "Type your question…")} />
-        <button type="submit" className="osta-btn-primary" disabled={busy || !text.trim()} aria-label={T("إرسال", "Send")}><Send size={18} aria-hidden /></button>
+        <button type="submit" className="osta-btn-primary" disabled={busy || !text.trim()} aria-label={T("إرسال", "Send")}>{widget ? T("إرسال", "Send") : <Send size={18} aria-hidden />}</button>
       </form>
     </div>
   );
