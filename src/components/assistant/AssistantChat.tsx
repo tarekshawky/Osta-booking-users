@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Send } from "lucide-react";
 import Link from "@/components/LocaleLink";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
@@ -97,7 +96,7 @@ export function AssistantChat({ onMood, request, device, widget }: Props) {
   return (
     <div className={widget ? `${s.chat} ${s.draft}` : s.chat}>
       <div ref={log} className={s.log} aria-live="polite">
-        <p className={s.msg}>{widget ? T("أهلاً، أنا مساعد أسطا الذكي. كيف أساعدك؟", "Hi, I am the OSTA assistant. How can I help?") : T("أهلاً بك في أسطا. ما المشكلة؟ اكتبها بكلماتك.", "Welcome to OSTA. What is wrong? Write it in your own words.")}</p>
+        <p className={s.msg}>{widget ? T("أهلاً، أنا مساعد أسطا الذكي. كيف أساعدك؟", "Hi, I am the OSTA assistant. How can I help?") : T("أهلاً بك في أسطا. ما مشكلة المكيف؟", "Welcome to OSTA. What is wrong with your AC?")}</p>
         {chat.items.map((m) => {
           const diagram = m.picture ? DIAGRAMS[m.picture] : undefined;
           return (
@@ -143,8 +142,8 @@ export function AssistantChat({ onMood, request, device, widget }: Props) {
         </div>
       )}
       <form className={s.form} onSubmit={(e) => { e.preventDefault(); void send(text); }}>
-        <input value={text} onChange={(e) => { setText(e.target.value); mood("listening", 1800); }} maxLength={MAX_QUESTION} aria-label={T("اكتب سؤالك", "Type your question")} placeholder={T("اكتب سؤالك…", "Type your question…")} />
-        <button type="submit" className="osta-btn-primary" disabled={busy || !text.trim()} aria-label={T("إرسال", "Send")}>{widget ? T("إرسال", "Send") : <Send size={18} aria-hidden />}</button>
+        <input value={text} onChange={(e) => { setText(e.target.value); mood("listening", 1800); }} maxLength={MAX_QUESTION} aria-label={T("اكتب سؤالك", "Type your question")} placeholder={widget ? T("اكتب سؤالك…", "Type your question…") : T("أكمل المحادثة هنا…", "Continue here…")} />
+        <button type="submit" className="osta-btn-primary" disabled={busy || !text.trim()} aria-label={T("إرسال", "Send")}>{T("إرسال", "Send")}</button>
       </form>
     </div>
   );

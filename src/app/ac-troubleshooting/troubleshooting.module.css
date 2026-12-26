@@ -1,24 +1,35 @@
-/* The site's own colours, so the page follows the light and dark switch like the rest of the site. */
-.page { color: var(--text); padding-bottom: 110px; }
-.hero { text-align: center; padding: 18px 16px 24px; }
+/* The design's own night colours, the same on the light and the dark site. clip-path keeps the moving background inside the page. */
+.page {
+  --text: #e8f4ff; --text-muted: #9fc0ee; --bg-elevated: #0a1740; --card: rgba(14, 30, 72, 0.82); --card-border: #27498c; --input-bg: #061231; --accent: #5fe3ff; --accent-2: #7fe6ff;
+  position: relative; clip-path: inset(0); background: #030817; color: var(--text); padding-bottom: 110px;
+}
+.net { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.hero { text-align: center; padding: 18px 16px 30px; background: radial-gradient(60% 90% at 50% 0, #12398a, transparent); }
 .hero p { color: var(--text-muted); }
-.face { width: min(230px, 60vw); margin: 0 auto; }
-.hero h1 { margin: 8px 0 0; font-size: clamp(26px, 5vw, 42px); font-weight: 800; }
+.face { width: min(270px, 70vw); margin: 0 auto; }
+.hero h1 { margin: 8px 0 0; font-size: clamp(26px, 5vw, 42px); font-weight: 800; background: linear-gradient(90deg, #fff, #5fe3ff, #f5821f, #fff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 6s linear infinite; }
+@keyframes flow { to { background-position: -300% 0; } }
 .body { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-.card { display: block; width: 100%; margin-bottom: 14px; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: linear-gradient(180deg, var(--card) 0%, var(--bg-elevated) 100%); }
-.thread { display: flex; flex-direction: column; height: 600px; scroll-margin-top: 90px; }
+.card { display: block; width: 100%; margin-bottom: 14px; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card); backdrop-filter: blur(12px); box-shadow: inset 0 0 30px rgba(95, 227, 255, 0.07), 0 14px 30px rgba(0, 0, 0, 0.35); }
+/* The search box: a cyan and orange light that goes round its edge. */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.search { border: 2px solid transparent; background: linear-gradient(#0a1740, #0a1740) padding-box, conic-gradient(from var(--turn), #5fe3ff, #1b3166 25%, #f5821f 50%, #1b3166 75%, #5fe3ff) border-box; box-shadow: 0 0 40px rgba(95, 227, 255, 0.3); animation: turn 4s linear infinite; }
+@keyframes turn { to { --turn: 360deg; } }
+.thread { display: flex; flex-direction: column; scroll-margin-top: 90px; }
+.thread div[aria-live] { max-height: 460px; }
 .line { display: flex; gap: 8px; }
 .line input, .line select { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--input-bg); color: var(--text); font-size: 16px; }
 .line option { background: var(--bg-elevated); color: var(--text); }
 .line input:focus, .line select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
-.go { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; color: #fff; font-weight: 800; cursor: pointer; }
+.go { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #f5821f; color: #08122e; font-weight: 800; cursor: pointer; transition: 0.25s; }
+.go:hover, .chips button:hover { box-shadow: 0 0 20px rgba(95, 227, 255, 0.6); transform: translateY(-2px); }
 .muted { display: block; color: var(--text-muted); font-size: 13px; }
 .line + .muted, p.muted { margin: 10px 0 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.chips button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); font-weight: 700; cursor: pointer; }
+.chips button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); font-weight: 700; cursor: pointer; transition: 0.25s; }
 .chips button:hover, .cause:hover { border-color: var(--accent); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-.body h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+.body h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; text-shadow: 0 0 18px rgba(95, 227, 255, 0.7); }
 .body p { margin: 0 0 14px; }
 .cause { text-align: start; cursor: pointer; color: inherit; }
 .cause > * { display: block; }
@@ -27,4 +38,5 @@
 .card td { border-bottom: 1px solid var(--card-border); padding: 8px; text-align: start; }
 .card td button { background: none; border: 0; color: var(--accent-2); font-weight: 700; cursor: pointer; min-height: 40px; }
 /* On a phone the floating WhatsApp button sits in the corner where the send button would be. */
-@media (max-width: 640px) { .thread form { padding-inline-end: 60px; } }
+@media (max-width: 640px) { .thread form { padding-inline-end: 74px; } }
+@media (prefers-reduced-motion: reduce) { .hero h1, .search { animation: none; } .go, .chips button { transition: none; } }

@@ -8,6 +8,7 @@ import { chatStore } from "@/components/assistant/chatStore";
 import { ExplodedView } from "@/components/assistant/ExplodedView";
 import { Mascot, type Mood } from "@/components/assistant/Mascot";
 import { BRANDS, COPY } from "./copy";
+import { NetworkBackground } from "./NetworkBackground";
 import s from "./troubleshooting.module.css";
 
 const INDOOR = /^(filter|evap|blower|sensor|pcb|drain|front|pan|louver|blade|plate|template|display|harness)$/;
@@ -40,6 +41,7 @@ export function TroubleshootingView() {
 
   return (
     <div className={s.page}>
+      <NetworkBackground className={s.net} />
       <header className={s.hero}>
         <div className={s.face}><Mascot mood={mood} /></div>
         <h1>{t.title}</h1>
@@ -47,10 +49,10 @@ export function TroubleshootingView() {
       </header>
 
       <div className={s.body}>
-        <form className={s.card} onSubmit={(e) => { e.preventDefault(); ask(problem); }}>
+        <form className={`${s.card} ${s.search}`} onSubmit={(e) => { e.preventDefault(); ask(problem); }}>
           <div className={s.line}>
             <input value={problem} onChange={(e) => setProblem(e.target.value)} placeholder={t.ask} aria-label={t.ask} maxLength={300} />
-            <button type="submit" className={`osta-btn-primary ${s.go}`}>{t.diagnose}</button>
+            <button type="submit" className={s.go}>{t.diagnose}</button>
           </div>
           <p className={s.muted}>{t.optional}</p>
           <div className={s.line}>
@@ -62,7 +64,7 @@ export function TroubleshootingView() {
           </div>
         </form>
         <div className={s.chips}>
-          {t.chips.map((c) => <button key={c} type="button" onClick={() => ask(c)}>{c}</button>)}
+          {t.chips.map((c, i) => <button key={c} type="button" onClick={() => ask(c)}>{t.chipLabels[i]}</button>)}
         </div>
 
         <section ref={thread} className={`${s.card} ${s.thread}`}>

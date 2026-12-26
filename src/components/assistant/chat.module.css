@@ -23,6 +23,12 @@
 .form input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .form button:disabled { opacity: 0.5; cursor: default; }
 
+/* The troubleshooting page, as in the design: orange buttons on navy bubbles. */
+.chat .book, .chat .form button { background: #f5821f; border-color: transparent; color: #08122e; box-shadow: none; }
+.chat .form button { min-width: 64px; }
+.chat:not(.draft) .msg:not(.warn) { background: #081844; border-color: #27498c; }
+.chat:not(.draft) .me:not(.warn) { background: #0b1f4d; }
+
 /* The floating window, as in the draft widget: orange for the visitor's words and every button. */
 .draft .msg:not(.warn) { border-color: transparent; }
 .draft .me { background: #f5821f; color: #08122e; }

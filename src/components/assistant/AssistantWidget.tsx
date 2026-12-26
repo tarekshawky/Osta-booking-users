@@ -15,11 +15,13 @@ export function AssistantWidget() {
   const [open, setOpen] = useState(false);
   const [tip, setTip] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  // Not on the troubleshooting page (the chat is on it), nor on the booking pages (the button would cover the live price).
-  const hidden = pathname.endsWith("/ac-troubleshooting") || /^(\/ar)?\/book(\/|$)/.test(pathname);
+  // Not on the booking pages: the button would cover the live price.
+  const hidden = /^(\/ar)?\/book(\/|$)/.test(pathname);
+  // The troubleshooting page has the chat on it already, so no bubble inviting to open it there.
+  const noTip = hidden || pathname.endsWith("/ac-troubleshooting");
 
   useEffect(() => {
-    if (hidden) return;
+    if (noTip) return;
     const timer = window.setTimeout(() => {
       try {
         if (window.sessionStorage.getItem("osta-tip")) return;
@@ -30,7 +32,7 @@ export function AssistantWidget() {
       setTip(true);
     }, 2500);
     return () => window.clearTimeout(timer);
-  }, [hidden]);
+  }, [noTip]);
 
   // The bubble goes away by itself: on a phone it would sit over the page's own buttons.
   useEffect(() => {
@@ -56,7 +58,7 @@ export function AssistantWidget() {
 
   return (
     <div className="print:hidden">
-      {tip && !open && <button type="button" className={s.tip} onClick={() => { setTip(false); setOpen(true); }}>{lang === "en" ? "👋 Need help? Ask me" : "👋 محتاج مساعدة؟ اسألني"}</button>}
+      {tip && !noTip && !open && <button type="button" className={s.tip} onClick={() => { setTip(false); setOpen(true); }}>{lang === "en" ? "👋 Need help? Ask me" : "👋 محتاج مساعدة؟ اسألني"}</button>}
       {open && <Panel onClose={close} />}
       <button ref={button} type="button" className={s.fab} onClick={() => { setTip(false); setOpen((o) => !o); }} aria-expanded={open} aria-label={label} title={label}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
