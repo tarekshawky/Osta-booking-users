@@ -219,6 +219,11 @@ export function respond(input: string, lang: Lang, talk: Talk, phone: string): T
       return { talk: next, answer: withFollowUp(lang, { text: reply, fault: current.id }, next) };
     }
     if (BOOKING.test(flat)) return { talk, answer: { fault: current.id, handoff: true, text: say(lang, `بخصوص «${current.title.ar}»: اضغط «احجز فني»، أو أرسل الملخص على واتساب.`, `About “${current.title.en}”: book a technician, or send the summary on WhatsApp.`) } };
+    // The same problem said again: start it over instead of taking it for an unclear answer.
+    if (hit && !yes && !no) {
+      const again = { fault: hit.id, asked: 0 };
+      return { talk: again, answer: withFollowUp(lang, { text: introduce(lang, hit), fault: hit.id, picture: DIAGRAMS[hit.id] ? hit.id : undefined }, again) };
+    }
     return { talk, answer: { fault: current.id, text: say(lang, `لم أفهم «${input.trim()}». اكتب اسم القطعة أو ما تلاحظه، مثل: الكباستر، الفريون، تسريب ماء، صوت.`, `I did not catch “${input.trim()}”. Name the part or what you notice, for example: capacitor, refrigerant, leak, noise.`) } };
   }
   return { talk, askSite: true, answer: { text: clarify(lang) } };

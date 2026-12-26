@@ -23,6 +23,13 @@ describe("the fault assistant", () => {
     expect(third.answer.yesNo).toBeUndefined();
   });
 
+  it("starts the problem over when it is said again", () => {
+    const first = ask("المكيف لا يبرد");
+    const again = ask("المكيف لا يبرد", first.talk);
+    expect(again.answer.text).toBe(first.answer.text);
+    expect(again.talk).toEqual(first.talk);
+  });
+
   it("puts safety first", () => {
     const turn = ask("فيه دخان طالع من المكيف");
     expect(turn.answer.warning).toBe(true);
