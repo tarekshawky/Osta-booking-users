@@ -106,7 +106,12 @@ function askedPart(text: string): Answer | null {
   return { text: `${slang}${best.name}\nوظيفتها: ${best.function}.\nعلامات العطل: ${best.signs}.\n${safe}`, picture: PART_PICTURE[best.key], handoff: true };
 }
 
-const DANGER = /smoke|burn|spark|shock|دخان|حريق|حرق|شرار|كهربني|يكهرب|صعق/i;
+const DANGER = /smoke|burn|spark|shock|short circuit|دخان|حريق|حرق|احتراق|يحترق|شياط|شرار|ماس كهرب|التماس كهرب|كهربني|يكهرب|صعق/i;
+// Cooking gas. "Gas" is also what people call the AC's refrigerant, so a leak only counts when no AC or cooling is named; a smell always does.
+// Both are matched on the normalised text (ة is ه there).
+const GAS_SMELL = /(ريحه|رائحه|اشم|شامم|نشم)[^.]{0,12}غاز|غاز[^.]{0,12}(ريحه|رائحه)|smell\w*\s+(of\s+|like\s+)?gas|gas\s+smell/;
+const GAS_LEAK = /(تسريب|تسرب|يسرب)\s+(ال)?غاز|gas\s+(is\s+)?leak/;
+const COOLING = /مكيف|تكييف|فريون|تبريد|ثلاجه|\bac\b|air ?con|refrigerant|freon/;
 const SITE = /سعر|اسعار|بكام|بكم|تكلف|باقه|باقات|عقد|عقود|منطقه|مناطق|تغطون|تخدمون|ساعات العمل|دوام|رقمكم|رقم الهاتف|تواصل|خدماتكم|price|cost|how much|package|contract|area|emirate|opening|working hours|contact|phone number|what services/;
 const BOOKING = /احجز|حجز|فني|زياره|book|technician|visit/;
 const YES = /^(نعم|ايوه|ايوا|ايه|اه|اكيد|صح|حصل|yes|yeah|yep|y)$/;
@@ -148,6 +153,20 @@ export function respond(input: string, lang: Lang, talk: Talk, phone: string): T
   const text = fixSpelling(input.trim());
   const flat = norm(text);
 
+  // Gas comes first: its advice is the opposite for switches, and no booking is offered while it is happening.
+  if (GAS_SMELL.test(flat) || (GAS_LEAK.test(flat) && !COOLING.test(flat))) {
+    return {
+      talk,
+      answer: {
+        warning: true,
+        text: say(
+          lang,
+          "خطر، للسلامة أولاً: لا تشغّل ولا تطفئ أي مفتاح كهرباء، ولا تشعل أي نار. اخرج من المكان فوراً، واتصل بالدفاع المدني 997 من الخارج.",
+          "Danger, safety first: do not switch anything electrical on or off, and light no flame. Leave the place now and call Civil Defence on 997 from outside.",
+        ),
+      },
+    };
+  }
   if (DANGER.test(text)) {
     return {
       talk,
@@ -156,7 +175,7 @@ export function respond(input: string, lang: Lang, talk: Talk, phone: string): T
         handoff: true,
         text: say(
           lang,
-          `للسلامة أولاً: أطفئ المكيف وافصل القاطع إن كان ذلك آمناً، ولا تلمس الأسلاك أو الجهاز، ثم اتصل بنا: ${phone}. وفي حالة الحريق اتصل بالدفاع المدني 997.`,
+          `للسلامة أولاً: أطفئ الجهاز وافصل القاطع إن كان ذلك آمناً، ولا تلمس الأسلاك أو الجهاز، ثم اتصل بنا: ${phone}. وفي حالة الحريق اتصل بالدفاع المدني 997.`,
           `Safety first: switch off at the breaker if it is safe, do not touch the wires or the unit, then call us: ${phone}. In case of fire call Civil Defence on 997.`,
         ),
       },

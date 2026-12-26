@@ -30,6 +30,20 @@ describe("the fault assistant", () => {
     expect(turn.askSite).toBeUndefined();
   });
 
+  it("warns about a gas smell without touching switches, and about burning smells and short circuits", () => {
+    for (const q of ["ريحة غاز", "في تسريب غاز", "أشم غاز في المطبخ", "gas smell", "I smell gas", "gas leak"]) {
+      const { answer } = ask(q, NEW_TALK, /[a-z]/.test(q) ? "en" : "ar");
+      expect(answer.warning, q).toBe(true);
+      expect(answer.text, q).toContain("997");
+      expect(answer.handoff, q).toBeUndefined();
+    }
+    for (const q of ["ريحة احتراق", "ريحة شياط من المكيف", "في ماس كهربائي"]) expect(ask(q).answer.warning, q).toBe(true);
+  });
+
+  it("does not take the AC's refrigerant for a cooking gas leak", () => {
+    for (const q of ["المكيف محتاج غاز", "تسريب غاز المكيف", "المكيف فيه تسريب غاز", "كم سعر تعبئة غاز", "AC gas leak"]) expect(ask(q).answer.warning, q).toBeUndefined();
+  });
+
   it("does not take a high electricity bill for an electric shock", () => {
     expect(ask("فاتورة الكهرباء عالية بسبب المكيف").answer.warning).toBeUndefined();
   });
