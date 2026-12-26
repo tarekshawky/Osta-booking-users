@@ -19,6 +19,9 @@ describe("old website addresses", () => {
     // nothing may send a visitor to an address that is itself redirected
     for (const r of OLD_SITE_REDIRECTS) expect(sources.has(r.destination), `${r.source} -> ${r.destination}`).toBe(false);
   });
+  it("leads the other names of the booking page to it with a 301", () => {
+    for (const source of ["/booking", "/book-now"]) expect(OLD_SITE_REDIRECTS.find((r) => r.source === source), source).toEqual({ source, destination: "/book", statusCode: 301 });
+  });
   it("sends an old article to the article of the same name when it is published", async () => {
     expect(await oldPostTarget("ac-repair-al-jurf-1-ajman", async () => true)).toEqual({ path: "/blogs/ac-repair-al-jurf-1-ajman", permanent: true });
   });

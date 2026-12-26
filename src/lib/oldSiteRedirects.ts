@@ -2,7 +2,7 @@
 // page. Made from the old sitemap. "permanent" marks the matches that are certain (same page or clearly the same subject); the others are the
 // closest page by the words in the address and are temporary, so they can be corrected later without browsers having remembered them.
 
-export type OldRedirect = { source: string; destination: string; permanent: boolean };
+export type OldRedirect = { source: string; destination: string } & ({ permanent: boolean } | { statusCode: 301 });
 
 const PAGES: OldRedirect[] = [
   { source: "/prime-membership", destination: "/pricing", permanent: false },
@@ -61,6 +61,9 @@ export const OLD_SITE_REDIRECTS: OldRedirect[] = [
   { source: "/blog/ac-repair-al-jurf-2-ajmanwebp", destination: "/blogs/ac-repair-al-jurf-2-ajman", permanent: true },
   // About used to be /about; the page is at /about-us (the address of the old website too).
   { source: "/about", destination: "/about-us", permanent: true },
+  // Other names the booking page is asked by (the developer guide asks for a 301 to the one page).
+  { source: "/booking", destination: "/book", statusCode: 301 },
+  { source: "/book-now", destination: "/book", statusCode: 301 },
   // The blog used to live at /blog (the list, every article, every category); it is /blogs now, with the same names after it.
   { source: "/blog", destination: "/blogs", permanent: true },
   { source: "/blog/:path*", destination: "/blogs/:path*", permanent: true },
