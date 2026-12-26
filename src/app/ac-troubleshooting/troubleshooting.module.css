@@ -26,3 +26,5 @@
 .card table { width: 100%; border-collapse: collapse; }
 .card td { border-bottom: 1px solid var(--card-border); padding: 8px; text-align: start; }
 .card td button { background: none; border: 0; color: var(--accent-2); font-weight: 700; cursor: pointer; min-height: 40px; }
+/* On a phone the floating WhatsApp button sits in the corner where the send button would be. */
+@media (max-width: 640px) { .thread form { padding-inline-end: 60px; } }

@@ -23,7 +23,7 @@ import { CONSENT_KEY, consentNeeds, shouldAskConsent } from "@/lib/consent";
 import { gtmSnippet } from "@/lib/gtm";
 import { pixelSnippet } from "@/lib/metaPixel";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
-import { ASSISTANT_TRIAL } from "@/lib/assistantTrial";
+import { ASSISTANT_ON } from "@/lib/assistantSwitch";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,7 +97,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <AgentTools />
             <GlobalCode />
             <RememberPage />
-            {ASSISTANT_TRIAL && <AssistantWidget />}
+            {ASSISTANT_ON && <AssistantWidget />}
           </LanguageProvider>
         </SiteProvider>
       </body>

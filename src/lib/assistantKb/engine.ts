@@ -1,7 +1,7 @@
 import kb from "./data.json";
 
 // The fault assistant: it answers from the content in data.json only (no AI service). Taken from the draft widget; the content has NOT been
-// reviewed by a technician yet, so the assistant is shown only when ASSISTANT_TRIAL is on.
+// reviewed by a technician yet (published on the owner's decision; see src/lib/assistantSwitch.ts to take it off).
 // Pure: the caller keeps the state of the talk, and asks the price list itself when the answer says so.
 
 export type Lang = "en" | "ar";
