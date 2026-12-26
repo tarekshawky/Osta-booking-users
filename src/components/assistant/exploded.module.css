@@ -1,0 +1,12 @@
+.head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.mode { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #27498c; background: #061231; color: #e8f4ff; font-weight: 700; cursor: pointer; }
+.info { margin: 10px 0; padding: 10px 14px; border-radius: 12px; border: 1px solid #27498c; background: #081844; }
+.scroll { overflow: auto; margin-top: 10px; }
+.stage { position: relative; min-width: 640px; aspect-ratio: 3 / 2; background: #fff; box-shadow: 0 0 34px rgba(95, 227, 255, 0.3); }
+.stage > img { display: block; width: 100%; height: auto; }
+.line > img { filter: grayscale(1) invert(1) contrast(1.35); }
+.spot { position: absolute; padding: 0; border: 2px solid transparent; border-radius: 8px; background-color: transparent; background-repeat: no-repeat; cursor: pointer; }
+.spot:hover, .spot:focus-visible { border-color: #f5821f; }
+.on { border: 3px solid #f5821f; box-shadow: 0 0 0 4px rgba(245, 130, 31, 0.3); animation: glow 1.2s infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 26px 7px #f5821f; } }
+@media (prefers-reduced-motion: reduce) { .on { animation: none; } }

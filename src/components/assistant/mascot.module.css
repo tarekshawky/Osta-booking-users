@@ -1,0 +1,48 @@
+.pup { position: relative; aspect-ratio: 1; }
+.pup svg { position: absolute; inset: 4%; width: 92%; height: 92%; border-radius: 50%; overflow: visible; animation: fl 3.5s ease-in-out infinite; }
+.pup::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#5fe3ff, transparent 30%, #f5821f 55%, transparent 80%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0); animation: turn 4s linear infinite; }
+.hd { transform-origin: 232px 300px; animation: idle 6s ease-in-out infinite; }
+.hn { transform-origin: 76px 338px; }
+.lid { opacity: 0; animation: blink 4s infinite; }
+.kb, .th, .mo, .joy, .al, .fx { display: none; }
+.k { animation: key 0.6s infinite; }
+.welcome .hn { animation: wave 0.7s ease-in-out infinite; }
+.listening .hd { animation: none; transform: rotate(-5deg) translateY(5px); transition: 0.3s; }
+.thinking .hd { animation: think 1.6s ease-in-out infinite; }
+.thinking .th { display: block; }
+.th circle { animation: dot 1s infinite; }
+.th circle:nth-child(2) { animation-delay: 0.2s; }
+.th circle:nth-child(3) { animation-delay: 0.4s; }
+.typing .hd { animation: nod 0.5s infinite; }
+.typing .kb { display: block; }
+.typing .hn { animation: tap 0.22s infinite; }
+.talking .mo { display: block; }
+.talking .mo ellipse { animation: mouth 0.28s infinite; transform-origin: 231px 221px; }
+.talking .hd { animation: nod 0.7s infinite; }
+.talking .hn { animation: wave 1.4s infinite; }
+.success .joy, .success .fx, .warning .al { display: block; }
+.success svg { animation: jump 0.7s infinite; }
+.success .hn { animation: wave 0.28s infinite; }
+.success .lid { display: none; }
+.fx path { animation: spark 0.7s infinite; transform-origin: 232px 232px; }
+.warning .hd { animation: no 0.4s infinite; }
+.warning .hn { animation: none; transform: rotate(12deg); }
+.al { animation: key 0.5s infinite; }
+.warning::before { background: #ff4d5a; }
+
+@keyframes fl { 50% { transform: translateY(-4px); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 91%, 100% { opacity: 0; } 93%, 96% { opacity: 1; } }
+@keyframes idle { 50% { transform: rotate(2.5deg); } }
+@keyframes wave { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(17deg); } }
+@keyframes think { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes nod { 50% { transform: translateY(7px); } }
+@keyframes tap { 50% { transform: translate(12px, 16px) rotate(24deg); } }
+@keyframes key { 50% { fill: #5fe3ff; } }
+@keyframes dot { 50% { transform: translateY(-12px); opacity: 0.3; } }
+@keyframes no { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+@keyframes mouth { 50% { transform: scaleY(0.2); } }
+@keyframes jump { 50% { transform: translateY(-22px) scale(1.03); } }
+@keyframes spark { 50% { transform: scale(1.12); opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) { .pup, .pup * , .pup::before { animation: none !important; transition: none !important; } }

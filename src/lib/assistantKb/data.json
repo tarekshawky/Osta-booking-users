@@ -1,0 +1,1916 @@
+{
+ "faults": [
+  {
+   "id": "ac-not-cooling",
+   "keywords": "يبرد تبريد حار cool cooling warm المكيف يعمل ولا يبرد",
+   "title": {
+    "ar": "المكيف يعمل ولا يبرد",
+    "en": "AC running but not cooling"
+   },
+   "causes": {
+    "ar": "فلتر أو مكثف متسخ، ضبط خاطئ، نقص وسيط التبريد، خلل الضاغط",
+    "en": "Dirty filter or condenser, wrong mode, low refrigerant, compressor fault"
+   },
+   "fix": {
+    "ar": "اضبط وضع Cool على 24، نظّف الفلتر، وأبعد العوائق عن الوحدة الخارجية",
+    "en": "Set Cool at 24°C, clean the filter and clear around the outdoor unit"
+   },
+   "questions": [
+    {
+     "ar": [
+      "الوحدة الخارجية ومروحتها تعمل؟",
+      "جيد. الغالب أنه اتساخ المكثف أو نقص وسيط التبريد، ويحتاج فني تبريد.",
+      "افحص القاطع مرة واحدة. إن لم تعمل فالغالب المكثف أو الموتور أو اللوحة، ويحتاج فني."
+     ],
+     "en": [
+      "Is the outdoor unit and its fan running?",
+      "Likely a dirty condenser or low refrigerant; a technician is needed.",
+      "Check the breaker once. If still off, suspect capacitor, motor or board."
+     ]
+    },
+    {
+     "ar": [
+      "الهواء الخارج من المكيف قوي؟",
+      "تدفق الهواء سليم، فالمشكلة غالباً في دائرة التبريد.",
+      "نظّف الفلتر وافتح الريش. إن بقي ضعيفاً فالمروحة أو الملف يحتاج تنظيفاً عميقاً."
+     ],
+     "en": [
+      "Is the airflow strong?",
+      "Airflow is fine, so look at the cooling circuit.",
+      "Clean the filter; if still weak, book a deep clean."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac-water-leak",
+   "keywords": "يسرب تسريب ماء مياه ينقط leak water drip المكيف يسرب ماء من الداخل",
+   "title": {
+    "ar": "المكيف يسرب ماء من الداخل",
+    "en": "AC leaking water indoors"
+   },
+   "causes": {
+    "ar": "انسداد ماسورة الصرف، فلتر متسخ، تجمد الملف، ميل خاطئ للوحدة",
+    "en": "Blocked drain, dirty filter, iced coil, unit not level"
+   },
+   "fix": {
+    "ar": "أطفئ المكيف، نظّف الفلتر، وأبعد الأجهزة الكهربائية عن الماء",
+    "en": "Switch off, clean the filter and keep electrics away from the water"
+   },
+   "questions": [
+    {
+     "ar": [
+      "الفلتر متسخ؟",
+      "نظّفه وجففه، ثم راقب التسريب ساعة.",
+      "الغالب انسداد ماسورة الصرف، ويحتاج تنظيفاً بضغط بواسطة فني."
+     ],
+     "en": [
+      "Is the filter dirty?",
+      "Clean and dry it, then watch for an hour.",
+      "Likely a blocked drain that needs flushing."
+     ]
+    },
+    {
+     "ar": [
+      "تلاحظ ثلج على الملف أو المواسير؟",
+      "شغّل المروحة فقط حتى يذوب. يلزم فحص وسيط التبريد.",
+      "افحص ميل الوحدة ووصلة الصرف بواسطة فني."
+     ],
+     "en": [
+      "Any ice on the coil or pipes?",
+      "Fan only until thawed; refrigerant check needed.",
+      "Have the unit level and drain joint checked."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac-strange-noise",
+   "keywords": "صوت ضوضاء طقطقه زنين noise rattle buzz المكيف يصدر صوتاً غريباً",
+   "title": {
+    "ar": "المكيف يصدر صوتاً غريباً",
+    "en": "AC making a strange noise"
+   },
+   "causes": {
+    "ar": "غطاء مرتخٍ، أتربة على المروحة، محمل موتور متآكل، اهتزاز الوحدة الخارجية",
+    "en": "Loose panel, dust on the fan, worn motor bearing, outdoor vibration"
+   },
+   "fix": {
+    "ar": "أطفئ الجهاز وتأكد من تثبيت الغطاء والفلتر",
+    "en": "Switch off and check the cover and filter are seated"
+   },
+   "questions": [
+    {
+     "ar": [
+      "الصوت من الوحدة الداخلية؟",
+      "غالباً أتربة على المروحة أو غطاء أو فلتر غير مثبت.",
+      "الصوت الخارجي غالباً من المروحة أو تثبيت القاعدة أو الضاغط."
+     ],
+     "en": [
+      "Is the noise from the indoor unit?",
+      "Likely dust on the fan or a loose cover.",
+      "Outdoor noise is usually the fan, mounts or compressor."
+     ]
+    },
+    {
+     "ar": [
+      "صوت احتكاك أو طرق قوي؟",
+      "أطفئ المكيف الآن واطلب فنياً حتى لا يتلف الموتور.",
+      "الطنين الخفيف أو الطقطقة عند التشغيل قد تكون طبيعية، ويفيد التنظيف الدوري."
+     ],
+     "en": [
+      "Is it scraping or banging?",
+      "Switch off now and book a technician.",
+      "Light humming or clicking can be normal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac-not-turning-on",
+   "keywords": "لايعمل يشتغل تشغيل power start dead المكيف لا يعمل",
+   "title": {
+    "ar": "المكيف لا يعمل",
+    "en": "AC not turning on"
+   },
+   "causes": {
+    "ar": "بطاريات الريموت، قاطع مفصول، خلل لوحة التحكم",
+    "en": "Remote batteries, tripped breaker, control board fault"
+   },
+   "fix": {
+    "ar": "غيّر البطاريات وافحص القاطع مرة واحدة فقط",
+    "en": "Replace batteries and check the breaker once only"
+   },
+   "questions": [
+    {
+     "ar": [
+      "شاشة المكيف أو لمبته تضيء؟",
+      "الكهرباء تصل، فافحص الريموت ووضع التشغيل، وإلا فاللوحة أو المستقبل.",
+      "افحص القاطع. إن كان مرفوعاً ولا يضيء فيلزم كهربائي أو فني."
+     ],
+     "en": [
+      "Do any lights or the display come on?",
+      "Power is there; check remote and mode, else board or receiver.",
+      "Check the breaker; if on, call a technician."
+     ]
+    },
+    {
+     "ar": [
+      "القاطع فصل مرة أخرى بعد رفعه؟",
+      "لا ترفعه ثانية. يوجد قصر أو حمل زائد، واطلب فنياً.",
+      "غيّر بطاريات الريموت وجرّب زر التشغيل على الوحدة إن وجد."
+     ],
+     "en": [
+      "Did the breaker trip again?",
+      "Do not reset it; book a technician.",
+      "Change remote batteries and try the unit button."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac-keeps-switching-off",
+   "keywords": "يفصل يطفئ متقطع cycling stops shuts المكيف يفصل ويشتغل باستمرار",
+   "title": {
+    "ar": "المكيف يفصل ويشتغل باستمرار",
+    "en": "AC keeps switching off"
+   },
+   "causes": {
+    "ar": "فلتر متسخ، ارتفاع حرارة، حساس حرارة، حجم غير مناسب",
+    "en": "Dirty filter, overheating, temperature sensor, wrong sizing"
+   },
+   "fix": {
+    "ar": "نظّف الفلتر وأغلق الأبواب والنوافذ",
+    "en": "Clean the filter and close doors and windows"
+   },
+   "questions": [
+    {
+     "ar": [
+      "يفصل بعد دقائق قليلة؟",
+      "قد تكون حماية الضاغط أو ارتفاع الحرارة. يلزم فني.",
+      "إن فصل بعد وصول الحرارة المطلوبة فهذا طبيعي."
+     ],
+     "en": [
+      "Does it stop after a few minutes?",
+      "Compressor protection or overheating; book a technician.",
+      "Stopping at the set temperature is normal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ac-weak-airflow",
+   "keywords": "هواء ضعيف دفع airflow weak هواء المكيف ضعيف",
+   "title": {
+    "ar": "هواء المكيف ضعيف",
+    "en": "Weak airflow from AC"
+   },
+   "causes": {
+    "ar": "فلتر مسدود، أتربة على المروحة، تجمد الملف",
+    "en": "Clogged filter, dirty blower, iced coil"
+   },
+   "fix": {
+    "ar": "نظّف الفلتر وارفع سرعة المروحة وافتح الريش",
+    "en": "Clean the filter, raise fan speed and open the louvers"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-ice-on-coil",
+   "keywords": "ثلج تجمد يجمد ice frozen freezing ثلج على المكيف أو المواسير",
+   "title": {
+    "ar": "ثلج على المكيف أو المواسير",
+    "en": "Ice on AC coil or pipes"
+   },
+   "causes": {
+    "ar": "ضعف تدفق الهواء أو نقص وسيط التبريد",
+    "en": "Poor airflow or low refrigerant"
+   },
+   "fix": {
+    "ar": "أطفئ التبريد وشغّل المروحة حتى يذوب الثلج ثم نظّف الفلتر",
+    "en": "Turn cooling off, run the fan until it thaws, then clean the filter"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-bad-smell",
+   "keywords": "ريحه رائحه عفن smell odor musty رائحة كريهة من المكيف",
+   "title": {
+    "ar": "رائحة كريهة من المكيف",
+    "en": "Bad smell from AC"
+   },
+   "causes": {
+    "ar": "عفن في الملف أو الصرف، فلتر متسخ",
+    "en": "Mould on coil or drain, dirty filter"
+   },
+   "fix": {
+    "ar": "نظّف الفلتر وشغّل المروحة. رائحة الحرق تعني الإيقاف فوراً",
+    "en": "Clean the filter and run fan mode. Switch off at once for a burning smell"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-high-electricity-bill",
+   "keywords": "فاتوره استهلاك كهربا bill consumption energy المكيف يستهلك كهرباء كثيرة",
+   "title": {
+    "ar": "المكيف يستهلك كهرباء كثيرة",
+    "en": "AC using too much electricity"
+   },
+   "causes": {
+    "ar": "اتساخ الملفات والفلتر، تسرب الهواء، ضبط حرارة منخفض",
+    "en": "Dirty coils and filter, air leaks, very low setpoint"
+   },
+   "fix": {
+    "ar": "اضبط 24 درجة ونظّف الفلتر وأغلق الفتحات",
+    "en": "Set 24°C, clean the filter and seal openings"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-remote-not-working",
+   "keywords": "ريموت remote control ريموت المكيف لا يستجيب",
+   "title": {
+    "ar": "ريموت المكيف لا يستجيب",
+    "en": "AC remote not responding"
+   },
+   "causes": {
+    "ar": "البطاريات، حائل أمام المستقبل، خلل المستقبل",
+    "en": "Batteries, blocked receiver, faulty receiver"
+   },
+   "fix": {
+    "ar": "غيّر البطاريات ووجّه الريموت مباشرة للوحدة",
+    "en": "Replace batteries and point straight at the unit"
+   },
+   "questions": []
+  },
+  {
+   "id": "outdoor-unit-not-running",
+   "keywords": "خارجيه كمبروسر ضاغط outdoor compressor الوحدة الخارجية لا تعمل",
+   "title": {
+    "ar": "الوحدة الخارجية لا تعمل",
+    "en": "AC outdoor unit not running"
+   },
+   "causes": {
+    "ar": "مكثف تشغيل، موتور المروحة، اللوحة، الحماية الحرارية",
+    "en": "Run capacitor, fan motor, board, thermal protection"
+   },
+   "fix": {
+    "ar": "أبعد العوائق ولا تفتح الوحدة. اطلب فنياً",
+    "en": "Clear obstructions, do not open the unit, call a technician"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-remote-blinking-error-code",
+   "keywords": "كود عطل رمز error code blinking e1 e4 e5 f0 h6 ظهور كود عطل على المكيف",
+   "title": {
+    "ar": "ظهور كود عطل على المكيف",
+    "en": "AC showing an error code"
+   },
+   "causes": {
+    "ar": "يختلف معنى الكود حسب الماركة والموديل",
+    "en": "Code meanings differ by brand and model"
+   },
+   "fix": {
+    "ar": "صوّر الكود وسجّل الموديل، وأعد التشغيل بعد 5 دقائق مرة واحدة",
+    "en": "Photograph the code, note the model and restart once after 5 minutes"
+   },
+   "questions": [
+    {
+     "ar": [
+      "عاد الكود بعد إعادة التشغيل؟",
+      "أرسل الماركة والموديل وصورة الكود على واتساب، فالمعنى يختلف بينها.",
+      "قد كان خللاً مؤقتاً. راقب الجهاز ونظّف الفلتر."
+     ],
+     "en": [
+      "Did the code return after restarting?",
+      "Send brand, model and a photo of the code on WhatsApp.",
+      "It may have been a glitch; keep an eye on it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "water-heater-no-hot-water",
+   "keywords": "سخان ماء ساخن heater hot السخان لا يسخن الماء",
+   "title": {
+    "ar": "السخان لا يسخن الماء",
+    "en": "Water heater not heating"
+   },
+   "causes": {
+    "ar": "تلف عنصر التسخين أو الثرموستات أو فصل القاطع",
+    "en": "Failed element or thermostat, tripped breaker"
+   },
+   "fix": {
+    "ar": "افحص القاطع مرة واحدة ولا تفتح السخان",
+    "en": "Check the breaker once and do not open the heater"
+   },
+   "questions": [
+    {
+     "ar": [
+      "لمبة السخان تضيء؟",
+      "الغالب الثرموستات أو عنصر التسخين، ويحتاج فنياً.",
+      "افحص القاطع والمفتاح مرة واحدة."
+     ],
+     "en": [
+      "Is the heater light on?",
+      "Likely thermostat or element.",
+      "Check breaker and switch once."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blocked-drain",
+   "keywords": "انسداد بالوعه مغسله مجاري blocked drain clog sink انسداد البالوعة أو المغسلة",
+   "title": {
+    "ar": "انسداد البالوعة أو المغسلة",
+    "en": "Blocked sink or floor drain"
+   },
+   "causes": {
+    "ar": "شعر ودهون وبقايا طعام",
+    "en": "Hair, grease and food waste"
+   },
+   "fix": {
+    "ar": "استخدم المكبس وتجنب خلط المواد الكيميائية",
+    "en": "Use a plunger and never mix chemicals"
+   },
+   "questions": [
+    {
+     "ar": [
+      "الانسداد في أكثر من مكان؟",
+      "المشكلة في الخط الرئيسي، وتحتاج سباكاً بمعدات تسليك.",
+      "جرّب المكبس ونظّف المصيدة. إن استمر فاطلب سباكاً."
+     ],
+     "en": [
+      "Is more than one drain blocked?",
+      "Main line issue; book a plumber.",
+      "Plunge and clean the trap."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leaking-tap",
+   "keywords": "حنفيه خلاط صنبور tap faucet mixer تسريب من الحنفية أو الخلاط",
+   "title": {
+    "ar": "تسريب من الحنفية أو الخلاط",
+    "en": "Leaking tap or mixer"
+   },
+   "causes": {
+    "ar": "تلف الجلدة أو الخرطوشة",
+    "en": "Worn washer or cartridge"
+   },
+   "fix": {
+    "ar": "أغلق محبس الماء واطلب سباكاً",
+    "en": "Close the valve and book a plumber"
+   },
+   "questions": []
+  },
+  {
+   "id": "low-water-pressure",
+   "keywords": "ضغط مضخه pressure pump ضعف ضغط الماء",
+   "title": {
+    "ar": "ضعف ضغط الماء",
+    "en": "Low water pressure"
+   },
+   "causes": {
+    "ar": "خلل المضخة، انسداد المصفاة، تسريب",
+    "en": "Pump fault, blocked aerator, leak"
+   },
+   "fix": {
+    "ar": "نظّف مصفاة الخلاط وتأكد من خزان الماء",
+    "en": "Clean the aerator and check the tank level"
+   },
+   "questions": []
+  },
+  {
+   "id": "toilet-keeps-running",
+   "keywords": "سيفون مرحاض تواليت toilet flush السيفون يسرب باستمرار",
+   "title": {
+    "ar": "السيفون يسرب باستمرار",
+    "en": "Toilet keeps running"
+   },
+   "causes": {
+    "ar": "صمام التعبئة أو الإغلاق",
+    "en": "Fill or flush valve"
+   },
+   "fix": {
+    "ar": "أغلق محبس السيفون",
+    "en": "Close the toilet supply valve"
+   },
+   "questions": []
+  },
+  {
+   "id": "circuit-breaker-trips",
+   "keywords": "قاطع طبلون يفصل الكهربا breaker trip fuse القاطع الكهربائي يفصل باستمرار",
+   "title": {
+    "ar": "القاطع الكهربائي يفصل باستمرار",
+    "en": "Circuit breaker keeps tripping"
+   },
+   "causes": {
+    "ar": "حمل زائد أو قصر أو جهاز معطل",
+    "en": "Overload, short circuit or faulty appliance"
+   },
+   "fix": {
+    "ar": "افصل الأجهزة ولا تكرر رفع القاطع",
+    "en": "Unplug appliances and do not keep resetting"
+   },
+   "questions": [
+    {
+     "ar": [
+      "يفصل عند تشغيل جهاز معين؟",
+      "افصل هذا الجهاز ولا تستخدمه حتى يُفحص.",
+      "قد يكون قصراً في التمديدات. اطلب كهربائياً."
+     ],
+     "en": [
+      "Does it trip with one appliance?",
+      "Unplug it until checked.",
+      "Possible wiring fault; book an electrician."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "socket-not-working",
+   "keywords": "فيش مقبس بريزه socket outlet فيش الكهرباء لا يعمل",
+   "title": {
+    "ar": "فيش الكهرباء لا يعمل",
+    "en": "Power socket not working"
+   },
+   "causes": {
+    "ar": "قاطع أو توصيلة تالفة",
+    "en": "Breaker or damaged connection"
+   },
+   "fix": {
+    "ar": "لا تستخدم الفيش واطلب كهربائياً",
+    "en": "Stop using it and book an electrician"
+   },
+   "questions": []
+  },
+  {
+   "id": "lights-flickering",
+   "keywords": "اضاءه لمبه نور light flicker bulb الإضاءة ترمش",
+   "title": {
+    "ar": "الإضاءة ترمش",
+    "en": "Flickering lights"
+   },
+   "causes": {
+    "ar": "لمبة أو محول أو توصيلة مرتخية",
+    "en": "Bulb, driver or loose connection"
+   },
+   "fix": {
+    "ar": "بدّل اللمبة، وإن تكرر اطلب كهربائياً",
+    "en": "Swap the bulb; if it continues, book an electrician"
+   },
+   "questions": []
+  },
+  {
+   "id": "water-stain-ceiling",
+   "keywords": "سقف جدار رطوبه نشع stain ceiling damp بقع ماء في السقف أو الجدار",
+   "title": {
+    "ar": "بقع ماء في السقف أو الجدار",
+    "en": "Water stain on ceiling or wall"
+   },
+   "causes": {
+    "ar": "تسريب مواسير أو صرف مكيف أو عزل",
+    "en": "Pipe leak, AC drain or waterproofing"
+   },
+   "fix": {
+    "ar": "أغلق الماء إن زاد البلل وافصل كهرباء المكان",
+    "en": "Shut off water if it spreads and isolate power nearby"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-not-heating",
+   "keywords": "يدفي تدفئه heat heating المكيف لا يدفئ",
+   "title": {
+    "ar": "المكيف لا يدفئ",
+    "en": "AC not heating"
+   },
+   "causes": {
+    "ar": "وضع خاطئ، صمام عكس الدورة، نقص وسيط التبريد",
+    "en": "Wrong mode, reversing valve, low refrigerant"
+   },
+   "fix": {
+    "ar": "اختر وضع Heat وانتظر 10 دقائق، ونظّف الفلتر",
+    "en": "Select Heat, wait 10 minutes and clean the filter"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-indoor-fan-not-working",
+   "keywords": "مروحه داخليه fan blower مروحة المكيف الداخلية لا تدور",
+   "title": {
+    "ar": "مروحة المكيف الداخلية لا تدور",
+    "en": "AC indoor fan not working"
+   },
+   "causes": {
+    "ar": "موتور المروحة أو المكثف أو لوحة التحكم",
+    "en": "Fan motor, capacitor or control board"
+   },
+   "fix": {
+    "ar": "أطفئ الجهاز ولا تحاول تدوير المروحة بيدك",
+    "en": "Switch off and do not turn the fan by hand"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-blows-warm-then-cold",
+   "keywords": "تبريد متقطع ساعات شويه intermittent تبريد المكيف متقطع",
+   "title": {
+    "ar": "تبريد المكيف متقطع",
+    "en": "AC cooling on and off"
+   },
+   "causes": {
+    "ar": "فلتر متسخ، حساس الحرارة، حماية الضاغط",
+    "en": "Dirty filter, sensor, compressor protection"
+   },
+   "fix": {
+    "ar": "نظّف الفلتر وأبعد مصادر الحرارة عن الوحدة",
+    "en": "Clean the filter and keep heat sources away"
+   },
+   "questions": []
+  },
+  {
+   "id": "ac-display-blinking-or-blank",
+   "keywords": "لمبه ترمش شاشه display blinking led لمبة المكيف ترمش أو الشاشة مطفأة",
+   "title": {
+    "ar": "لمبة المكيف ترمش أو الشاشة مطفأة",
+    "en": "AC light blinking or display blank"
+   },
+   "causes": {
+    "ar": "خلل كهربائي أو لوحة التحكم أو كود عطل",
+    "en": "Power glitch, control board or fault code"
+   },
+   "fix": {
+    "ar": "افصل القاطع 5 دقائق ثم أعد التشغيل مرة واحدة",
+    "en": "Turn the breaker off for 5 minutes, then restart once"
+   },
+   "questions": []
+  },
+  {
+   "id": "water-heater-leaking",
+   "keywords": "سخان يسرب leak heater السخان يسرب ماء",
+   "title": {
+    "ar": "السخان يسرب ماء",
+    "en": "Water heater leaking"
+   },
+   "causes": {
+    "ar": "صمام الأمان أو الوصلات أو صدأ الخزان",
+    "en": "Safety valve, fittings or corroded tank"
+   },
+   "fix": {
+    "ar": "أغلق ماء السخان وافصل كهرباءه",
+    "en": "Shut its water supply and power"
+   },
+   "questions": []
+  },
+  {
+   "id": "water-pump-noise",
+   "keywords": "مضخه طرمبه موتور ماء pump مضخة الماء تعمل باستمرار أو مزعجة",
+   "title": {
+    "ar": "مضخة الماء تعمل باستمرار أو مزعجة",
+    "en": "Water pump noisy or always running"
+   },
+   "causes": {
+    "ar": "تسريب، خلل مفتاح الضغط، دخول هواء",
+    "en": "Leak, pressure switch or air in the line"
+   },
+   "fix": {
+    "ar": "تأكد من وجود ماء بالخزان ولا توجد حنفية مفتوحة",
+    "en": "Check the tank has water and no tap is open"
+   },
+   "questions": []
+  },
+  {
+   "id": "no-water",
+   "keywords": "مافيش مياه انقطاع ماء no water انقطاع الماء عن المنزل",
+   "title": {
+    "ar": "انقطاع الماء عن المنزل",
+    "en": "No water at home"
+   },
+   "causes": {
+    "ar": "انقطاع عام، خزان فارغ، تعطل المضخة، محبس مغلق",
+    "en": "Area outage, empty tank, pump failure, closed valve"
+   },
+   "fix": {
+    "ar": "اسأل الجيران أو إدارة المبنى وتأكد من المحبس",
+    "en": "Ask neighbours or management and check the main valve"
+   },
+   "questions": []
+  },
+  {
+   "id": "paint-peeling",
+   "keywords": "دهان بويه تقشر عفن paint mould تقشر الدهان أو ظهور العفن",
+   "title": {
+    "ar": "تقشر الدهان أو ظهور العفن",
+    "en": "Peeling paint or mould"
+   },
+   "causes": {
+    "ar": "رطوبة أو تسريب أو سوء تحضير السطح",
+    "en": "Damp, leak or poor surface preparation"
+   },
+   "fix": {
+    "ar": "هوّ المكان ولا تدهن قبل علاج مصدر الرطوبة",
+    "en": "Ventilate and fix the damp before repainting"
+   },
+   "questions": []
+  },
+  {
+   "id": "door-lock-handle",
+   "keywords": "باب قفل مقبض كالون door lock handle hinge باب أو قفل أو مقبض معطل",
+   "title": {
+    "ar": "باب أو قفل أو مقبض معطل",
+    "en": "Door, lock or handle problem"
+   },
+   "causes": {
+    "ar": "براغٍ مرتخية أو مفصلات غير مضبوطة أو قفل تالف",
+    "en": "Loose screws, misaligned hinges or worn lock"
+   },
+   "fix": {
+    "ar": "لا تستعمل القوة على المفتاح",
+    "en": "Do not force the key"
+   },
+   "questions": []
+  }
+ ],
+ "parts": [
+  {
+   "key": "capacitor",
+   "name": "مكثف التشغيل (الكباستر)",
+   "synonyms": [
+    "كباستر",
+    "كباستور",
+    "كبستر",
+    "بطاريه",
+    "بطاريات",
+    "بطاريا",
+    "capacitor",
+    "مكثف التشغيل"
+   ],
+   "function": "يساعد الضاغط والمروحة على بدء الدوران",
+   "signs": "طنين دون دوران، أو الوحدة الخارجية لا تقوم، أو انتفاخ الكباستر"
+  },
+  {
+   "key": "contactor",
+   "name": "الكونتاكتور (المفتاح المغناطيسي)",
+   "synonyms": [
+    "كونتاكتور",
+    "كنتاكتور",
+    "كونتكتور",
+    "كنتكتور",
+    "كونتكتر",
+    "كنتكتر",
+    "كونتاكتر",
+    "مفتاح مغناطيسي",
+    "contactor"
+   ],
+   "function": "يوصل الكهرباء للضاغط والمروحة الخارجية عند طلب التبريد",
+   "signs": "الوحدة الخارجية لا تعمل، أو طقطقة متكررة، أو تلامسات محروقة"
+  },
+  {
+   "key": "comp",
+   "name": "الضاغط (الكمبروسر / الكباس)",
+   "synonyms": [
+    "ضاغط",
+    "كمبروسر",
+    "كمبريسر",
+    "كبروسر",
+    "كباس",
+    "compressor"
+   ],
+   "function": "يضغط وسيط التبريد ويدفعه في الدائرة",
+   "signs": "ضعف أو انعدام التبريد، صوت عالٍ، فصل متكرر، أو فصل القاطع"
+  },
+  {
+   "key": "outdoor",
+   "name": "الوحدة الخارجية",
+   "synonyms": [
+    "وحده خارجيه",
+    "الوحده الخارجيه",
+    "البرانيه",
+    "الخارجي",
+    "outdoor unit"
+   ],
+   "function": "تطرد الحرارة، وفيها الضاغط والمروحة والمكثف",
+   "signs": "لا تعمل، أو صوت واهتزاز، أو ضعف التبريد"
+  },
+  {
+   "key": "relay",
+   "name": "الريليه والأوفرلود",
+   "synonyms": [
+    "ريليه",
+    "ريلاي",
+    "اوفرلود",
+    "اوفر لود",
+    "relay",
+    "overload"
+   ],
+   "function": "يشغل الضاغط ويحميه من الحرارة والتيار الزائد",
+   "signs": "تكتكة متكررة أو فصل الضاغط بعد ثوانٍ"
+  },
+  {
+   "key": "thermostat",
+   "name": "الثرموستات",
+   "synonyms": [
+    "ثرموستات",
+    "ترموستات",
+    "thermostat",
+    "منظم الحراره"
+   ],
+   "function": "يتحكم في درجة الحرارة",
+   "signs": "لا يفصل، أو لا يعمل التبريد، أو حرارة غير صحيحة"
+  },
+  {
+   "key": "expansion",
+   "name": "صمام التمدد / الأنبوب الشعري",
+   "synonyms": [
+    "صمام التمدد",
+    "بلف التمدد",
+    "شعريه",
+    "كابلري",
+    "كابيلاري",
+    "expansion",
+    "capillary"
+   ],
+   "function": "يخفض ضغط وسيط التبريد قبل المبخر",
+   "signs": "ثلج عند مدخل المبخر أو ضعف تبريد"
+  },
+  {
+   "key": "drier",
+   "name": "فلتر الدائرة (الدراير)",
+   "synonyms": [
+    "دراير",
+    "درير",
+    "فلتر الغاز",
+    "فلتر الفريون",
+    "drier"
+   ],
+   "function": "يزيل الرطوبة والشوائب من دائرة التبريد",
+   "signs": "برودة أو ثلج عليه وضعف تبريد"
+  },
+  {
+   "key": "drainpump",
+   "name": "طلمبة الصرف",
+   "synonyms": [
+    "طلمبه الصرف",
+    "مضخه الصرف",
+    "طرمبه الصرف",
+    "drain pump"
+   ],
+   "function": "ترفع ماء التكثيف في مكيفات الكاسيت والدكت",
+   "signs": "تسريب ماء أو صوت مضخة أو فصل بسبب العوامة"
+  },
+  {
+   "key": "pcb",
+   "name": "لوحة التحكم",
+   "synonyms": [
+    "بورده",
+    "بوردا",
+    "كارت",
+    "كرت",
+    "اللوحه",
+    "لوحه التحكم",
+    "pcb"
+   ],
+   "function": "تتحكم في تشغيل المكيف",
+   "signs": "لا يعمل، أو أكواد أعطال، أو تصرف غير منتظم"
+  },
+  {
+   "key": "motor",
+   "name": "موتور المروحة",
+   "synonyms": [
+    "موتور المروحه",
+    "دينمو المروحه",
+    "ماطور",
+    "مطور المروحه",
+    "fan motor"
+   ],
+   "function": "يدير المروحة",
+   "signs": "المروحة لا تدور، أو صوت، أو سخونة وفصل"
+  },
+  {
+   "key": "blower",
+   "name": "مروحة الوحدة الداخلية (التوربينة)",
+   "synonyms": [
+    "توربينه",
+    "تربينه",
+    "بلور",
+    "blower",
+    "المروحه الداخليه"
+   ],
+   "function": "تدفع الهواء البارد للغرفة",
+   "signs": "هواء ضعيف أو صوت واهتزاز"
+  },
+  {
+   "key": "fan",
+   "name": "ريشة المروحة الخارجية",
+   "synonyms": [
+    "ريشه المروحه",
+    "فراشه",
+    "المروحه الخارجيه",
+    "fan blade"
+   ],
+   "function": "تسحب الهواء لتبريد المكثف",
+   "signs": "صوت احتكاك أو سخونة الضاغط"
+  },
+  {
+   "key": "cond",
+   "name": "المكثف (الرديتر الخارجي)",
+   "synonyms": [
+    "رديتر الخارجي",
+    "كوندنسر",
+    "ملف المكثف",
+    "سربنتينه خارجيه",
+    "condenser"
+   ],
+   "function": "يطرد حرارة المنزل للخارج",
+   "signs": "ضعف تبريد وفصل في الجو الحار"
+  },
+  {
+   "key": "evap",
+   "name": "المبخر (الرديتر الداخلي)",
+   "synonyms": [
+    "مبخر",
+    "رديتر الداخلي",
+    "ردياتير",
+    "رديتر",
+    "الكويل",
+    "evaporator"
+   ],
+   "function": "يمتص حرارة الغرفة",
+   "signs": "ثلج، أو تسريب، أو ضعف تبريد"
+  },
+  {
+   "key": "sensor",
+   "name": "الحساس",
+   "synonyms": [
+    "حساس",
+    "سنسر",
+    "سنسور",
+    "سينسور",
+    "sensor"
+   ],
+   "function": "يقيس الحرارة ويبلغ لوحة التحكم",
+   "signs": "فصل مبكر، أو عدم فصل، أو كود عطل"
+  },
+  {
+   "key": "filter",
+   "name": "فلتر الهواء",
+   "synonyms": [
+    "فلتر",
+    "فلاتر",
+    "المصفي",
+    "filter"
+   ],
+   "function": "يحجز الأتربة",
+   "signs": "هواء ضعيف، رائحة، ثلج أو تنقيط"
+  },
+  {
+   "key": "drain",
+   "name": "خرطوم الصرف",
+   "synonyms": [
+    "خرطوم الصرف",
+    "هوز الصرف",
+    "لي الصرف",
+    "ماسوره الصرف",
+    "ليّ",
+    "drain"
+   ],
+   "function": "يصرف ماء التكثيف",
+   "signs": "تنقيط الماء داخل الغرفة"
+  },
+  {
+   "key": "valve",
+   "name": "الصمام الرباعي",
+   "synonyms": [
+    "صمام رباعي",
+    "الصمام الرباعي",
+    "بلف رباعي",
+    "ريفيرس",
+    "4-way"
+   ],
+   "function": "يعكس الدورة للتبريد أو التدفئة",
+   "signs": "لا يدفئ، أو يعطي بارداً وقت التدفئة"
+  },
+  {
+   "key": "remote",
+   "name": "الريموت",
+   "synonyms": [
+    "ريموت",
+    "الكنترول",
+    "remote"
+   ],
+   "function": "يرسل الأوامر للمكيف",
+   "signs": "لا يستجيب، غالباً البطاريات"
+  }
+ ],
+ "spots": {
+  "filter": {
+   "name": {
+    "ar": "فلتر الهواء",
+    "en": "Air filter"
+   },
+   "box": [
+    640,
+    65,
+    350,
+    80
+   ],
+   "use": {
+    "ar": "يحجز الأتربة",
+    "en": "Traps dust"
+   }
+  },
+  "evap": {
+   "name": {
+    "ar": "ملف المبخر",
+    "en": "Evaporator coil"
+   },
+   "box": [
+    570,
+    130,
+    560,
+    130
+   ],
+   "use": {
+    "ar": "يمتص حرارة الغرفة",
+    "en": "Absorbs room heat"
+   }
+  },
+  "blower": {
+   "name": {
+    "ar": "مروحة الوحدة الداخلية",
+    "en": "Blower fan"
+   },
+   "box": [
+    415,
+    255,
+    430,
+    80
+   ],
+   "use": {
+    "ar": "تدفع الهواء",
+    "en": "Moves air"
+   }
+  },
+  "sensor": {
+   "name": {
+    "ar": "حساس حرارة الغرفة",
+    "en": "Room temperature sensor"
+   },
+   "box": [
+    1045,
+    40,
+    160,
+    110
+   ],
+   "use": {
+    "ar": "يقيس حرارة الغرفة",
+    "en": "Reads room temperature"
+   }
+  },
+  "pcb": {
+   "name": {
+    "ar": "لوحة التحكم الداخلية",
+    "en": "Indoor PCB"
+   },
+   "box": [
+    1150,
+    275,
+    250,
+    135
+   ],
+   "use": {
+    "ar": "تتحكم في التشغيل",
+    "en": "Controls operation"
+   }
+  },
+  "drain": {
+   "name": {
+    "ar": "ماسورة الصرف",
+    "en": "Drain pipe"
+   },
+   "box": [
+    870,
+    545,
+    195,
+    35
+   ],
+   "use": {
+    "ar": "تصرّف ماء التكثيف",
+    "en": "Removes condensate"
+   }
+  },
+  "motor": {
+   "name": {
+    "ar": "موتور المروحة الخارجية",
+    "en": "Outdoor fan motor"
+   },
+   "box": [
+    665,
+    700,
+    100,
+    150
+   ],
+   "use": {
+    "ar": "يدير المروحة الخارجية",
+    "en": "Drives outdoor fan"
+   }
+  },
+  "fan": {
+   "name": {
+    "ar": "ريشة المكثف",
+    "en": "Condenser fan blade"
+   },
+   "box": [
+    450,
+    650,
+    180,
+    230
+   ],
+   "use": {
+    "ar": "تبرّد ملف المكثف",
+    "en": "Cools the condenser"
+   }
+  },
+  "cond": {
+   "name": {
+    "ar": "ملف المكثف",
+    "en": "Condenser coil"
+   },
+   "box": [
+    600,
+    625,
+    280,
+    260
+   ],
+   "use": {
+    "ar": "يطرد الحرارة",
+    "en": "Rejects heat"
+   }
+  },
+  "comp": {
+   "name": {
+    "ar": "الضاغط",
+    "en": "Compressor"
+   },
+   "box": [
+    915,
+    695,
+    140,
+    220
+   ],
+   "use": {
+    "ar": "يضغط وسيط التبريد",
+    "en": "Compresses refrigerant"
+   }
+  },
+  "front": {
+   "name": {
+    "ar": "الغطاء الأمامي",
+    "en": "Front panel"
+   },
+   "box": [
+    95,
+    25,
+    540,
+    200
+   ],
+   "use": {
+    "ar": "يغطي الوحدة ويوجّه دخول الهواء",
+    "en": "Covers the unit and lets air in"
+   }
+  },
+  "pan": {
+   "name": {
+    "ar": "حوض التصريف (حسب تسمية الرسم)",
+    "en": "Drain pan (as labelled)"
+   },
+   "box": [
+    1185,
+    110,
+    80,
+    70
+   ],
+   "use": {
+    "ar": "يجمع ماء التكثيف",
+    "en": "Collects condensate"
+   }
+  },
+  "coverR": {
+   "name": {
+    "ar": "الغطاء الجانبي الأيمن",
+    "en": "Right side cover"
+   },
+   "box": [
+    1185,
+    182,
+    80,
+    80
+   ],
+   "use": {
+    "ar": "يحمي جانب الوحدة",
+    "en": "Protects the side"
+   }
+  },
+  "coverL": {
+   "name": {
+    "ar": "الغطاء الجانبي الأيسر",
+    "en": "Left side cover"
+   },
+   "box": [
+    170,
+    232,
+    95,
+    140
+   ],
+   "use": {
+    "ar": "يحمي جانب الوحدة",
+    "en": "Protects the side"
+   }
+  },
+  "louver": {
+   "name": {
+    "ar": "ريشة توجيه الهواء",
+    "en": "Louver"
+   },
+   "box": [
+    410,
+    362,
+    470,
+    28
+   ],
+   "use": {
+    "ar": "توجّه الهواء لأعلى وأسفل",
+    "en": "Directs air up and down"
+   }
+  },
+  "blade": {
+   "name": {
+    "ar": "الريش الأفقية",
+    "en": "Horizontal air flow blade"
+   },
+   "box": [
+    420,
+    392,
+    450,
+    45
+   ],
+   "use": {
+    "ar": "تنظم اتجاه الهواء",
+    "en": "Steers airflow"
+   }
+  },
+  "plate": {
+   "name": {
+    "ar": "لوح التثبيت على الحائط",
+    "en": "Mounting plate"
+   },
+   "box": [
+    360,
+    445,
+    590,
+    80
+   ],
+   "use": {
+    "ar": "يحمل الوحدة الداخلية",
+    "en": "Holds the indoor unit"
+   }
+  },
+  "template": {
+   "name": {
+    "ar": "قالب التركيب",
+    "en": "Installation template"
+   },
+   "box": [
+    380,
+    528,
+    270,
+    55
+   ],
+   "use": {
+    "ar": "يحدد أماكن التثبيت",
+    "en": "Marks fixing points"
+   }
+  },
+  "display": {
+   "name": {
+    "ar": "لوحة العرض",
+    "en": "Display board"
+   },
+   "box": [
+    1068,
+    398,
+    225,
+    50
+   ],
+   "use": {
+    "ar": "تعرض الحرارة والأكواد",
+    "en": "Shows temperature and codes"
+   }
+  },
+  "harness": {
+   "name": {
+    "ar": "ضفيرة الأسلاك الداخلية",
+    "en": "Indoor wiring harness"
+   },
+   "box": [
+    1078,
+    455,
+    170,
+    52
+   ],
+   "use": {
+    "ar": "توصل القطع كهربائياً",
+    "en": "Connects electrical parts"
+   }
+  },
+  "cable": {
+   "name": {
+    "ar": "كابل الاتصال",
+    "en": "Communication cable"
+   },
+   "box": [
+    1085,
+    515,
+    165,
+    62
+   ],
+   "use": {
+    "ar": "يربط الوحدتين",
+    "en": "Links both units"
+   }
+  },
+  "grille": {
+   "name": {
+    "ar": "شبكة الوحدة الخارجية",
+    "en": "Front grille"
+   },
+   "box": [
+    180,
+    600,
+    270,
+    340
+   ],
+   "use": {
+    "ar": "تحمي المروحة",
+    "en": "Guards the fan"
+   }
+  },
+  "valve": {
+   "name": {
+    "ar": "الصمام الرباعي",
+    "en": "4-way valve"
+   },
+   "box": [
+    945,
+    635,
+    90,
+    70
+   ],
+   "use": {
+    "ar": "يعكس دورة التبريد للتدفئة",
+    "en": "Reverses the cycle for heating"
+   }
+  },
+  "acc": {
+   "name": {
+    "ar": "مجمّع السائل",
+    "en": "Accumulator"
+   },
+   "box": [
+    1060,
+    690,
+    52,
+    170
+   ],
+   "use": {
+    "ar": "يمنع وصول السائل للضاغط",
+    "en": "Keeps liquid out of the compressor"
+   }
+  },
+  "ebox": {
+   "name": {
+    "ar": "غطاء علبة الكهرباء",
+    "en": "Electrical box cover"
+   },
+   "box": [
+    1120,
+    645,
+    125,
+    75
+   ],
+   "use": {
+    "ar": "يحمي الأجزاء الكهربائية",
+    "en": "Protects electrics"
+   }
+  },
+  "opcb": {
+   "name": {
+    "ar": "لوحة الوحدة الخارجية",
+    "en": "Outdoor PCB"
+   },
+   "box": [
+    1138,
+    724,
+    80,
+    80
+   ],
+   "use": {
+    "ar": "تتحكم في الضاغط والمروحة",
+    "en": "Controls compressor and fan"
+   }
+  },
+  "term": {
+   "name": {
+    "ar": "روزتة التوصيل",
+    "en": "Terminal block"
+   },
+   "box": [
+    1138,
+    806,
+    80,
+    38
+   ],
+   "use": {
+    "ar": "نقاط توصيل الكهرباء",
+    "en": "Power connection points"
+   }
+  },
+  "oharness": {
+   "name": {
+    "ar": "ضفيرة الأسلاك الخارجية",
+    "en": "Outdoor wiring harness"
+   },
+   "box": [
+    1140,
+    846,
+    150,
+    95
+   ],
+   "use": {
+    "ar": "توصل قطع الوحدة الخارجية",
+    "en": "Wires the outdoor parts"
+   }
+  },
+  "base": {
+   "name": {
+    "ar": "قاعدة الوحدة الخارجية",
+    "en": "Base pan"
+   },
+   "box": [
+    578,
+    925,
+    290,
+    60
+   ],
+   "use": {
+    "ar": "تحمل مكونات الوحدة",
+    "en": "Carries the outdoor parts"
+   }
+  },
+  "screws": {
+   "name": {
+    "ar": "البراغي والمثبتات",
+    "en": "Screws and fasteners"
+   },
+   "box": [
+    305,
+    945,
+    170,
+    45
+   ],
+   "use": {
+    "ar": "تثبت الأغطية والقطع",
+    "en": "Fix covers and parts"
+   }
+  },
+  "pads": {
+   "name": {
+    "ar": "مخدات منع الاهتزاز",
+    "en": "Rubber vibration pads"
+   },
+   "box": [
+    965,
+    930,
+    60,
+    40
+   ],
+   "use": {
+    "ar": "تقلل الاهتزاز والصوت",
+    "en": "Reduce vibration and noise"
+   }
+  }
+ },
+ "causes": {
+  "cool": [
+   {
+    "part": "filter",
+    "why": {
+     "ar": "انسداد الفلتر يقلل تدفق الهواء",
+     "en": "A clogged filter limits airflow"
+    }
+   },
+   {
+    "part": "cond",
+    "why": {
+     "ar": "اتساخ المكثف يمنع طرد الحرارة",
+     "en": "A dirty condenser cannot reject heat"
+    }
+   },
+   {
+    "part": "comp",
+    "why": {
+     "ar": "خلل الضاغط أو نقص الفريون، ويلزم فني",
+     "en": "Compressor fault or low refrigerant; needs a technician"
+    }
+   }
+  ],
+  "leak": [
+   {
+    "part": "drain",
+    "why": {
+     "ar": "انسداد الصرف يرجع الماء للداخل",
+     "en": "A blocked drain backs water up"
+    }
+   },
+   {
+    "part": "filter",
+    "why": {
+     "ar": "ضعف الهواء قد يسبب تجمد الملف ثم التنقيط",
+     "en": "Poor airflow can ice the coil, which then drips"
+    }
+   }
+  ],
+  "noise": [
+   {
+    "part": "blower",
+    "why": {
+     "ar": "أتربة أو عدم اتزان في المروحة",
+     "en": "Dust build-up or imbalance"
+    }
+   },
+   {
+    "part": "fan",
+    "why": {
+     "ar": "ريشة متضررة أو جسم عالق",
+     "en": "Damaged blade or obstruction"
+    }
+   },
+   {
+    "part": "motor",
+    "why": {
+     "ar": "تآكل محمل الموتور",
+     "en": "Worn motor bearing"
+    }
+   }
+  ],
+  "off": [
+   {
+    "part": "pcb",
+    "why": {
+     "ar": "خلل محتمل في لوحة التحكم",
+     "en": "Possible control board fault"
+    }
+   },
+   {
+    "part": "sensor",
+    "why": {
+     "ar": "قراءة خاطئة من الحساس قد توقف التشغيل",
+     "en": "A wrong sensor reading can stop the unit"
+    }
+   }
+  ]
+ },
+ "diagrams": {
+  "ac-not-cooling": {
+   "parts": [
+    "filter",
+    "cond",
+    "comp",
+    "evap"
+   ],
+   "image": "ac-not-cooling.webp"
+  },
+  "ac-water-leak": {
+   "parts": [
+    "drain",
+    "pan",
+    "filter",
+    "evap"
+   ],
+   "image": "ac-water-leak.webp"
+  },
+  "ac-strange-noise": {
+   "parts": [
+    "blower",
+    "motor",
+    "fan",
+    "comp"
+   ],
+   "image": "ac-strange-noise.webp"
+  },
+  "ac-not-turning-on": {
+   "parts": [
+    "pcb",
+    "term",
+    "display"
+   ],
+   "image": "ac-not-turning-on.webp"
+  },
+  "ac-remote-blinking-error-code": {
+   "parts": [
+    "display",
+    "pcb",
+    "sensor"
+   ],
+   "image": "ac-remote-blinking-error-code.webp"
+  },
+  "ac-keeps-switching-off": {
+   "parts": [
+    "sensor",
+    "filter",
+    "comp",
+    "pcb"
+   ],
+   "image": "ac-keeps-switching-off.webp"
+  },
+  "ac-weak-airflow": {
+   "parts": [
+    "filter",
+    "blower",
+    "louver"
+   ],
+   "image": "ac-weak-airflow.webp"
+  },
+  "ac-ice-on-coil": {
+   "parts": [
+    "evap",
+    "filter",
+    "blower"
+   ],
+   "image": "ac-ice-on-coil.webp"
+  },
+  "ac-bad-smell": {
+   "parts": [
+    "filter",
+    "evap",
+    "drain"
+   ],
+   "image": "ac-bad-smell.webp"
+  },
+  "ac-high-electricity-bill": {
+   "parts": [
+    "filter",
+    "cond",
+    "evap"
+   ],
+   "image": "ac-high-electricity-bill.webp"
+  },
+  "ac-remote-not-working": {
+   "parts": [
+    "display"
+   ],
+   "image": "ac-remote-not-working.webp"
+  },
+  "outdoor-unit-not-running": {
+   "parts": [
+    "motor",
+    "fan",
+    "comp",
+    "opcb"
+   ],
+   "image": "outdoor-unit-not-running.webp"
+  },
+  "ac-not-heating": {
+   "parts": [
+    "valve",
+    "comp",
+    "filter"
+   ],
+   "image": "ac-not-heating.webp"
+  },
+  "ac-indoor-fan-not-working": {
+   "parts": [
+    "blower",
+    "pcb"
+   ],
+   "image": "ac-indoor-fan-not-working.webp"
+  },
+  "ac-blows-warm-then-cold": {
+   "parts": [
+    "filter",
+    "sensor",
+    "comp"
+   ],
+   "image": "ac-blows-warm-then-cold.webp"
+  },
+  "ac-display-blinking-or-blank": {
+   "parts": [
+    "display",
+    "pcb"
+   ],
+   "image": "ac-display-blinking-or-blank.webp"
+  },
+  "in-temp": {
+   "parts": [
+    "sensor",
+    "display"
+   ],
+   "image": "in-temp.webp"
+  },
+  "in-clean": {
+   "parts": [
+    "filter",
+    "evap",
+    "cond"
+   ],
+   "image": "in-clean.webp"
+  },
+  "in-gas": {
+   "parts": [
+    "comp",
+    "evap",
+    "cond",
+    "valve"
+   ],
+   "image": "in-gas.webp",
+   "schematic": "in-gas-schematic.svg"
+  },
+  "in-inverter": {
+   "parts": [
+    "comp",
+    "opcb"
+   ],
+   "image": "in-inverter.webp"
+  },
+  "in-compressor": {
+   "parts": [
+    "comp",
+    "acc"
+   ],
+   "image": "in-compressor.webp",
+   "schematic": "in-compressor-schematic.svg"
+  },
+  "in-capacitor": {
+   "parts": [
+    "motor",
+    "comp"
+   ],
+   "image": "in-capacitor.webp",
+   "schematic": "in-capacitor-schematic.svg"
+  },
+  "in-install": {
+   "parts": [
+    "plate",
+    "template",
+    "drain",
+    "base"
+   ],
+   "image": "in-install.webp"
+  },
+  "in-humid": {
+   "parts": [
+    "drain",
+    "filter",
+    "evap"
+   ],
+   "image": "in-humid.webp"
+  },
+  "in-modes": {
+   "parts": [
+    "display"
+   ],
+   "image": "in-modes.webp"
+  },
+  "part-filter": {
+   "parts": [
+    "filter"
+   ],
+   "image": "part-filter.webp"
+  },
+  "part-evap": {
+   "parts": [
+    "evap"
+   ],
+   "image": "part-evap.webp"
+  },
+  "part-blower": {
+   "parts": [
+    "blower"
+   ],
+   "image": "part-blower.webp"
+  },
+  "part-sensor": {
+   "parts": [
+    "sensor"
+   ],
+   "image": "part-sensor.webp"
+  },
+  "part-pcb": {
+   "parts": [
+    "pcb"
+   ],
+   "image": "part-pcb.webp"
+  },
+  "part-drain": {
+   "parts": [
+    "drain"
+   ],
+   "image": "part-drain.webp"
+  },
+  "part-motor": {
+   "parts": [
+    "motor"
+   ],
+   "image": "part-motor.webp"
+  },
+  "part-fan": {
+   "parts": [
+    "fan"
+   ],
+   "image": "part-fan.webp"
+  },
+  "part-cond": {
+   "parts": [
+    "cond"
+   ],
+   "image": "part-cond.webp"
+  },
+  "part-comp": {
+   "parts": [
+    "comp"
+   ],
+   "image": "part-comp.webp"
+  },
+  "part-front": {
+   "parts": [
+    "front"
+   ],
+   "image": "part-front.webp"
+  },
+  "part-pan": {
+   "parts": [
+    "pan"
+   ],
+   "image": "part-pan.webp"
+  },
+  "part-coverR": {
+   "parts": [
+    "coverR"
+   ],
+   "image": "part-coverR.webp"
+  },
+  "part-coverL": {
+   "parts": [
+    "coverL"
+   ],
+   "image": "part-coverL.webp"
+  },
+  "part-louver": {
+   "parts": [
+    "louver"
+   ],
+   "image": "part-louver.webp"
+  },
+  "part-blade": {
+   "parts": [
+    "blade"
+   ],
+   "image": "part-blade.webp"
+  },
+  "part-plate": {
+   "parts": [
+    "plate"
+   ],
+   "image": "part-plate.webp"
+  },
+  "part-template": {
+   "parts": [
+    "template"
+   ],
+   "image": "part-template.webp"
+  },
+  "part-display": {
+   "parts": [
+    "display"
+   ],
+   "image": "part-display.webp"
+  },
+  "part-harness": {
+   "parts": [
+    "harness"
+   ],
+   "image": "part-harness.webp"
+  },
+  "part-cable": {
+   "parts": [
+    "cable"
+   ],
+   "image": "part-cable.webp"
+  },
+  "part-grille": {
+   "parts": [
+    "grille"
+   ],
+   "image": "part-grille.webp"
+  },
+  "part-valve": {
+   "parts": [
+    "valve"
+   ],
+   "image": "part-valve.webp"
+  },
+  "part-acc": {
+   "parts": [
+    "acc"
+   ],
+   "image": "part-acc.webp"
+  },
+  "part-ebox": {
+   "parts": [
+    "ebox"
+   ],
+   "image": "part-ebox.webp"
+  },
+  "part-opcb": {
+   "parts": [
+    "opcb"
+   ],
+   "image": "part-opcb.webp"
+  },
+  "part-term": {
+   "parts": [
+    "term"
+   ],
+   "image": "part-term.webp"
+  },
+  "part-oharness": {
+   "parts": [
+    "oharness"
+   ],
+   "image": "part-oharness.webp"
+  },
+  "part-base": {
+   "parts": [
+    "base"
+   ],
+   "image": "part-base.webp"
+  },
+  "part-screws": {
+   "parts": [
+    "screws"
+   ],
+   "image": "part-screws.webp"
+  },
+  "part-pads": {
+   "parts": [
+    "pads"
+   ],
+   "image": "part-pads.webp"
+  }
+ }
+}

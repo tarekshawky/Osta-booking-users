@@ -1,0 +1,23 @@
+.chat { display: flex; flex-direction: column; min-height: 0; flex: 1; color: #e8f4ff; }
+.log { position: relative; flex: 1; min-height: 120px; overflow: auto; margin: 8px 0; font-size: 14px; line-height: 1.75; }
+.msg { margin: 6px 0; padding: 8px 12px; border-radius: 14px; border: 1px solid #27498c; background: #081844; white-space: pre-line; }
+.me { background: #16306f; margin-inline-start: 36px; }
+.warn { border-color: #e5484d; box-shadow: 0 0 16px rgba(229, 72, 77, 0.45); }
+.figure { margin: 6px 0; }
+.figure a { display: block; width: fit-content; max-width: 100%; }
+.figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: 210px; border-radius: 12px; background: #fff; margin-bottom: 4px; }
+.figure figcaption { font-size: 12.5px; color: #9fc0ee; }
+.matches { list-style: none; margin: 6px 0; padding: 0; }
+.matches li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 7px 12px; border-bottom: 1px solid #27498c; }
+.matches a { color: #5fe3ff; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.chip, .book, .wa, .form button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #27498c; font-weight: 700; cursor: pointer; }
+.chip { background: #061231; color: #e8f4ff; }
+.handoff { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.handoff > * { flex: 1 1 140px; text-align: center; font-size: 13.5px; }
+.book, .form button { background: #f5821f; border-color: #f5821f; color: #08122e; }
+.wa { background: #25d366; border-color: #25d366; color: #06361b; }
+.form { display: flex; gap: 8px; }
+.form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid #27498c; background: #061231; color: #fff; font-size: 16px; }
+.form input:focus { outline: 0; border-color: #5fe3ff; box-shadow: 0 0 0 3px rgba(95, 227, 255, 0.25); }
+.form button:disabled { opacity: 0.5; cursor: default; }
