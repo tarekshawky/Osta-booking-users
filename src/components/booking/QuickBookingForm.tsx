@@ -10,10 +10,7 @@ import { track } from "@/lib/analytics";
 import { measureEvent } from "@/lib/measure";
 import { API_BASE } from "@/lib/cms";
 import { shrinkPhoto } from "@/lib/shrinkPhoto";
-import {
-  EMIRATES, LAST_PAGE_KEY, MAX_PHOTOS, PREFILL_KEY, SERVICE_CHOICES, emirateFromPath, formProblems, linkInside, whatsappMessage, whatsappUrl,
-  type BookingForm, type FieldKey, type Prefill,
-} from "@/lib/quickBooking";
+import { EMIRATES, LAST_PAGE_KEY, MAX_PHOTOS, PREFILL_KEY, SERVICE_CHOICES, emirateFromPath, formProblems, linkInside, whatsappMessage, whatsappUrl, type BookingForm, type FieldKey, type Prefill, uaeMobileDigits } from "@/lib/quickBooking";
 
 const EMPTY: BookingForm = { service: "", fullName: "", phone: "", emirate: "", area: "", unit: "", address: "", mapUrl: "", details: "" };
 
@@ -24,7 +21,7 @@ const PROBLEMS: Record<FieldKey, { en: string; ar: string }> = {
   when: { en: "Check the appointment date and time.", ar: "راجع تاريخ ووقت الموعد." },
   emirate: { en: "Choose your emirate.", ar: "اختر الإمارة." },
   fullName: { en: "Write your full name.", ar: "اكتب اسمك الكامل." },
-  phone: { en: "Write a mobile number we can reach, for example 050 123 4567.", ar: "اكتب رقم موبايل نقدر نوصلك عليه، مثلاً 050 123 4567." },
+  phone: { en: "Write your UAE mobile number after +971, for example 50 123 4567.", ar: "اكتب رقم موبايلك الإماراتي بعد +971، مثلاً 50 123 4567." },
 };
 
 const pointOf = (url: string) => /[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(url);
@@ -280,7 +277,10 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
                 <div id="qb-phone" className="mt-3">
                   <label className={LABEL}>
                     {t("Mobile / WhatsApp number", "رقم الموبايل / واتساب")}
-                    <input dir="ltr" type="tel" inputMode="tel" value={form.phone} onChange={(e) => set({ phone: e.target.value })} maxLength={30} autoComplete="tel" placeholder="050 123 4567" aria-invalid={problems.includes("phone")} className={INPUT} />
+                    <span dir="ltr" className="flex items-center gap-2">
+                      <span aria-hidden="true">+971</span>
+                      <input type="tel" inputMode="numeric" value={uaeMobileDigits(form.phone)} onChange={(e) => { const d = uaeMobileDigits(e.target.value); set({ phone: d && `+971${d}` }); }} autoComplete="tel-national" placeholder="50 123 4567" aria-invalid={problems.includes("phone")} className={INPUT} />
+                    </span>
                   </label>
                   {problem("phone")}
                 </div>

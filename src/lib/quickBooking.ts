@@ -68,6 +68,14 @@ export function normalisePhone(raw: string): string | null {
   return international !== null && /^[1-9]\d{7,14}$/.test(international) && !international.startsWith("971") ? `+${international}` : null;
 }
 
+// The digits after a fixed +971, from whatever is typed or pasted: "050 123 4567", "+971 50 123 4567" or Arabic digits.
+export function uaeMobileDigits(input: string): string {
+  let d = westernDigits(input).replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("971")) d = d.slice(3);
+  return d.replace(/^0+/, "").slice(0, 9);
+}
+
 export function isMapsUrl(value: string): boolean {
   try {
     const u = new URL(value);

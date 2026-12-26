@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookServiceLink, bookingLink, emirateFromPath, formProblems, linkInside, normalisePhone, whatsappMessage, whatsappUrl, type BookingForm } from "./quickBooking";
+import { bookServiceLink, bookingLink, emirateFromPath, formProblems, linkInside, normalisePhone, uaeMobileDigits, whatsappMessage, whatsappUrl, type BookingForm } from "./quickBooking";
 
 const form: BookingForm = { service: "AC Repair", fullName: "Test Person", phone: "050 123 4567", emirate: "Ajman", area: "Al Rashidiya", unit: "", address: "", mapUrl: "", details: "" };
 
@@ -48,6 +48,11 @@ describe("checks", () => {
     expect(linkInside("My home https://maps.app.goo.gl/abc")).toBe("https://maps.app.goo.gl/abc");
   });
   it("reads Arabic digits", () => expect(normalisePhone("٠٥٠١٢٣٤٥٦٧")).toBe("+971501234567"));
+  it("keeps only the digits that follow +971", () => {
+    for (const typed of ["501234567", "050 123 4567", "+971 50 123 4567", "00971501234567", "٠٥٠١٢٣٤٥٦٧"]) expect(uaeMobileDigits(typed), typed).toBe("501234567");
+    expect(uaeMobileDigits("abc+-")).toBe("");
+    expect(uaeMobileDigits("5012345678999")).toBe("501234567");
+  });
 });
 
 describe("the WhatsApp message", () => {

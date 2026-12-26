@@ -17,7 +17,7 @@ import type { MaintenanceData, PricingConfig } from "@/lib/api";
 import { AC_TYPES, TILES, appointmentProblem, estimate, pickPrices, suggestPackage, type AppointmentType, type AcType, type Choice, type PriceData, type PropertyType, type TileKey } from "@/lib/bookingEstimate";
 import { bookingFaq, fromPrice } from "@/lib/bookingCopy";
 import {
-  EMIRATES, LAST_PAGE_KEY, MAX_PHOTOS, PREFILL_KEY, emirateFromPath, formProblems, linkInside, whatsappMessage, whatsappUrl,
+  EMIRATES, LAST_PAGE_KEY, MAX_PHOTOS, PREFILL_KEY, emirateFromPath, formProblems, linkInside, uaeMobileDigits, whatsappMessage, whatsappUrl,
   type BookingForm, type FieldKey, type Prefill,
 } from "@/lib/quickBooking";
 
@@ -60,7 +60,7 @@ const PROBLEMS: Record<FieldKey, Named> = {
   emirate: { en: "Choose your emirate.", ar: "اختر الإمارة." },
   when: { en: "Check the appointment date and time.", ar: "راجع تاريخ ووقت الموعد." },
   fullName: { en: "Write your name.", ar: "اكتب اسمك." },
-  phone: { en: "Write a mobile number we can reach, for example 050 123 4567.", ar: "اكتب رقم هاتف يمكننا الوصول إليه، مثلاً 050 123 4567." },
+  phone: { en: "Write your UAE mobile number after +971, for example 50 123 4567.", ar: "اكتب رقم موبايلك الإماراتي بعد +971، مثلاً 50 123 4567." },
 };
 
 const TYPE_NAMES: Record<AppointmentType, Named> = {
@@ -221,7 +221,7 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
     return [priceNote, total].filter(Boolean).join(" · ").slice(0, 300);
   };
   const form = (): BookingForm => ({
-    service: serviceText, fullName: typed.fullName, phone: typed.phone, emirate: choice.emirate, area: typed.area, unit: typed.unit, address: typed.address, mapUrl: typed.mapUrl, details: details(),
+    service: serviceText, fullName: typed.fullName, phone: typed.phone && `+971${typed.phone}`, emirate: choice.emirate, area: typed.area, unit: typed.unit, address: typed.address, mapUrl: typed.mapUrl, details: details(),
   });
 
   function locate() {
@@ -372,7 +372,7 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
     { label: t("TRN", "الرقم الضريبي"), value: company ? typed.trn : "" },
     { label: company ? t("Contact person", "الشخص المسؤول") : t("Name", "الاسم"), value: typed.fullName },
     { label: t("Job title", "المسمى الوظيفي"), value: company ? typed.job : "" },
-    { label: t("Mobile", "الهاتف"), value: typed.phone, dir: "ltr" },
+    { label: t("Mobile", "الهاتف"), value: typed.phone && `+971 ${typed.phone}`, dir: "ltr" },
     { label: t("Address", "العنوان"), value: [typed.area, typed.unit, typed.address].map((v) => v.trim()).filter(Boolean).join(lang === "ar" ? "، " : ", ") },
     { label: t("Location", "الموقع"), value: typed.mapUrl.trim() ? t("Map link added", "تمت إضافة رابط الخريطة") : "" },
   ].filter((row) => row.value.trim());
@@ -516,7 +516,17 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
                   )}
                   <div className={s.row}>
                     <div id="qb-fullName" style={{ flex: 1, minWidth: 140 }}>{field(company ? t("Contact person", "اسم الشخص المسؤول") : t("Name", "الاسم"), "fullName", { autoComplete: "name", maxLength: 80 })}{problem("fullName")}</div>
-                    <div id="qb-phone" style={{ flex: 1, minWidth: 140 }}>{field(t("Mobile / WhatsApp", "رقم الهاتف / واتساب"), "phone", { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", maxLength: 30, placeholder: "050 123 4567" })}{problem("phone")}</div>
+                    <div id="qb-phone" style={{ flex: 1, minWidth: 140 }}>
+                      <label className={s.label}>
+                        {t("Mobile / WhatsApp", "رقم الهاتف / واتساب")}
+                        {/* +971 is fixed in front; only digits can follow it. No maxLength: a pasted number is trimmed instead of cut short. */}
+                        <span className={s.uae}>
+                          <span aria-hidden="true">+971</span>
+                          <input type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="50 123 4567" value={typed.phone} onChange={(e) => type({ phone: uaeMobileDigits(e.target.value) })} />
+                        </span>
+                      </label>
+                      {problem("phone")}
+                    </div>
                   </div>
                   <div className={s.row}>
                     {field(t("Area", "المنطقة"), "area", { autoComplete: "address-level2" })}

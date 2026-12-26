@@ -85,6 +85,10 @@
 .label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; flex: 1; min-width: 140px; }
 .label input, .label textarea { min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; padding: 8px 12px; min-width: 0; width: 100%; background: var(--field); color: var(--ink); font-size: 16px; }
 .label input:focus, .label textarea:focus { outline: 2px solid #6ec6ff; }
+.uae { display: flex; direction: ltr; align-items: stretch; border: 1px solid var(--edge); border-radius: 10px; background: var(--field); color: var(--ink); overflow: hidden; }
+.uae:focus-within { outline: 2px solid #6ec6ff; }
+.uae > span { display: flex; align-items: center; padding: 0 12px; font-size: 16px; border-right: 1px solid var(--edge); }
+.label .uae input, .label .uae input:focus { min-height: 42px; border: 0; background: transparent; outline: none; }
 
 .total { font-size: 42px; font-weight: 800; text-align: center; margin: 4px 0; }
 .go { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border: 0; border-radius: 12px; background: #f5821f; color: #08122e; font-weight: 800; font-size: 17px; cursor: pointer; text-decoration: none; }
