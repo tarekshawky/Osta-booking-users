@@ -64,6 +64,9 @@
 .muted { color: var(--muted); font-size: 13px; line-height: 1.7; }
 .good { color: var(--good); }
 .rule { border-top: 2px dashed var(--edge); padding-top: 8px; }
+.who { margin: 0; }
+.who dd { margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: end; }
+.who dt { flex-shrink: 0; }
 .error { color: #ff9b9b; font-size: 13px; font-weight: 600; }
 :global(html[data-theme="light"]) .error { color: #b42318; }
 

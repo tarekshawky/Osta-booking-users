@@ -366,6 +366,17 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
       </>
     );
 
+  // Who the estimate is for, shown on it as it is typed. Only the boxes that are filled.
+  const who = [
+    { label: t("Company", "الشركة"), value: company ? typed.company : "" },
+    { label: t("TRN", "الرقم الضريبي"), value: company ? typed.trn : "" },
+    { label: company ? t("Contact person", "الشخص المسؤول") : t("Name", "الاسم"), value: typed.fullName },
+    { label: t("Job title", "المسمى الوظيفي"), value: company ? typed.job : "" },
+    { label: t("Mobile", "الهاتف"), value: typed.phone, dir: "ltr" },
+    { label: t("Address", "العنوان"), value: [typed.area, typed.unit, typed.address].map((v) => v.trim()).filter(Boolean).join(lang === "ar" ? "، " : ", ") },
+    { label: t("Location", "الموقع"), value: typed.mapUrl.trim() ? t("Map link added", "تمت إضافة رابط الخريطة") : "" },
+  ].filter((row) => row.value.trim());
+
   const problem = (k: FieldKey) => (problems.includes(k) ? <p role="alert" className={s.error}>{PROBLEMS[k][lang]}</p> : null);
   const toggle = <K extends string>(value: K, current: K, label: string, onClick: () => void) => (
     <button key={value} type="button" aria-pressed={current === value} className={s.pick} onClick={onClick}>{label}</button>
@@ -581,6 +592,16 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
                 <section className={`${s.card} ${s.invoice}`}>
                   <h2><span className={s.live} />{t("Your live estimate", "فاتورتك المباشرة")}</h2>
                   <div className={s.muted}>{summary}</div>
+                  {who.length > 0 && (
+                    <dl className={`${s.rule} ${s.who}`}>
+                      {who.map((row) => (
+                        <div key={row.label} className={s.split}>
+                          <dt className={s.muted}>{row.label}</dt>
+                          <dd dir={row.dir ?? "auto"}>{row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
                   {!choice.emirate && <p className={s.muted}>{t("Choose your emirate to see prices.", "اختر الإمارة لعرض الأسعار.")}</p>}
                   {est.lines.map((l) => (
                     <div key={l.key} className={s.rule}>
