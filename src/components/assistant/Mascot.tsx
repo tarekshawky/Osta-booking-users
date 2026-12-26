@@ -31,7 +31,7 @@ export function Mascot({ mood, label }: { mood: Mood; label?: string }) {
         </g>
         <g className={s.hn}>{pic("mascot-hand")}</g>
         <g className={s.kb}>
-          <rect x="98" y="380" width="282" height="84" rx="14" fill="rgba(6,20,60,.9)" stroke="#5fe3ff" strokeWidth="3" />
+          <rect x="98" y="380" width="282" height="84" rx="14" fill="rgba(6,20,60,.9)" stroke="#5ec8ff" strokeWidth="3" />
           {KEYS.map((k, i) => <rect key={i} className={s.k} x={k.x} y={k.y} width="25" height="15" rx="4" fill="#1d4f9c" style={{ animationDelay: `${k.delay.toFixed(2)}s` }} />)}
         </g>
         <g className={s.fx} stroke="#ffb15c" strokeWidth="10" strokeLinecap="round"><path d="M28 80l34 24M70 28l18 38M436 80l-34 24M394 28l-18 38M20 160h34M444 160h-34" /></g>
@@ -39,7 +39,7 @@ export function Mascot({ mood, label }: { mood: Mood; label?: string }) {
           <path d="M408 20l44 76h-88z" fill="#ff4d5a" />
           <path d="M408 46v24M408 82v2" stroke="#fff" strokeWidth="9" strokeLinecap="round" />
         </g>
-        <g className={s.th} fill="#5fe3ff"><circle cx="390" cy="70" r="11" /><circle cx="420" cy="48" r="14" /><circle cx="455" cy="24" r="17" /></g>
+        <g className={s.th} fill="#5ec8ff"><circle cx="390" cy="70" r="11" /><circle cx="420" cy="48" r="14" /><circle cx="455" cy="24" r="17" /></g>
       </svg>
     </div>
   );

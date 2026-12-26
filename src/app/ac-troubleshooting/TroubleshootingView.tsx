@@ -50,7 +50,7 @@ export function TroubleshootingView() {
         <form className={s.card} onSubmit={(e) => { e.preventDefault(); ask(problem); }}>
           <div className={s.line}>
             <input value={problem} onChange={(e) => setProblem(e.target.value)} placeholder={t.ask} aria-label={t.ask} maxLength={300} />
-            <button type="submit" className={s.go}>{t.diagnose}</button>
+            <button type="submit" className={`osta-btn-primary ${s.go}`}>{t.diagnose}</button>
           </div>
           <p className={s.muted}>{t.optional}</p>
           <div className={s.line}>

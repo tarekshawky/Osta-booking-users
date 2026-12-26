@@ -1,27 +1,28 @@
-/* The draft's own dark look, in both site themes. */
-.page { background: #030817; color: #e8f4ff; padding-bottom: 110px; }
-.hero { text-align: center; padding: 18px 16px 24px; background: radial-gradient(60% 90% at 50% 0, #12398a, transparent); }
+/* The site's own colours, so the page follows the light and dark switch like the rest of the site. */
+.page { color: var(--text); padding-bottom: 110px; }
+.hero { text-align: center; padding: 18px 16px 24px; }
+.hero p { color: var(--text-muted); }
 .face { width: min(230px, 60vw); margin: 0 auto; }
-.hero h1 { margin: 8px 0 0; font-size: clamp(26px, 5vw, 42px); font-weight: 800; background: linear-gradient(90deg, #fff, #5fe3ff, #f5821f, #fff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 6s linear infinite; }
+.hero h1 { margin: 8px 0 0; font-size: clamp(26px, 5vw, 42px); font-weight: 800; }
 .body { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-.card { display: block; width: 100%; margin-bottom: 14px; padding: 16px; border-radius: 16px; border: 1px solid #27498c; background: rgba(14, 30, 72, 0.82); box-shadow: inset 0 0 30px rgba(95, 227, 255, 0.07), 0 14px 30px rgba(0, 0, 0, 0.35); }
+.card { display: block; width: 100%; margin-bottom: 14px; padding: 16px; border-radius: 16px; border: 1px solid var(--card-border); background: linear-gradient(180deg, var(--card) 0%, var(--bg-elevated) 100%); }
 .thread { display: flex; flex-direction: column; height: 600px; scroll-margin-top: 90px; }
 .line { display: flex; gap: 8px; }
-.line input, .line select { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid #27498c; background: #061231; color: #fff; font-size: 16px; }
-.line input:focus, .line select:focus { outline: 0; border-color: #5fe3ff; box-shadow: 0 0 0 3px rgba(95, 227, 255, 0.25); }
-.go { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #f5821f; color: #08122e; font-weight: 800; cursor: pointer; }
-.muted { display: block; color: #9fc0ee; font-size: 13px; }
+.line input, .line select { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--input-bg); color: var(--text); font-size: 16px; }
+.line option { background: var(--bg-elevated); color: var(--text); }
+.line input:focus, .line select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.go { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; color: #fff; font-weight: 800; cursor: pointer; }
+.muted { display: block; color: var(--text-muted); font-size: 13px; }
 .line + .muted, p.muted { margin: 10px 0 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.chips button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #27498c; background: #061231; color: #e8f4ff; font-weight: 700; cursor: pointer; }
+.chips button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card); color: var(--text); font-weight: 700; cursor: pointer; }
+.chips button:hover, .cause:hover { border-color: var(--accent); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-.body h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; text-shadow: 0 0 18px rgba(95, 227, 255, 0.7); }
+.body h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
 .body p { margin: 0 0 14px; }
 .cause { text-align: start; cursor: pointer; color: inherit; }
 .cause > * { display: block; }
-.picked { border-color: #f5821f; }
+.picked { border-color: var(--accent); }
 .card table { width: 100%; border-collapse: collapse; }
-.card td { border-bottom: 1px solid #27498c; padding: 8px; text-align: start; }
-.card td button { background: none; border: 0; color: #5fe3ff; font-weight: 700; cursor: pointer; min-height: 40px; }
-@keyframes flow { to { background-position: -300% 0; } }
-@media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; } }
+.card td { border-bottom: 1px solid var(--card-border); padding: 8px; text-align: start; }
+.card td button { background: none; border: 0; color: var(--accent-2); font-weight: 700; cursor: pointer; min-height: 40px; }

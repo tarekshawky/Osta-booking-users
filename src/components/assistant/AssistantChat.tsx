@@ -127,22 +127,22 @@ export function AssistantChat({ onMood, request, device }: Props) {
             </div>
           );
         })}
-        {!busy && last?.yesNo && (
-          <p className={s.row}>{[T("نعم", "Yes"), T("لا", "No")].map((x) => <button key={x} type="button" className={s.chip} onClick={() => void send(x)}>{x}</button>)}</p>
-        )}
-        {!busy && last?.options && (
-          <p className={s.row}>{last.options.map((x) => <button key={x} type="button" className={s.chip} onClick={() => void send(x)}>{x}</button>)}</p>
-        )}
       </div>
+      {!busy && (last?.yesNo || last?.options) && (
+        // Outside the scrolling talk, so the ready replies are never hidden under a drawing.
+        <p className={s.row}>
+          {(last.options ?? [T("نعم", "Yes"), T("لا", "No")]).map((x) => <button key={x} type="button" className={s.chip} onClick={() => void send(x)}>{x}</button>)}
+        </p>
+      )}
       {last?.handoff && (
         <div className={s.handoff}>
-          <Link href="/book" className={s.book} onClick={() => mood("success", 3000)}>{T("احجز فني", "Book a technician")}</Link>
+          <Link href="/book" className={`osta-btn-primary ${s.book}`} onClick={() => mood("success", 3000)}>{T("احجز فني", "Book a technician")}</Link>
           <a href={whatsappHref(settings, lang, summary())} target="_blank" rel="noopener noreferrer" className={s.wa}>{T("أرسل الملخص على واتساب", "Send the summary on WhatsApp")}</a>
         </div>
       )}
       <form className={s.form} onSubmit={(e) => { e.preventDefault(); void send(text); }}>
         <input value={text} onChange={(e) => { setText(e.target.value); mood("listening", 1800); }} maxLength={MAX_QUESTION} aria-label={T("اكتب سؤالك", "Type your question")} placeholder={T("اكتب سؤالك…", "Type your question…")} />
-        <button type="submit" disabled={busy || !text.trim()} aria-label={T("إرسال", "Send")}><Send size={18} aria-hidden /></button>
+        <button type="submit" className="osta-btn-primary" disabled={busy || !text.trim()} aria-label={T("إرسال", "Send")}><Send size={18} aria-hidden /></button>
       </form>
     </div>
   );
