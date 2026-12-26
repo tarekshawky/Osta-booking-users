@@ -79,11 +79,36 @@ const pointOf = (url: string) => /[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(url);
 const newKey = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`);
 // How long the visitor took, for the server's robot check. Only ever read when the form is sent.
 const msSince = (start: number) => Date.now() - start;
+// One line of the estimate picture: the words, the figure at the other end, and whether it is in bold.
+type ImageRow = [string, string, boolean];
+type Sent = { number: string; url: string; type: AppointmentType; feeFils: number; totalFils: number; rows: ImageRow[] };
+const SENT_KEY = "osta_booking_sent";
+
 function readSession(key: string): string {
   try {
     return window.sessionStorage.getItem(key) ?? "";
   } catch {
     return "";
+  }
+}
+
+// Opening WhatsApp leaves the page. Coming back to it (or a reload) shows the sent request again, so its number and picture are not lost.
+function readSent(): Sent | null {
+  try {
+    const visit = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (visit?.type !== "back_forward" && visit?.type !== "reload") return null;
+    const { at, ...saved } = JSON.parse(readSession(SENT_KEY)) as Sent & { at: number };
+    return Date.now() - at < 30 * 60_000 ? saved : null;
+  } catch {
+    return null;
+  }
+}
+function keepSent(sent: Sent | null) {
+  try {
+    if (sent) window.sessionStorage.setItem(SENT_KEY, JSON.stringify({ ...sent, at: Date.now() }));
+    else window.sessionStorage.removeItem(SENT_KEY);
+  } catch {
+    // Storage is off: the page still works, it only forgets after leaving.
   }
 }
 
@@ -110,7 +135,7 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
   const [reading, setReading] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState("");
-  const [sent, setSent] = useState<{ number: string; url: string; type: AppointmentType; feeFils: number; totalFils: number } | null>(null);
+  const [sent, setSent] = useState<Sent | null>(null);
   const [image, setImage] = useState("");
   const started = useRef(0);
   const key = useRef("");
@@ -123,6 +148,8 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
     key.current = newKey();
     lastPage.current = readSession(LAST_PAGE_KEY);
     Promise.resolve().then(() => {
+      const before = readSent();
+      if (before) setSent(before);
       let handed: Prefill = {};
       try {
         handed = JSON.parse(readSession(PREFILL_KEY) || "{}") as Prefill;
@@ -254,7 +281,10 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
         const number = reply.data.number ?? "";
         const url = whatsappUrl(settings.whatsapp, whatsappMessage(lang, withNote, { reference: number, photos: photos.length, photosUrl: reply.data.photosUrl }));
         const saved = reply.data.quote;
-        setSent({ number, url, type: saved?.type ?? est.type, feeFils: saved?.bookingFeeFils ?? est.bookingFeeFils, totalFils: saved?.totalFils ?? est.totalFils });
+        const done: Sent = { number, url, type: saved?.type ?? est.type, feeFils: saved?.bookingFeeFils ?? est.bookingFeeFils, totalFils: saved?.totalFils ?? est.totalFils, rows: imageRows(number) };
+        setSent(done);
+        setImage("");
+        keepSent(done);
         for (const done of ["service_selected", "location_selected", "details_filled"]) measureEvent(done);
         track("booking_submitted");
         window.location.assign(url);
@@ -280,20 +310,29 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
     }
   }
 
-  // The estimate as a picture the visitor can keep or forward.
-  function saveImage() {
-    const width = 800;
-    const canvas = document.createElement("canvas");
-    const x = canvas.getContext("2d");
-    if (!x) return;
-    const rows: [string, string, boolean][] = [["OSTA SERVICES", "", true], [`${t("Estimate", "عرض تقديري")} · ${uaeLocal(new Date()).slice(0, 10)}`, "", false], [summary, "", false], ["—", "", false]];
+  // The estimate as a picture the visitor can keep or forward. It has a booking number once the request is saved.
+  function imageRows(number = ""): ImageRow[] {
+    // The isolate marks keep a name or number written in the other direction in its place.
+    const own = (v: string) => `\u2068${v.trim()}\u2069`;
+    const rows: ImageRow[] = [["OSTA SERVICES", "", true], [`${t("Estimate", "عرض تقديري")} · ${uaeLocal(new Date()).slice(0, 10)}`, "", false]];
+    if (number) rows.push([`${t("Booking number", "رقم الحجز")}: ${own(number)}`, "", true]);
+    if (company && typed.company.trim()) rows.push([`${t("Company", "الشركة")}: ${own(typed.company)}`, "", false]);
+    if (typed.fullName.trim()) rows.push([`${t("Name", "الاسم")}: ${own(typed.fullName)}`, "", false]);
+    rows.push([summary, "", false], ["—", "", false]);
     for (const l of est.lines) rows.push([`${l.name[lang]} × ${l.quantity}`, lineText(l), false]);
     rows.push(["—", "", false]);
     if (est.discountFils) rows.push([t("Discounts", "الخصومات"), money(est.discountFils), false]);
     if (est.surchargeFils) rows.push([t("Timing surcharge", "رسوم الموعد"), money(est.surchargeFils), false]);
     rows.push([FEE_NAMES[est.type][lang], money(est.bookingFeeFils), false]);
     rows.push([t("Total", "الإجمالي"), hasTotal ? money(est.totalFils) : t("After inspection", "بعد المعاينة"), true]);
-    rows.push([t("Estimate only. Spare parts and materials are extra.", "سعر تقديري. قطع الغيار والمواد غير مشمولة."), "", false], [settings.phone || "+971 56 867 6036", "", false]);
+    rows.push([t("Estimate only. Spare parts and materials are extra.", "سعر تقديري. قطع الغيار والمواد غير مشمولة."), "", false], [`\u2066${settings.phone || "+971 56 867 6036"}\u2069`, "", false]);
+    return rows;
+  }
+  function saveImage(rows: ImageRow[]) {
+    const canvas = document.createElement("canvas");
+    const x = canvas.getContext("2d");
+    if (!x) return;
+    const width = 800;
     canvas.width = width;
     canvas.height = rows.length * 46 + 60;
     x.fillStyle = "#fff";
@@ -317,6 +356,15 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
   const separate = cleaning?.unitFils != null ? cleaning.netFils * 2 : 0;
   const saving = pick?.price ? separate - pick.price * 100 : 0;
   const lineName = (id: string) => packages?.services.find((v) => v.id === id);
+
+  const picture = (fileName: string) =>
+    image && (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image} alt={t("Estimate image", "صورة الفاتورة")} className={s.quoteImage} />
+        <a className={s.go} href={image} download={fileName}>{t("Download image", "تنزيل الصورة")}</a>
+      </>
+    );
 
   const problem = (k: FieldKey) => (problems.includes(k) ? <p role="alert" className={s.error}>{PROBLEMS[k][lang]}</p> : null);
   const toggle = <K extends string>(value: K, current: K, label: string, onClick: () => void) => (
@@ -360,7 +408,9 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
               <p>{TYPE_NAMES[sent.type][lang]} · {FEE_NAMES[sent.type][lang]}: {money(sent.feeFils)}{sent.totalFils > 0 && <> · {t("Estimate", "السعر التقديري")}: <strong>{money(sent.totalFils)}</strong></>}</p>
               <p className={s.muted}>{t("WhatsApp opens with your message ready. Press Send there to confirm your request.", "سيفتح واتساب ورسالتك جاهزة. اضغط إرسال هناك لتأكيد طلبك.")}</p>
               <a href={sent.url} className={`${s.go} ${s.whatsapp}`}><MessageCircle size={18} aria-hidden /> {t("Open WhatsApp", "افتح واتساب")}</a>
-              <button type="button" className={s.pick} onClick={() => { key.current = newKey(); started.current = Date.now(); setSent(null); setPhotos([]); setImage(""); }}>{t("Book another service", "احجز خدمة أخرى")}</button>
+              <button type="button" className={s.pick} onClick={() => saveImage(sent.rows)}>⬇ {t("Save estimate as image", "حفظ الفاتورة كصورة")}</button>
+              {picture(`OSTA-${sent.number || "estimate"}.png`)}
+              <button type="button" className={s.pick} onClick={() => { keepSent(null); key.current = newKey(); started.current = Date.now(); setSent(null); setPhotos([]); setImage(""); }}>{t("Book another service", "احجز خدمة أخرى")}</button>
             </div>
           </section>
         ) : (
@@ -557,14 +607,8 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
                       <p>{lang === "ar" ? visitFee.textAr : visitFee.textEn}</p>
                     </details>
                   )}
-                  {est.lines.length > 0 && <button type="button" className={`${s.pick} ${s.wide}`} onClick={saveImage}>⬇ {t("Save estimate as image", "حفظ الفاتورة كصورة")}</button>}
-                  {image && (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={image} alt={t("Estimate image", "صورة الفاتورة")} className={s.quoteImage} />
-                      <a className={s.go} href={image} download="OSTA-estimate.png">{t("Download image", "تنزيل الصورة")}</a>
-                    </>
-                  )}
+                  {est.lines.length > 0 && <button type="button" className={`${s.pick} ${s.wide}`} onClick={() => saveImage(imageRows())}>⬇ {t("Save estimate as image", "حفظ الفاتورة كصورة")}</button>}
+                  {picture("OSTA-estimate.png")}
                   {notice && <p role="status" className={s.muted}>{notice}</p>}
                   {failed && (
                     <div role="alert" className={s.error}>
