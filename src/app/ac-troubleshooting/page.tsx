@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarketingNav } from "@/components/MarketingNav";
 import { MarketingFooter } from "@/components/MarketingFooter";
-import { ASSISTANT_ON } from "@/lib/assistantSwitch";
+import { assistantShown } from "@/lib/assistantFeed";
 import { serverLang } from "@/lib/serverLang";
 import { COPY } from "./copy";
 import { TroubleshootingView } from "./TroubleshootingView";
@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: t.metaTitle }, description: t.metaDescription, robots: { index: false, follow: false } };
 }
 
-export default function TroubleshootingPage() {
-  if (!ASSISTANT_ON) notFound();
+export default async function TroubleshootingPage() {
+  if (!(await assistantShown())) notFound();
   return (
     <div className="flex min-h-screen flex-col">
       <MarketingNav />

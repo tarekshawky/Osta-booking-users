@@ -23,7 +23,7 @@ import { CONSENT_KEY, consentNeeds, shouldAskConsent } from "@/lib/consent";
 import { gtmSnippet } from "@/lib/gtm";
 import { pixelSnippet } from "@/lib/metaPixel";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
-import { ASSISTANT_ON } from "@/lib/assistantSwitch";
+import { assistantShown } from "@/lib/assistantFeed";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // The logo and the pictures come from the admin's address: open that connection while the page is still being read.
   preconnect(ERP_ORIGIN);
   const cookieStore = await cookies();
-  const site = await fetchSite();
+  const [site, showAssistant] = await Promise.all([fetchSite(), assistantShown()]);
   // The address decides the language: /ar/... is Arabic (the proxy marks it), anything else uses the admin's default language.
   const initialLang: Lang = (await headers()).get(LANG_HEADER) === "ar" ? "ar" : site.settings.defaultLocale;
   // The Arabic font (declared in globals.css) is preloaded for Arabic pages only: an English page never shows it.
@@ -97,7 +97,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <AgentTools />
             <GlobalCode />
             <RememberPage />
-            {ASSISTANT_ON && <AssistantWidget />}
+            {showAssistant && <AssistantWidget />}
           </LanguageProvider>
         </SiteProvider>
       </body>

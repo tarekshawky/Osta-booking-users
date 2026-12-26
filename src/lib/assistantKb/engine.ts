@@ -1,6 +1,6 @@
 import kb from "./data.json";
 
-// The fault assistant: it answers from the content in data.json only (no AI service). Taken from the draft widget; the content has NOT been
+// The fault assistant: it answers from the content in data.json, with the admin's changes on top (no AI service). Taken from the draft widget; the content has NOT been
 // reviewed by a technician yet (published on the owner's decision; see src/lib/assistantSwitch.ts to take it off).
 // Pure: the caller keeps the state of the talk, and asks the price list itself when the answer says so.
 
@@ -23,10 +23,44 @@ export type Turn = { answer: Answer; talk: Talk; askSite?: boolean };
 export type Fault = (typeof kb.faults)[number];
 export type Spot = { name: Record<Lang, string>; box: number[]; use: Record<Lang, string> };
 export type Diagram = { parts: string[]; image: string; schematic?: string };
-export const FAULTS: Fault[] = kb.faults;
+const BUILT_IN: Fault[] = kb.faults;
+export let FAULTS: Fault[] = BUILT_IN;
 export const SPOTS = kb.spots as Record<string, Spot>;
 export const DIAGRAMS = kb.diagrams as Record<string, Diagram>;
 export const faultById = (id: string | null | undefined) => FAULTS.find((f) => f.id === id);
+
+// The two safety warnings. {phone} is where the company number goes.
+const WARNINGS: Record<"gas" | "electric", Record<Lang, string>> = {
+  gas: {
+    ar: "خطر، للسلامة أولاً: لا تشغّل ولا تطفئ أي مفتاح كهرباء، ولا تشعل أي نار. اخرج من المكان فوراً، واتصل بالدفاع المدني 997 من الخارج.",
+    en: "Danger, safety first: do not switch anything electrical on or off, and light no flame. Leave the place now and call Civil Defence on 997 from outside.",
+  },
+  electric: {
+    ar: "للسلامة أولاً: أطفئ الجهاز وافصل القاطع إن كان ذلك آمناً، ولا تلمس الأسلاك أو الجهاز، ثم اتصل بنا: {phone}. وفي حالة الحريق اتصل بالدفاع المدني 997.",
+    en: "Safety first: switch off at the breaker if it is safe, do not touch the wires or the unit, then call us: {phone}. In case of fire call Civil Defence on 997.",
+  },
+};
+let warnings = WARNINGS;
+
+// Puts the admin's texts in place of the built-in ones. Anything not whole is left out, so a fault is never half empty;
+// each call starts again from the built-in texts.
+export function setReplies(replies: unknown): void {
+  const all = (replies && typeof replies === "object" ? replies : {}) as Record<string, Partial<Fault> & { text?: Partial<Record<Lang, string>> }>;
+  const filled = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
+  const both = (v: Partial<Record<Lang, string>> | undefined): v is Record<Lang, string> => !!v && filled(v.ar) && filled(v.en);
+  const three = (v: unknown) => Array.isArray(v) && v.length === 3 && v.every(filled);
+  FAULTS = BUILT_IN.map((f) => {
+    const r = all[f.id];
+    if (!r || !both(r.title) || !both(r.causes) || !both(r.fix)) return f;
+    if (!Array.isArray(r.questions) || r.questions.length !== f.questions.length || !r.questions.every((q) => three(q?.ar) && three(q?.en))) return f;
+    return { ...f, title: r.title, causes: r.causes, fix: r.fix, questions: r.questions };
+  });
+  const warning = (key: string, built: Record<Lang, string>) => {
+    const text = all[key]?.text;
+    return both(text) ? text : built;
+  };
+  warnings = { gas: warning("safety-gas", WARNINGS.gas), electric: warning("safety-electric", WARNINGS.electric) };
+}
 
 // The likely causes, for the four kinds of AC problem that have them.
 const KIND: Record<string, keyof typeof kb.causes> = {
@@ -155,31 +189,10 @@ export function respond(input: string, lang: Lang, talk: Talk, phone: string): T
 
   // Gas comes first: its advice is the opposite for switches, and no booking is offered while it is happening.
   if (GAS_SMELL.test(flat) || (GAS_LEAK.test(flat) && !COOLING.test(flat))) {
-    return {
-      talk,
-      answer: {
-        warning: true,
-        text: say(
-          lang,
-          "خطر، للسلامة أولاً: لا تشغّل ولا تطفئ أي مفتاح كهرباء، ولا تشعل أي نار. اخرج من المكان فوراً، واتصل بالدفاع المدني 997 من الخارج.",
-          "Danger, safety first: do not switch anything electrical on or off, and light no flame. Leave the place now and call Civil Defence on 997 from outside.",
-        ),
-      },
-    };
+    return { talk, answer: { warning: true, text: warnings.gas[lang] } };
   }
   if (DANGER.test(text)) {
-    return {
-      talk,
-      answer: {
-        warning: true,
-        handoff: true,
-        text: say(
-          lang,
-          `للسلامة أولاً: أطفئ الجهاز وافصل القاطع إن كان ذلك آمناً، ولا تلمس الأسلاك أو الجهاز، ثم اتصل بنا: ${phone}. وفي حالة الحريق اتصل بالدفاع المدني 997.`,
-          `Safety first: switch off at the breaker if it is safe, do not touch the wires or the unit, then call us: ${phone}. In case of fire call Civil Defence on 997.`,
-        ),
-      },
-    };
+    return { talk, answer: { warning: true, handoff: true, text: warnings.electric[lang].replaceAll("{phone}", phone) } };
   }
   if (SITE.test(flat)) return { talk, askSite: true, answer: { text: say(lang, "تقدر تشوف الأسعار في صفحة الأسعار، أو تراسلنا على واتساب.", "See the pricing page, or message us on WhatsApp."), handoff: true } };
   if (CODE.test(text)) {

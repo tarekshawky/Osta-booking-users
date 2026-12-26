@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { causesFor, DIAGRAMS, findFault, FAULTS, NEW_TALK, respond, SPOTS, type Talk } from "./engine";
+import { causesFor, DIAGRAMS, findFault, FAULTS, NEW_TALK, respond, setReplies, SPOTS, type Talk } from "./engine";
 
 const PHONE = "+971 56 867 6036";
 const ask = (text: string, talk: Talk = NEW_TALK, lang: "ar" | "en" = "ar") => respond(text, lang, talk, PHONE);
@@ -28,6 +28,19 @@ describe("the fault assistant", () => {
     const again = ask("المكيف لا يبرد", first.talk);
     expect(again.answer.text).toBe(first.answer.text);
     expect(again.talk).toEqual(first.talk);
+  });
+
+  it("takes the admin's texts, ignores a half-empty one, and goes back to the built-in ones", () => {
+    const before = ask("المكيف لا يبرد").answer.text;
+    const fault = FAULTS.find((f) => f.id === "ac-not-cooling")!;
+    const edited = { title: fault.title, causes: fault.causes, fix: { ar: "جرّب نص الإدارة", en: "Admin text" }, questions: fault.questions };
+    setReplies({ "ac-not-cooling": edited, "safety-gas": { text: { ar: "تحذير الإدارة", en: "Admin warning" } } });
+    expect(ask("المكيف لا يبرد").answer.text).toContain("جرّب نص الإدارة");
+    expect(ask("في ريحة غاز").answer.text).toBe("تحذير الإدارة");
+    setReplies({ "ac-not-cooling": { ...edited, fix: { ar: "", en: "x" } } });
+    expect(ask("المكيف لا يبرد").answer.text).toBe(before);
+    setReplies(undefined);
+    expect(ask("في ريحة غاز").answer.text).toContain("997");
   });
 
   it("puts safety first", () => {

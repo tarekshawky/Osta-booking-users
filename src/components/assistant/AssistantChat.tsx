@@ -8,6 +8,7 @@ import { whatsappHref } from "@/lib/site";
 import { askAssistant, MAX_QUESTION } from "@/lib/assistant";
 import { track } from "@/lib/analytics";
 import { DIAGRAMS, faultById, respond, SPOTS } from "@/lib/assistantKb/engine";
+import { loadReplies } from "@/lib/assistantKb/replies";
 import { chatStore, type ChatItem } from "./chatStore";
 import type { Mood } from "./Mascot";
 import s from "./chat.module.css";
@@ -50,6 +51,7 @@ export function AssistantChat({ onMood, request, device, widget }: Props) {
     box.scrollTop = answer ? answer.offsetTop - 6 : box.scrollHeight;
   }, [chat.items.length, busy]);
   useEffect(() => () => window.clearTimeout(rest.current), []);
+  useEffect(() => void loadReplies(), []);
 
   const send = useCallback(async (raw: string) => {
     const q = raw.trim().slice(0, MAX_QUESTION);
@@ -60,7 +62,7 @@ export function AssistantChat({ onMood, request, device, widget }: Props) {
     chatStore.add({ me: true, text: q });
     track("assistant_question");
     mood("thinking");
-    await wait(500);
+    await Promise.all([wait(500), loadReplies()]);
     mood("typing");
     const turn = respond(q, lang, chatStore.get().talk, settings.phone);
     let answer: Omit<ChatItem, "id"> = turn.answer;
