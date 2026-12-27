@@ -31,6 +31,12 @@ export function useBi() {
   return (v: Bi | undefined) => (v ? (lang === "ar" ? v.ar || v.en : v.en || v.ar) : "");
 }
 
+// Every picture gets a description: the first text there is for it, else the company name.
+export function useAltText() {
+  const { lang } = useLanguage();
+  return (...texts: (string | null | undefined)[]) => texts.find((x) => x?.trim())?.trim() || (lang === "ar" ? "خدمات أسطا" : "OSTA Services");
+}
+
 export function Paragraphs({ text, className }: { text: string; className?: string }) {
   if (isRichText(text)) return <RichHtml html={text} className={className} />;
   return (

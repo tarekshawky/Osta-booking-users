@@ -3,7 +3,7 @@
 import { bookingLink } from "@/lib/quickBooking";
 import Link from "@/components/LocaleLink";
 import { ArrowRight, Check, ChevronRight, MapPin, Phone, Plus, Star, User, RefreshCw } from "lucide-react";
-import { SmartLink, imgProps, oneOf, useBi } from "@/components/cms/blockShared";
+import { SmartLink, imgProps, oneOf, useBi, useAltText } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { RichInline } from "@/components/cms/RichInline";
 import { useLanguage } from "@/lib/language-context";
@@ -32,6 +32,7 @@ function ctaPicture(url: string) {
 export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData }) {
   const p = block.props as Props;
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const { settings, serviceAreas } = useSite();
   const ar = lang === "ar";
@@ -148,7 +149,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
           <li key={n} className={`${s.card} ${s.review}`}>
             <div className={s.who}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {r.photoUrl ? <img {...imgProps(r.photoUrl, "44px")} alt="" width={44} height={44} /> : <span aria-hidden><User size={20} /></span>}
+              {r.photoUrl ? <img {...imgProps(r.photoUrl, "44px")} alt={altText(r.name)} width={44} height={44} /> : <span aria-hidden><User size={20} /></span>}
               <span><strong>{r.name}</strong><small>{[r.area, r.date].filter(Boolean).join(" · ")}</small></span>
               <span className={s.stars} role="img" aria-label={`${r.stars} / 5`}>{Array.from({ length: Math.min(5, Math.max(1, r.stars)) }, (_, i) => <Star key={i} size={13} fill="currentColor" aria-hidden />)}</span>
             </div>
@@ -171,7 +172,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
           <li key={post.slug}>
             <Link prefetch={false} href={`/blogs/${post.slug}`} className={`${s.card} ${s.guide}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <span className={`${s.cover} ${s[`t${[0, 4, 3][n % 3]}`]}`}>{post.coverImageUrl ? <img {...imgProps(post.coverImageUrl, "(max-width: 639px) 90vw, 400px")} alt="" /> : <DynamicIcon name="Snowflake" size={34} aria-hidden />}</span>
+              <span className={`${s.cover} ${s[`t${[0, 4, 3][n % 3]}`]}`}>{post.coverImageUrl ? <img {...imgProps(post.coverImageUrl, "(max-width: 639px) 90vw, 400px")} alt={altText(ar ? post.titleAr || post.titleEn : post.titleEn)} /> : <DynamicIcon name="Snowflake" size={34} aria-hidden />}</span>
               {post.category && <small>{ar ? post.category.nameAr || post.category.nameEn : post.category.nameEn}</small>}
               <strong>{ar ? post.titleAr || post.titleEn : post.titleEn}</strong>
               <span className={s.read}>{ar ? "اقرأ" : "Read"} <ArrowRight size={13} aria-hidden /></span>
@@ -213,7 +214,7 @@ export function HomeSection({ block, data }: { block: CmsBlock; data: BlockData 
               </div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {p.mascotUrl && <img {...ctaPicture(p.mascotUrl)} alt={bi(p.mascotAlt)} loading="lazy" decoding="async" className={s.ctaMascot} />}
+            {p.mascotUrl && <img {...ctaPicture(p.mascotUrl)} alt={altText(bi(p.mascotAlt), bi(p.heading))} loading="lazy" decoding="async" className={s.ctaMascot} />}
           </div>
         </div>
       </section>

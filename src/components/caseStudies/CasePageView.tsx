@@ -77,7 +77,7 @@ export function CasePageView({ page, lang, settings, shareUrl, banner }: { page:
             </div>
             {page.image.url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img {...pictureSet(page.image.url)} sizes="(min-width: 1024px) 600px, 100vw" alt={say(lang, page.image.alt)} width={page.image.width ?? 1200} height={page.image.height ?? 800} fetchPriority="high" className="aspect-[3/2] w-full rounded-2xl object-cover" />
+              <img {...pictureSet(page.image.url)} sizes="(min-width: 1024px) 600px, 100vw" alt={say(lang, page.image.alt) || say(lang, page.title)} width={page.image.width ?? 1200} height={page.image.height ?? 800} fetchPriority="high" className="aspect-[3/2] w-full rounded-2xl object-cover" />
             )}
           </div>
         </header>

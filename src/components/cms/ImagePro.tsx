@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Paragraphs, imgProps } from "@/components/cms/blockShared";
+import { Paragraphs, imgProps, useAltText } from "@/components/cms/blockShared";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { telHref, whatsappHref } from "@/lib/site";
@@ -155,6 +155,7 @@ export function ImageProBlock({ p }: { p: P }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const cls = `ip${uid}`;
   const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
+  const altText = useAltText();
   const bi = (v: unknown) => { const b = obj(v) as Partial<Bi>; return lang === "ar" ? b.ar || b.en || "" : b.en || b.ar || ""; };
   const url = typeof p.imageUrl === "string" ? p.imageUrl : "";
   if (!url) return null;
@@ -164,7 +165,7 @@ export function ImageProBlock({ p }: { p: P }) {
   const newTab = link.newTab === "yes";
   const rel = [newTab ? "noopener noreferrer" : "", link.nofollow === "yes" ? "nofollow" : "", link.sponsored === "yes" ? "sponsored" : ""].filter(Boolean).join(" ") || undefined;
   const linkTitle = bi(link.title) || undefined;
-  const alt = bi(p.alt) || bi(p.caption);
+  const alt = altText(bi(p.alt), bi(p.caption), bi(p.title));
   const title = bi(p.title) || undefined;
   const caption = bi(p.caption), credit = bi(p.credit), description = bi(p.description);
   const heading = bi(banner.heading), text = bi(banner.text), buttonLabel = bi(banner.buttonLabel);

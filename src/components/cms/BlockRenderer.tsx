@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
 import { track } from "@/lib/analytics";
 import { API_BASE, type Bi, type CmsBlock, type Cta } from "@/lib/cms";
-import { Paragraphs, SmartLink, imgProps, oneOf, useBi } from "@/components/cms/blockShared";
+import { Paragraphs, SmartLink, imgProps, oneOf, useBi, useAltText } from "@/components/cms/blockShared";
 import { BlockScript } from "@/components/cms/BlockScript";
 import { MascotHero } from "@/components/cms/MascotHero";
 import { HomeSection } from "@/components/cms/HomeSection";
@@ -71,6 +71,7 @@ function heroBackground(p: P, img: string) {
 
 function Hero({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const img = p.imageUrl as string;
   // The full-width background: the dedicated field, or (older blocks) the side image set to "Background".
   const bgImg = ((p.backgroundImage as string) || (p.imagePosition === "background" ? img : "")) as string;
@@ -134,7 +135,7 @@ function Hero({ p }: { p: P }) {
         </div>
         {sideImg && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img {...imgProps(sideImg, "(min-width: 768px) 50vw, 100vw")} alt="" className="h-auto w-full rounded-2xl" />
+          <img {...imgProps(sideImg, "(min-width: 768px) 50vw, 100vw")} alt={altText(bi(p.imageAlt as Bi), bi(p.heading as Bi))} className="h-auto w-full rounded-2xl" />
         )}
       </div>
     </section>
@@ -220,6 +221,7 @@ function RichText({ p }: { p: P }) {
 
 function ImageText({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const img = p.imageUrl as string;
   const cta = p.cta as Cta;
   return (
@@ -232,7 +234,7 @@ function ImageText({ p }: { p: P }) {
         </div>
         {img && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img {...imgProps(img, "(min-width: 768px) 50vw, 100vw")} alt={bi(p.imageAlt as Bi)} className={`h-auto w-full rounded-xl ${p.imagePosition === "start" ? "md:order-1" : ""}`} />
+          <img {...imgProps(img, "(min-width: 768px) 50vw, 100vw")} alt={altText(bi(p.imageAlt as Bi), bi(p.heading as Bi))} className={`h-auto w-full rounded-xl ${p.imagePosition === "start" ? "md:order-1" : ""}`} />
         )}
       </div>
     </section>
@@ -244,6 +246,7 @@ const RATIO: Record<string, string> = { "16:9": "aspect-video", "3:2": "aspect-[
 // A picture on its own, with an optional caption and link.
 function ImageBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const url = typeof p.imageUrl === "string" ? p.imageUrl : "";
   if (!url) return null;
   const size = oneOf(p.size, ["content", "wide", "full"] as const, "wide");
@@ -254,7 +257,7 @@ function ImageBlock({ p }: { p: P }) {
   const caption = bi(p.caption as Bi);
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
-    <img {...imgProps(url, size === "content" ? "(min-width: 768px) 768px, 100vw" : "100vw")} alt={bi(p.imageAlt as Bi)} className={`h-auto w-full object-cover ${ratio} ${rounded ? "rounded-xl" : ""}`} />
+    <img {...imgProps(url, size === "content" ? "(min-width: 768px) 768px, 100vw" : "100vw")} alt={altText(bi(p.imageAlt as Bi), bi(p.heading as Bi))} className={`h-auto w-full object-cover ${ratio} ${rounded ? "rounded-xl" : ""}`} />
   );
   const width = size === "full" ? "w-full" : size === "wide" ? "mx-auto w-full max-w-6xl px-5" : `w-full max-w-3xl px-5 ${align === "start" ? "me-auto" : align === "end" ? "ms-auto" : "mx-auto"}`;
   return (
@@ -268,6 +271,7 @@ function ImageBlock({ p }: { p: P }) {
 // 1-3 columns side by side (stacked on phones); each column is formatted text or an image.
 function Columns({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const cols = ((p.columns as { kind?: string; heading?: Bi; body?: Bi; cta?: Cta; imageUrl?: string; imageAlt?: Bi }[]) ?? []).slice(0, 3);
   if (!cols.length) return null;
   const layout = oneOf(p.layout, ["equal", "wide-start", "wide-end"] as const, "equal");
@@ -283,7 +287,7 @@ function Columns({ p }: { p: P }) {
           c.kind === "image" ? (
             c.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} {...imgProps(c.imageUrl, "(min-width: 768px) 50vw, 100vw")} alt={bi(c.imageAlt)} className="h-auto w-full rounded-xl" />
+              <img key={i} {...imgProps(c.imageUrl, "(min-width: 768px) 50vw, 100vw")} alt={altText(bi(c.imageAlt), bi(c.heading))} className="h-auto w-full rounded-xl" />
             ) : <div key={i} />
           ) : (
             <div key={i} className="min-w-0">

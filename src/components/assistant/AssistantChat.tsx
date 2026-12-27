@@ -112,7 +112,7 @@ export function AssistantChat({ onMood, request, device, widget }: Props) {
                   </a>
                   {diagram.schematic && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`/assistant/diagrams/${diagram.schematic}`} width={640} height={360} loading="lazy" alt="" />
+                    <img src={`/assistant/diagrams/${diagram.schematic}`} width={640} height={360} loading="lazy" alt={T("رسم تخطيطي للقطع المقصودة", "Schematic of the parts meant")} />
                   )}
                   <figcaption>{T("القطع المقصودة (رسم عام وليس لموديلك): ", "Parts shown (generic drawing, not your model): ")}{diagram.parts.map((p, i) => `${i + 1}. ${SPOTS[p].name[lang]}`).join("، ")}</figcaption>
                 </figure>

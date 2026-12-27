@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { RichInline } from "@/components/cms/RichInline";
-import { Paragraphs, SmartLink, imgProps, isHex, oneOf, useBi } from "@/components/cms/blockShared";
+import { Paragraphs, SmartLink, imgProps, isHex, oneOf, useBi, useAltText } from "@/components/cms/blockShared";
 import { onDark } from "@/lib/theme";
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
@@ -167,6 +167,7 @@ export function AnnouncementBlock({ p }: { p: P }) {
 // ---- B. Images & layouts ----
 export function GalleryBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const images = list<{ imageUrl: string; alt: Bi; caption: Bi }>(p.images).filter((i) => i.imageUrl);
   if (!images.length) return null;
   const ratio = RATIO[str(p.ratio)] ?? "aspect-[3/2]";
@@ -177,7 +178,7 @@ export function GalleryBlock({ p }: { p: P }) {
         {images.map((im, i) => (
           <figure key={i} className="overflow-hidden rounded-xl border border-card-border bg-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...imgProps(im.imageUrl, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")} alt={bi(im.alt)} className={`h-auto w-full object-cover ${ratio}`} />
+            <img {...imgProps(im.imageUrl, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")} alt={altText(bi(im.alt), bi(im.caption), bi(p.heading as Bi))} className={`h-auto w-full object-cover ${ratio}`} />
             {bi(im.caption) && <figcaption className="px-3 py-2 text-xs text-text-muted">{bi(im.caption)}</figcaption>}
           </figure>
         ))}
@@ -188,6 +189,7 @@ export function GalleryBlock({ p }: { p: P }) {
 
 export function SliderBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const slides = list<{ imageUrl: string; heading: Bi; text: Bi; cta: Cta }>(p.slides).filter((s) => s.imageUrl);
   const [i, setI] = useState(0);
@@ -210,7 +212,7 @@ export function SliderBlock({ p }: { p: P }) {
       <Heading heading={bi(p.heading as Bi)} />
       <div className={`relative overflow-hidden rounded-2xl border border-card-border bg-card ${RATIO[str(p.ratio)] ?? "aspect-video"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={i} {...imgProps(cur.imageUrl, "(min-width: 1024px) 1100px, 100vw")} alt={bi(cur.heading) || ""} className="absolute inset-0 h-full w-full object-cover" />
+        <img key={i} {...imgProps(cur.imageUrl, "(min-width: 1024px) 1100px, 100vw")} alt={altText(bi(cur.heading), bi(p.heading as Bi))} className="absolute inset-0 h-full w-full object-cover" />
         {(bi(cur.heading) || bi(cur.text) || (cur.cta?.url && bi(cur.cta.label))) && (
           <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 bg-gradient-to-t from-black/75 to-transparent p-5 pt-16 text-white sm:p-8 sm:pt-20">
             {bi(cur.heading) && <h3 className="text-xl font-bold sm:text-3xl">{bi(cur.heading)}</h3>}
@@ -285,6 +287,7 @@ const RADIUS: Record<string, string> = { none: "rounded-none", md: "rounded-md",
 
 export function ShowcaseBlock({ p, catalog }: { p: P; catalog: BlockData["catalog"] }) {
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const links = useContactLinks();
   const svc = p.source === "catalogue" ? findCatalogueService(catalog, str(p.catalogueKey)) : null;
@@ -319,13 +322,13 @@ export function ShowcaseBlock({ p, catalog }: { p: P; catalog: BlockData["catalo
   const picture = img ? (
     <div className="flex flex-col gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img {...imgProps(img, card ? "(min-width: 768px) 480px, 100vw" : "(min-width: 768px) 45vw, 100vw")} alt={bi(p.imageAlt as Bi) || name} className="h-auto w-full rounded-xl bg-white" />
+      <img {...imgProps(img, card ? "(min-width: 768px) 480px, 100vw" : "(min-width: 768px) 45vw, 100vw")} alt={altText(bi(p.imageAlt as Bi), name)} className="h-auto w-full rounded-xl bg-white" />
       {pictures.length > 1 && (
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
           {pictures.map((u, n) => (
             <button key={n} type="button" onClick={() => setActive(n)} aria-label={`${n + 1} / ${pictures.length}`} aria-pressed={n === active} className={`overflow-hidden rounded-lg border-2 ${n === active ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={/\/api\/media\/[^/?]+$/.test(u) ? `${u}?w=480` : u} alt="" loading="lazy" decoding="async" className="aspect-square h-auto w-full object-cover" />
+              <img src={/\/api\/media\/[^/?]+$/.test(u) ? `${u}?w=480` : u} alt={`${altText(bi(p.imageAlt as Bi), name)} ${n + 1}`} loading="lazy" decoding="async" className="aspect-square h-auto w-full object-cover" />
             </button>
           ))}
         </div>
@@ -393,6 +396,7 @@ export function ShowcaseBlock({ p, catalog }: { p: P; catalog: BlockData["catalo
 
 export function CardsGridBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const cards = list<{ imageUrl: string; name: Bi; description: Bi; price: string; oldPrice: string; badge: string; cta: Cta }>(p.cards).filter((c) => bi(c.name) || c.imageUrl);
   if (!cards.length) return null;
   return (
@@ -404,7 +408,7 @@ export function CardsGridBlock({ p }: { p: P }) {
             {c.imageUrl && (
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img {...imgProps(c.imageUrl, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")} alt="" className="h-auto w-full" />
+                <img {...imgProps(c.imageUrl, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")} alt={altText(bi(c.name), bi(p.heading as Bi))} className="h-auto w-full" />
                 {c.badge !== "none" && <span className="absolute start-3 top-3"><BadgePill kind={c.badge} /></span>}
               </div>
             )}
@@ -517,6 +521,7 @@ export function ComparisonBlock({ p }: { p: P }) {
 
 export function BeforeAfterBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const [pos, setPos] = useState(50);
   const before = str(p.beforeUrl);
   const after = str(p.afterUrl);
@@ -527,10 +532,10 @@ export function BeforeAfterBlock({ p }: { p: P }) {
       <Heading heading={bi(p.heading as Bi)} subtitle={bi(p.subtitle as Bi)} />
       <div dir="ltr" className="relative aspect-[3/2] w-full select-none overflow-hidden rounded-2xl border border-card-border bg-card">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...imgProps(after, "(min-width: 896px) 860px, 100vw")} alt={alt ? `${alt} — ${bi(p.afterLabel as Bi)}` : bi(p.afterLabel as Bi)} className="absolute inset-0 h-full w-full object-cover" />
+        <img {...imgProps(after, "(min-width: 896px) 860px, 100vw")} alt={altText(alt ? `${alt} — ${bi(p.afterLabel as Bi)}` : bi(p.afterLabel as Bi))} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...imgProps(before, "(min-width: 896px) 860px, 100vw")} alt={alt ? `${alt} — ${bi(p.beforeLabel as Bi)}` : bi(p.beforeLabel as Bi)} className="h-full w-full object-cover" />
+          <img {...imgProps(before, "(min-width: 896px) 860px, 100vw")} alt={altText(alt ? `${alt} — ${bi(p.beforeLabel as Bi)}` : bi(p.beforeLabel as Bi))} className="h-full w-full object-cover" />
         </div>
         <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">{bi(p.beforeLabel as Bi)}</span>
         <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">{bi(p.afterLabel as Bi)}</span>
@@ -563,6 +568,7 @@ function useCountdown(endDate: string) {
 
 export function PromoBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const { expired, left } = useCountdown(str(p.endDate));
   const cta = p.cta as Cta | undefined;
@@ -598,7 +604,7 @@ export function PromoBlock({ p }: { p: P }) {
         </div>
         {img && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img {...imgProps(img, "(min-width: 768px) 45vw, 100vw")} alt="" className="h-auto w-full rounded-xl" />
+          <img {...imgProps(img, "(min-width: 768px) 45vw, 100vw")} alt={altText(bi(p.imageAlt as Bi), bi(p.heading as Bi))} className="h-auto w-full rounded-xl" />
         )}
       </div>
     </section>
@@ -698,6 +704,7 @@ export function DividerBlock({ p }: { p: P }) {
 
 export function StepsBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const items = list<{ icon?: string; title: Bi; text: Bi; imageUrl: string }>(p.items).filter((i) => bi(i.title) || bi(i.text));
   if (!items.length) return null;
   const timeline = p.variant === "timeline";
@@ -713,7 +720,7 @@ export function StepsBlock({ p }: { p: P }) {
                 <h3 className="flex items-center gap-2 text-lg font-bold text-text">{it.icon && <DynamicIcon name={it.icon} size={18} className="text-accent-2" aria-hidden />}{bi(it.title)}</h3>
                 {bi(it.text) && <p className="text-sm text-text-muted">{bi(it.text)}</p>}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {it.imageUrl && <img {...imgProps(it.imageUrl, "(min-width: 768px) 640px, 100vw")} alt="" className="mt-1 h-auto w-full max-w-md rounded-xl" />}
+                {it.imageUrl && <img {...imgProps(it.imageUrl, "(min-width: 768px) 640px, 100vw")} alt={altText(bi(it.title))} className="mt-1 h-auto w-full max-w-md rounded-xl" />}
               </div>
             </li>
           ))}
@@ -727,7 +734,7 @@ export function StepsBlock({ p }: { p: P }) {
                 {it.icon && <DynamicIcon name={it.icon} size={22} className="text-accent-2" aria-hidden />}
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {it.imageUrl && <img {...imgProps(it.imageUrl, "(min-width: 1024px) 25vw, 100vw")} alt="" className="h-auto w-full rounded-lg" />}
+              {it.imageUrl && <img {...imgProps(it.imageUrl, "(min-width: 1024px) 25vw, 100vw")} alt={altText(bi(it.title))} className="h-auto w-full rounded-lg" />}
               <h3 className="text-base font-bold text-text">{bi(it.title)}</h3>
               {bi(it.text) && <p className="text-sm text-text-muted">{bi(it.text)}</p>}
             </li>
@@ -740,6 +747,7 @@ export function StepsBlock({ p }: { p: P }) {
 
 export function TestimonialsBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const items = list<{ name: Bi; role: Bi; text: Bi; rating?: number; imageUrl: string }>(p.items).filter((i) => bi(i.text));
   const [n, setN] = useState(0);
@@ -752,7 +760,7 @@ export function TestimonialsBlock({ p }: { p: P }) {
       <figcaption className="flex items-center gap-3">
         {it.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={/\/api\/media\/[^/?]+$/.test(it.imageUrl) ? `${it.imageUrl}?w=480` : it.imageUrl} alt="" loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover" />
+          <img src={/\/api\/media\/[^/?]+$/.test(it.imageUrl) ? `${it.imageUrl}?w=480` : it.imageUrl} alt={altText(bi(it.name))} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover" />
         )}
         <span className="text-sm"><span className="block font-semibold text-text">{bi(it.name)}</span>{bi(it.role) && <span className="text-text-muted">{bi(it.role)}</span>}</span>
       </figcaption>
@@ -784,6 +792,7 @@ export function TestimonialsBlock({ p }: { p: P }) {
 
 export function LogosBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const items = list<{ imageUrl: string; name: Bi; icon?: string; url: string }>(p.items).filter((i) => i.imageUrl || bi(i.name));
   if (!items.length) return null;
   const gray = p.grayscale === "yes";
@@ -794,7 +803,7 @@ export function LogosBlock({ p }: { p: P }) {
         {items.map((it, i) => {
           const inner = it.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img {...imgProps(it.imageUrl, "200px")} alt={bi(it.name)} className={`mx-auto h-14 w-auto max-w-full object-contain transition ${gray ? "opacity-70 grayscale hover:opacity-100 hover:grayscale-0" : ""}`} />
+            <img {...imgProps(it.imageUrl, "200px")} alt={altText(bi(it.name), bi(p.heading as Bi))} className={`mx-auto h-14 w-auto max-w-full object-contain transition ${gray ? "opacity-70 grayscale hover:opacity-100 hover:grayscale-0" : ""}`} />
           ) : (
             <span className="flex flex-col items-center gap-2 text-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-accent-2"><DynamicIcon name={it.icon || "BadgeCheck"} size={22} aria-hidden /></span>
@@ -814,6 +823,7 @@ export function LogosBlock({ p }: { p: P }) {
 
 export function TeamBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const members = list<{ imageUrl: string; name: Bi; role: Bi; bio: Bi }>(p.members).filter((m) => bi(m.name));
   if (!members.length) return null;
   return (
@@ -824,7 +834,7 @@ export function TeamBlock({ p }: { p: P }) {
           <article key={i} className="osta-card flex flex-col items-center gap-3 p-6 text-center">
             {m.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img {...imgProps(m.imageUrl, "160px")} alt={bi(m.name)} className="h-28 w-28 rounded-full object-cover" />
+              <img {...imgProps(m.imageUrl, "160px")} alt={altText(bi(m.name))} className="h-28 w-28 rounded-full object-cover" />
             ) : (
               <span className="flex h-28 w-28 items-center justify-center rounded-full bg-accent/15 text-3xl font-bold text-accent-2" aria-hidden>{bi(m.name).slice(0, 1)}</span>
             )}
@@ -877,6 +887,7 @@ export function VideoBlock({ p }: { p: P }) {
 // sync), so they are shown exactly as entered, with links to the Google listing.
 export function GoogleReviewsBlock({ p }: { p: P }) {
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const rating = Math.min(5, Math.max(0, Number(p.rating) || 0));
   const total = Math.max(0, Math.floor(Number(p.total) || 0));
@@ -894,7 +905,7 @@ export function GoogleReviewsBlock({ p }: { p: P }) {
       <figcaption className="flex items-center gap-3 text-sm">
         {r.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={/\/api\/media\/[^/?]+$/.test(r.imageUrl) ? `${r.imageUrl}?w=480` : r.imageUrl} alt="" loading="lazy" decoding="async" className="h-9 w-9 rounded-full object-cover" />
+          <img src={/\/api\/media\/[^/?]+$/.test(r.imageUrl) ? `${r.imageUrl}?w=480` : r.imageUrl} alt={altText(r.author)} loading="lazy" decoding="async" className="h-9 w-9 rounded-full object-cover" />
         )}
         <span><span className="block font-semibold text-text">{r.author}</span>{r.date && <span className="text-xs text-text-muted">{r.date}</span>}</span>
       </figcaption>

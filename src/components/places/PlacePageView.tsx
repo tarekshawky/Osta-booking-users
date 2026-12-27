@@ -97,7 +97,7 @@ export function PlacePageView({ page, banner }: { page: Place; banner?: string }
         {image && (
           // The picture is the page's largest paint, so it loads first. Its space is kept (3:2 until the real shape is known) so the text below does not jump.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} srcSet={imageSet} sizes="(min-width: 896px) 856px, calc(100vw - 2.5rem)" alt={x("imageAlt")} fetchPriority="high" decoding="async" className="mt-6 h-auto w-full rounded-2xl border border-card-border [aspect-ratio:auto_3/2]" />
+          <img src={image} srcSet={imageSet} sizes="(min-width: 896px) 856px, calc(100vw - 2.5rem)" alt={x("imageAlt") || x("h1")} fetchPriority="high" decoding="async" className="mt-6 h-auto w-full rounded-2xl border border-card-border [aspect-ratio:auto_3/2]" />
         )}
 
         {x("intro") && (

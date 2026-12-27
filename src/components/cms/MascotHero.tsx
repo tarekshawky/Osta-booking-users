@@ -3,7 +3,7 @@
 import { bookingLink } from "@/lib/quickBooking";
 import { ArrowUpRight, Phone, Star } from "lucide-react";
 import { ReviewerFaces } from "@/components/cms/ReviewerFaces";
-import { SmartLink, oneOf, useBi } from "@/components/cms/blockShared";
+import { SmartLink, oneOf, useBi, useAltText } from "@/components/cms/blockShared";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { useLanguage } from "@/lib/language-context";
 import { sameSitePicture } from "@/lib/media";
@@ -46,6 +46,7 @@ function Drawings() {
 export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }) {
   const p = block.props as Props;
   const bi = useBi();
+  const altText = useAltText();
   const { lang } = useLanguage();
   const { settings } = useSite();
   const ar = lang === "ar";
@@ -111,7 +112,7 @@ export function MascotHero({ block, data }: { block: CmsBlock; data: BlockData }
         {p.mascotUrl && (
           <div className={s.mascot} data-size={Math.round(size * 100)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img {...mascotSources(p.mascotUrl)} sizes={mascotSizes(size)} alt={bi(p.mascotAlt)} width={1254} height={1254} fetchPriority="high" decoding="async" />
+            <img {...mascotSources(p.mascotUrl)} sizes={mascotSizes(size)} alt={altText(bi(p.mascotAlt), bi(p.heading))} width={1254} height={1254} fetchPriority="high" decoding="async" />
           </div>
         )}
 

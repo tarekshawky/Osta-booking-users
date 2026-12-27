@@ -221,10 +221,10 @@ export function ApplyForm({ slug, lang, skills, emirates, minPhotos, maxPhotos, 
           <span className={label}>{t("photos")} * <span className="font-normal text-text-faint">({photos.length}/{maxPhotos})</span></span>
           <p className="mb-2 text-sm text-text-muted">{t("photosHint")}</p>
           <ul className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {photos.map((p) => (
+            {photos.map((p, n) => (
               <li key={p.id} className="relative overflow-hidden rounded-xl border border-card-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.preview} alt="" className="aspect-square w-full object-cover" />
+                <img src={p.preview} alt={`${t("photos")} ${n + 1}`} className="aspect-square w-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 bg-black/60 px-2 py-1 text-xs text-white">
                   {p.status === "uploading" && `${t("uploading")} ${p.progress}%`}
                   {p.status === "done" && `✓ ${t("uploaded")}`}

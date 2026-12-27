@@ -30,7 +30,7 @@ export function Gallery({ pictures, lang }: { pictures: CasePicture[]; lang: Sit
             <figure>
               <button type="button" onClick={() => setAt(i)} aria-label={`${ar ? "تكبير الصورة" : "Enlarge picture"}: ${say(lang, p.alt)}`} className="block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-card-border bg-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img {...pictureSet(p.url)} sizes="(min-width: 640px) 300px, 50vw" alt={say(lang, p.alt)} width={p.width ?? 1200} height={p.height ?? 900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
+                <img {...pictureSet(p.url)} sizes="(min-width: 640px) 300px, 50vw" alt={say(lang, p.alt) || say(lang, p.caption) || "OSTA Services"} width={p.width ?? 1200} height={p.height ?? 900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 hover:scale-105" />
               </button>
               {say(lang, p.caption) && <figcaption className="mt-1.5 text-xs text-text-muted">{say(lang, p.caption)}</figcaption>}
             </figure>
@@ -53,7 +53,7 @@ export function Gallery({ pictures, lang }: { pictures: CasePicture[]; lang: Sit
             <div className="flex min-h-0 flex-1 items-center justify-center gap-2" onClick={(e) => { if (e.target === e.currentTarget) setAt(null); }}>
               {pictures.length > 1 && <button type="button" onClick={() => step(-1)} aria-label={ar ? "السابقة" : "Previous"} className={`${round} shrink-0`}><ChevronLeft size={22} aria-hidden className="rtl:rotate-180" /></button>}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={pictureSet(current.url).srcSet ? `${current.url}?w=1600` : current.url} alt={say(lang, current.alt)} className="max-h-full min-w-0 max-w-full object-contain" />
+              <img src={pictureSet(current.url).srcSet ? `${current.url}?w=1600` : current.url} alt={say(lang, current.alt) || say(lang, current.caption) || "OSTA Services"} className="max-h-full min-w-0 max-w-full object-contain" />
               {pictures.length > 1 && <button type="button" onClick={() => step(1)} aria-label={ar ? "التالية" : "Next"} className={`${round} shrink-0`}><ChevronRight size={22} aria-hidden className="rtl:rotate-180" /></button>}
             </div>
             <p className="min-h-5 text-center text-sm text-white/80">{say(lang, current.caption)}</p>

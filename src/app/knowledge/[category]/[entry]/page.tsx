@@ -78,7 +78,7 @@ export default async function KnowledgeEntryPage({ params, searchParams }: Props
               {safeAttachments(e.attachments).filter((a) => a.kind === "image").map((a) => (
                 <figure key={a.url}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.url} alt={a.name} loading="lazy" decoding="async" className="h-auto max-w-full rounded-xl" />
+                  <img src={a.url} alt={a.name || pickText(shown, e.titleEn, e.titleAr)} loading="lazy" decoding="async" className="h-auto max-w-full rounded-xl" />
                   {a.name && <figcaption className="mt-1 text-xs text-text-muted">{a.name}</figcaption>}
                 </figure>
               ))}

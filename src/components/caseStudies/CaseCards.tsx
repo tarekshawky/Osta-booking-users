@@ -12,7 +12,7 @@ export function CaseCardView({ item, lang, level = 3, large = false, eager = fal
         {item.image.url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img {...pictureSet(item.image.url)} sizes={large ? "(min-width: 640px) 560px, 100vw" : "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"}
-            alt={say(lang, item.image.alt)} width={item.image.width ?? 1200} height={item.image.height ?? 750} loading={eager ? "eager" : "lazy"} decoding="async"
+            alt={say(lang, item.image.alt) || say(lang, item.title)} width={item.image.width ?? 1200} height={item.image.height ?? 750} loading={eager ? "eager" : "lazy"} decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
         )}
       </div>
