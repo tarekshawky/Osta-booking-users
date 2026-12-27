@@ -62,7 +62,7 @@ export function AssistantWidget() {
       {open && <Panel onClose={close} />}
       <button ref={button} type="button" className={s.fab} onClick={() => { setTip(false); setOpen((o) => !o); }} aria-expanded={open} aria-label={label} title={label}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assistant/avatar.webp" width={220} height={220} alt="" />
+        <img src="/assistant/avatar.webp" width={220} height={220} alt={label} />
       </button>
     </div>
   );
