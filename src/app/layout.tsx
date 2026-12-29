@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { LANG_HEADER } from "@/lib/localePath";
-import { preconnect, preload } from "react-dom";
+import { preconnect } from "react-dom";
 import { ERP_ORIGIN } from "@/lib/api";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
@@ -69,8 +69,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [site, showAssistant] = await Promise.all([fetchSite(), assistantShown()]);
   // The address decides the language: /ar/... is Arabic (the proxy marks it), anything else uses the admin's default language.
   const initialLang: Lang = (await headers()).get(LANG_HEADER) === "ar" ? "ar" : site.settings.defaultLocale;
-  // The Arabic font (declared in globals.css) is preloaded for Arabic pages only: an English page never shows it.
-  if (initialLang === "ar") for (const f of ["cairo-arabic-350b852752", "cairo-latin-01f0c602c2"]) preload(`/fonts/${f}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // The cookie bar is part of the page the server sends. This tiny script runs before it is painted: a visitor who already chose never sees it
   // (see ConsentManager); one who has not gets the floating WhatsApp button moved above it from the first paint.
   const consentBar = !!site.integrations && shouldAskConsent(consentNeeds(site.integrations), site.integrations.requireConsent ?? true, null);
@@ -85,6 +83,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       data-theme={themeFrom(cookieStore.get(THEME_COOKIE)?.value)}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      {/* The Arabic font (declared in globals.css) is preloaded for Arabic pages only: an English page never shows it. A tag in the
+          head, not react-dom's preload(): that asked twice (a header, then again once the page had loaded) and Safari warned that the
+          second was preloaded for nothing. */}
+      {initialLang === "ar" && (
+        <head>
+          {["cairo-arabic-350b852752", "cairo-latin-01f0c602c2"].map((f) => <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
+        </head>
+      )}
       <body className="min-h-full flex flex-col bg-bg">
         {gtm && <script dangerouslySetInnerHTML={{ __html: gtm }} />}
         {pixel && <script dangerouslySetInnerHTML={{ __html: pixel }} />}
