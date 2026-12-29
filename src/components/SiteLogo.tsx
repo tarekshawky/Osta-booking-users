@@ -19,7 +19,10 @@ export function SiteLogo({ size = "md" }: { size?: "sm" | "md" | "lg" | "xl" | "
   const src = lib ? `${settings.logoUrl}?w=160` : settings.logoUrl;
   const srcSet = lib ? [120, 160, 240, 320, 480].map((w) => `${settings.logoUrl}?w=${w} ${w}w`).join(", ") : undefined;
   // The logo is as wide as it is tall, so its width on screen follows the heights above: a phone only needs the small copy.
-  const sizes = { sm: "24px", md: "32px", lg: "48px", xl: "(min-width: 768px) 160px, 80px", nav: "(min-width: 1024px) 104px, (min-width: 768px) 160px, 80px" }[size];
+  // The header asks for the same copy as the footer, although it shows it smaller on computers: with two different copies the browser
+  // used the larger, already saved one for both and warned that the smaller one was preloaded for nothing.
+  const big = "(min-width: 768px) 160px, 80px";
+  const sizes = { sm: "24px", md: "32px", lg: "48px", xl: big, nav: big }[size];
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} srcSet={srcSet} sizes={lib ? sizes : undefined} alt={lang === "ar" ? settings.siteNameAr : settings.siteNameEn} width={160} height={160} className={`osta-site-logo ${h} w-auto max-w-[60vw] object-contain`} />;
 }
