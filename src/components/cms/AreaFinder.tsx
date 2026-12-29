@@ -48,7 +48,7 @@ export function AreaFinder({ p, places }: { p: Record<string, unknown>; places: 
           {subtitle && <RichLine className={s.subtitle} text={subtitle} />}
           <div className={s.search}>
             <Search size={18} aria-hidden />
-            <input
+            <input id="area-search"
               type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" enterKeyHint="search"
               placeholder={ar ? "ابحث عن منطقة أو مجمع سكني" : "Search for an area or community"}
               aria-label={ar ? "ابحث عن منطقة" : "Search for an area"}

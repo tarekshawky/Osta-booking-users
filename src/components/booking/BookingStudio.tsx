@@ -394,7 +394,7 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
   const field = (label: string, name: keyof typeof typed, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className={s.label}>
       {label}
-      <input value={typed[name]} onChange={(e) => type({ [name]: name === "mapUrl" ? linkInside(e.target.value) : e.target.value })} maxLength={120} {...props} />
+      <input id={`book-${name}`} value={typed[name]} onChange={(e) => type({ [name]: name === "mapUrl" ? linkInside(e.target.value) : e.target.value })} maxLength={120} {...props} />
     </label>
   );
   const point = pointOf(typed.mapUrl);
@@ -522,7 +522,7 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
                         {/* +971 is fixed in front; only digits can follow it. No maxLength: a pasted number is trimmed instead of cut short. */}
                         <span className={s.uae}>
                           <span aria-hidden="true">+971</span>
-                          <input type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="50 123 4567" value={typed.phone} onChange={(e) => type({ phone: uaeMobileDigits(e.target.value) })} />
+                          <input id="book-phone" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="50 123 4567" value={typed.phone} onChange={(e) => type({ phone: uaeMobileDigits(e.target.value) })} />
                         </span>
                       </label>
                       {problem("phone")}
@@ -564,17 +564,17 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
                   <div id="qb-when" className={s.row}>
                     <label className={s.label}>
                       {t("Date (optional)", "التاريخ (اختياري)")}
-                      <input type="date" min={today} value={choice.date} onChange={(e) => choose({ date: e.target.value, ...(e.target.value ? {} : { time: "" }) })} />
+                      <input id="book-date" type="date" min={today} value={choice.date} onChange={(e) => choose({ date: e.target.value, ...(e.target.value ? {} : { time: "" }) })} />
                     </label>
                     <label className={s.label}>
                       {t("Time (optional)", "الوقت (اختياري)")}
-                      <input type="time" value={choice.time} disabled={!choice.date} onChange={(e) => choose({ time: e.target.value })} />
+                      <input id="book-time" type="time" value={choice.time} disabled={!choice.date} onChange={(e) => choose({ time: e.target.value })} />
                     </label>
                   </div>
                   {whenText ? <p role="alert" className={s.error}>{whenText}</p> : problem("when")}
                   <label className={s.label}>
                     {t("Notes / what is the problem? (optional)", "ملاحظات / ما المشكلة؟ (اختياري)")}
-                    <textarea rows={3} maxLength={800} value={typed.notes} onChange={(e) => type({ notes: e.target.value })} />
+                    <textarea id="book-notes" rows={3} maxLength={800} value={typed.notes} onChange={(e) => type({ notes: e.target.value })} />
                   </label>
                   <span className={s.muted}>{t("Photos of the problem (optional)", "صور للمشكلة (اختياري)")}</span>
                   <div className={s.photos}>
@@ -589,7 +589,7 @@ export function BookingStudio({ data: priceList, packages, visitFee, preset, pla
                       <label className={s.addPhoto}>
                         {reading ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Camera size={18} aria-hidden />}
                         {t("Add", "إضافة")}
-                        <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
+                        <input id="book-photos" type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
                       </label>
                     )}
                   </div>

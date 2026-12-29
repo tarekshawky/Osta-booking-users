@@ -235,7 +235,7 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
                 <div id="qb-mapUrl" className="mt-3">
                   <label className={LABEL}>
                     {t("Or paste a Google Maps link", "أو الصق رابط خرائط جوجل")}
-                    <input dir="ltr" inputMode="url" value={form.mapUrl} onChange={(e) => set({ mapUrl: linkInside(e.target.value) })} placeholder="https://maps.app.goo.gl/…" className={INPUT} />
+                    <input id="quick-map" dir="ltr" inputMode="url" value={form.mapUrl} onChange={(e) => set({ mapUrl: linkInside(e.target.value) })} placeholder="https://maps.app.goo.gl/…" className={INPUT} />
                   </label>
                   <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-medium text-accent-2 underline underline-offset-4">{t("Open Google Maps", "افتح خرائط جوجل")}</a>
                   {problem("mapUrl")}
@@ -252,15 +252,15 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
                 </div>
                 <label className={`${LABEL} mt-3`}>
                   {t("Area", "المنطقة")}
-                  <input value={form.area} onChange={(e) => set({ area: e.target.value })} maxLength={120} autoComplete="address-level2" className={INPUT} />
+                  <input id="quick-area" value={form.area} onChange={(e) => set({ area: e.target.value })} maxLength={120} autoComplete="address-level2" className={INPUT} />
                 </label>
                 <label className={`${LABEL} mt-3`}>
                   {t("Building / villa / apartment", "المبنى / الفيلا / الشقة")}{optional}
-                  <input value={form.unit} onChange={(e) => set({ unit: e.target.value })} maxLength={120} className={INPUT} />
+                  <input id="quick-unit" value={form.unit} onChange={(e) => set({ unit: e.target.value })} maxLength={120} className={INPUT} />
                 </label>
                 <label className={`${LABEL} mt-3`}>
                   {t("Address in your own words", "العنوان بالتفصيل")}{optional}
-                  <input value={form.address} onChange={(e) => set({ address: e.target.value })} maxLength={300} autoComplete="street-address" className={INPUT} />
+                  <input id="quick-address" value={form.address} onChange={(e) => set({ address: e.target.value })} maxLength={300} autoComplete="street-address" className={INPUT} />
                 </label>
                 {problem("location")}
               </section>
@@ -270,7 +270,7 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
                 <div id="qb-fullName">
                   <label className={LABEL}>
                     {t("Full name", "الاسم بالكامل")}
-                    <input value={form.fullName} onChange={(e) => set({ fullName: e.target.value })} maxLength={80} autoComplete="name" aria-invalid={problems.includes("fullName")} className={INPUT} />
+                    <input id="quick-name" value={form.fullName} onChange={(e) => set({ fullName: e.target.value })} maxLength={80} autoComplete="name" aria-invalid={problems.includes("fullName")} className={INPUT} />
                   </label>
                   {problem("fullName")}
                 </div>
@@ -279,14 +279,14 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
                     {t("Mobile / WhatsApp number", "رقم الموبايل / واتساب")}
                     <span dir="ltr" className="flex items-center gap-2">
                       <span aria-hidden="true">+971</span>
-                      <input type="tel" inputMode="numeric" value={uaeMobileDigits(form.phone)} onChange={(e) => { const d = uaeMobileDigits(e.target.value); set({ phone: d && `+971${d}` }); }} autoComplete="tel-national" placeholder="50 123 4567" aria-invalid={problems.includes("phone")} className={INPUT} />
+                      <input id="quick-phone" type="tel" inputMode="numeric" value={uaeMobileDigits(form.phone)} onChange={(e) => { const d = uaeMobileDigits(e.target.value); set({ phone: d && `+971${d}` }); }} autoComplete="tel-national" placeholder="50 123 4567" aria-invalid={problems.includes("phone")} className={INPUT} />
                     </span>
                   </label>
                   {problem("phone")}
                 </div>
                 <label className={`${LABEL} mt-3`}>
                   {t("What is the problem?", "إيه المشكلة؟")}{optional}
-                  <textarea value={form.details} onChange={(e) => set({ details: e.target.value })} maxLength={1500} rows={3} className={INPUT} />
+                  <textarea id="quick-details" value={form.details} onChange={(e) => set({ details: e.target.value })} maxLength={1500} rows={3} className={INPUT} />
                 </label>
 
                 <p className="mt-3 text-sm font-medium text-text">{t("Photos of the problem", "صور للمشكلة")}{optional}</p>
@@ -302,7 +302,7 @@ export function QuickBookingForm({ preset, place }: { preset: { en: string; ar: 
                     <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-card-border text-[11px] text-text-muted focus-within:border-accent">
                       {reading ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Camera size={18} aria-hidden />}
                       {t("Add", "إضافة")}
-                      <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
+                      <input id="quick-photos" type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
                     </label>
                   )}
                 </div>
