@@ -9,6 +9,7 @@ import { api, ApiError, downloadAgreementPdf, ductQuotePdfPath, type DuctConfig,
 import { useLanguage } from "@/lib/language-context";
 import { useSite } from "@/lib/site-context";
 import { whatsappHref } from "@/lib/site";
+import { writtenDate } from "@/lib/writtenDate";
 
 const STATUS: Record<DuctQuoteStatus, { en: string; ar: string; tone: string }> = {
   Draft: { en: "Draft", ar: "مسودة", tone: "bg-slate-500/20 text-slate-200" }, Generated: { en: "Generated", ar: "تم الإنشاء", tone: "bg-sky-400/20 text-sky-200" },
@@ -30,7 +31,7 @@ const REQUESTS: { type: DuctRequestType; en: string; ar: string; done: { en: str
 ];
 
 const money = (n: number | null, lang: "en" | "ar") => (n == null ? (lang === "ar" ? "عرض سعر" : "Quotation") : lang === "ar" ? `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })} د.إ` : `AED ${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`);
-const date = (iso: string, lang: "en" | "ar") => new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE-u-nu-latn" : "en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Dubai" });
+const date = (iso: string, lang: "en" | "ar") => writtenDate(new Date(iso), lang === "ar" ? "ar-AE-u-nu-latn" : "en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Dubai" });
 
 export function DuctQuoteClient({ token }: { token: string }) {
   const { lang } = useLanguage();

@@ -10,6 +10,7 @@ import { breadcrumbJsonLd, entryJsonLd, entryLang, entryPath, fetchKnowledgeEntr
 import { fetchSite } from "@/lib/site";
 import { langHref, serverLang } from "@/lib/serverLang";
 import { SITE_URL } from "@/lib/siteUrl";
+import { writtenDate } from "@/lib/writtenDate";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ const load = async ({ category, entry }: { category: string; entry: string }) =>
   const r = await fetchKnowledgeEntry(decodeURIComponent(category), decodeURIComponent(entry));
   return r && "redirect" in r ? r : (r as KEntryPage | null);
 };
-const day = (iso: string, lang: Lang) => new Intl.DateTimeFormat(lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dubai" }).format(new Date(iso));
+const day = (iso: string, lang: Lang) => writtenDate(new Date(iso), lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dubai" });
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [p, sp] = await Promise.all([params, searchParams]);

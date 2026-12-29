@@ -5,6 +5,7 @@ import Link from "@/components/LocaleLink";
 import { ArrowUpRight, BadgeCheck, Building2, Check, Code2, Copy, Database, FileText, Globe, HelpCircle, Layers, MapPin, Plus, RefreshCw, Search, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { useSite } from "@/lib/site-context";
 import { allItems, bodyOf, factsText, glanceItems, safeSource, searchKnowledge, sectionAnchor, splitPhones, titleOf, type Knowledge, type KnowledgeItem, type Lang } from "@/lib/knowledge";
+import { writtenDate } from "@/lib/writtenDate";
 
 const T = {
   en: {
@@ -27,7 +28,7 @@ const TOPIC_LOOK: Record<string, { icon: LucideIcon; gradient: string }> = {
   guides: { icon: FileText, gradient: "from-[#ff9f5f] to-[#ea5420]" }, comparisons: { icon: Layers, gradient: "from-[#34d6cf] to-[#0e8f96]" }, profiles: { icon: Globe, gradient: "from-[#9edb35] to-[#198a3c]" },
 };
 
-const date = (iso: string, lang: Lang) => new Intl.DateTimeFormat(lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dubai" }).format(new Date(iso));
+const date = (iso: string, lang: Lang) => writtenDate(new Date(iso), lang === "ar" ? "ar-AE" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dubai" });
 
 // Text that is only a web address is shown as a link.
 function Body({ text, className }: { text: string; className: string }) {

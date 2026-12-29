@@ -1,4 +1,5 @@
 import type { AgreementStatus } from "@/lib/api";
+import { writtenDate } from "./writtenDate";
 
 export const STATUS_TEXT: Record<AgreementStatus, { en: string; ar: string }> = {
   DRAFT: { en: "Waiting for your acceptance", ar: "بانتظار موافقتك" },
@@ -23,7 +24,7 @@ export const money = (n: number | null | undefined, lang: "en" | "ar") => {
   return lang === "ar" ? `${v} د.إ` : `AED ${v}`;
 };
 
-export const dateText = (iso: string | null, lang: "en" | "ar") => (iso ? new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE-u-nu-latn" : "en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Dubai" }) : "—");
+export const dateText = (iso: string | null, lang: "en" | "ar") => (iso ? writtenDate(new Date(iso), lang === "ar" ? "ar-AE-u-nu-latn" : "en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Dubai" }) : "—");
 
 // A clause body is paragraphs separated by a blank line; a line starting with "- " is a bullet.
 export function clauseBlocks(body: string): { text: string; bullets: string[] }[] {

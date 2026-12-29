@@ -5,10 +5,11 @@ import { ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { categoryPath } from "@/lib/blogPaths";
 import type { BlogSummary } from "@/lib/api";
+import { writtenDate } from "@/lib/writtenDate";
 
 export function formatBlogDate(iso: string | null | undefined, lang: "en" | "ar") {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Dubai" });
+  return writtenDate(new Date(iso), lang === "ar" ? "ar-AE" : "en-AE", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Dubai" });
 }
 
 // One article card: cover, category label (a link to the category page), date, title, short excerpt and Read more.

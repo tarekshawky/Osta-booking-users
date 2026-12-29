@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@/components/blog/Breadcrumbs";
 import { useSite } from "@/lib/site-context";
 import { categoryPath } from "@/lib/blogPaths";
 import { RichBody } from "@/components/cms/RichInline";
+import { writtenDate } from "@/lib/writtenDate";
 
 export function BlogDetailClient({ post, blockData, services = [] }: { post: BlogDetail; blockData: BlockData | null; services?: { slug: string; nameEn: string; nameAr: string }[] }) {
   const { t, lang } = useLanguage();
@@ -22,7 +23,7 @@ export function BlogDetailClient({ post, blockData, services = [] }: { post: Blo
 
   function formatDate(iso: string | null) {
     if (!iso) return "";
-    return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-AE", {
+    return writtenDate(new Date(iso), lang === "ar" ? "ar-AE" : "en-AE", {
       day: "2-digit",
       month: "short",
       year: "numeric",
