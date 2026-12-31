@@ -47,7 +47,7 @@ describe("withArabicTwins", () => {
   it("lists every page in English and Arabic, each naming both", () => {
     const out = withArabicTwins([{ url: `${B}/`, priority: 1 }, { url: `${B}/services/ac-repair` }], B);
     expect(out.map((i) => i.url)).toEqual([`${B}/`, `${B}/ar`, `${B}/services/ac-repair`, `${B}/ar/services/ac-repair`]);
-    expect(out[1].alternates?.languages).toEqual({ en: `${B}/`, ar: `${B}/ar`, "x-default": `${B}/` });
+    expect(out[1].alternates?.languages).toEqual({ "en-AE": `${B}/`, "ar-AE": `${B}/ar`, "x-default": `${B}/` });
     expect(out[1].priority).toBe(1);
   });
   it("keeps queries and leaves files and other hosts alone", () => {

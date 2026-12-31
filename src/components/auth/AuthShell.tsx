@@ -76,14 +76,14 @@ export function AuthShell({ children }: { children: ReactNode }) {
                 {t("auth.whatsappSupport")} {localNumber(settings.whatsapp)}
               </a>
             )}
-            <Link href="/contact" className="auth-link">{t("auth.contactSupport")}</Link>
+            <Link href="/contact-us" className="auth-link">{t("auth.contactSupport")}</Link>
           </div>
 
           <footer className="flex flex-col items-center gap-2 border-t border-[rgba(145,165,199,0.18)] pt-4 text-xs text-text-faint">
             <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
               {integrations?.privacyUrl && <Link href={integrations.privacyUrl} className="hover:text-text">{t("auth.privacy")}</Link>}
               <Link href="/terms-conditions" className="hover:text-text">{t("auth.terms")}</Link>
-              <Link href="/contact" className="hover:text-text">{t("auth.contact")}</Link>
+              <Link href="/contact-us" className="hover:text-text">{t("auth.contact")}</Link>
             </nav>
             <p>{t("auth.rights")}</p>
           </footer>

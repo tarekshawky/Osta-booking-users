@@ -153,7 +153,7 @@ export const AGENT_TOOLS: AgentTool[] = [
         phone: settings.phone,
         ...(settings.whatsapp ? { whatsappUrl: `https://wa.me/${settings.whatsapp}` } : {}),
         offices: offices.map((o) => ({ name: name(o, lang), address: (lang === "ar" && o.addressAr) || o.addressEn, phone: o.phone, mapUrl: o.mapsUrl })),
-        contactUrl: url("/contact", lang),
+        contactUrl: url("/contact-us", lang),
         termsUrl: url("/policies/terms-and-conditions", lang),
       };
     },

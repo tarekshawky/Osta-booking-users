@@ -43,7 +43,7 @@ export function CaseListView({ items, listing, filter, lang }: { items: CaseCard
             <div className="osta-card p-8 text-center">
               <h2 className="text-xl font-bold text-text">{t("Our first case studies are being prepared", "نجهّز أولى دراسات الحالة")}</h2>
               <p className="mt-2 text-sm text-text-muted">{t("In the meantime, tell us about your project.", "في الوقت الحالي، حدّثنا عن مشروعك.")}</p>
-              <Link href="/contact" className="mt-5 inline-flex min-h-12 items-center osta-btn-primary rounded-xl px-6 text-sm font-semibold text-white">{t("Contact OSTA", "تواصل مع آسطا")}</Link>
+              <Link href="/contact-us" className="mt-5 inline-flex min-h-12 items-center osta-btn-primary rounded-xl px-6 text-sm font-semibold text-white">{t("Contact OSTA", "تواصل مع آسطا")}</Link>
             </div>
           ) : (
             <>

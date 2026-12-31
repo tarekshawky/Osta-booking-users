@@ -38,7 +38,7 @@ describe("new blocks render", () => {
     for (const b of blocks) { const html = render("en", [b]); expect(html.length, b.type).toBeGreaterThan(40); }
     const html = render("en", blocks);
     expect(html).toContain("Sale now"); expect(html).toContain("AC Cleaning"); expect(html).toContain("/book?service=ac-clean");
-    expect(html).toContain("tel:+971501234567"); expect(html).toContain("https://wa.me/971501234567"); expect(html).toContain("/contact"); expect(html).toContain("/cust");
+    expect(html).toContain("tel:+971501234567"); expect(html).toContain("https://wa.me/971501234567"); expect(html).toContain("/contact-us"); expect(html).toContain("/cust");
     expect(html).toContain("AED 150"); expect(html).toContain("$99"); expect(html).toContain("SAR"); expect(html).toContain("line-through");
   });
   it("renders in Arabic", () => {
@@ -55,7 +55,7 @@ describe("new blocks render", () => {
     expect(html).toContain("Starting price · Per AC unit"); expect(html).toContain("-50%"); expect(html).toContain("What&#x27;s included?"); expect(html).toContain("/g1.jpg");
     expect(html).toContain("tel:+971501234567"); expect(html).toContain("bg-slate-900"); expect(html).toContain("Best seller"); expect(html).toContain("shadow-xl"); expect(html).toContain("rounded-md");
     expect(render("ar", [mk("showcase", { ...base, price: "100", startingFrom: "yes" })])).toContain("السعر يبدأ من");
-    expect(render("en", [mk("showcase", { ...base, secondaryType: "quote" })])).toContain('href="/contact"');
+    expect(render("en", [mk("showcase", { ...base, secondaryType: "quote" })])).toContain('href="/contact-us"');
   });
   it("section width, corners, shadow, anchor and class are applied (and unsafe values are not)", () => {
     const html = render("en", [mk("heading", { heading: bi("H", "ه"), style: { width: "narrow", radius: "2xl", shadow: "lg", anchorId: "offers", cssClass: "my-band dark" } })]);

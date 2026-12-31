@@ -308,7 +308,7 @@ export function ShowcaseBlock({ p, catalog }: { p: P; catalog: BlockData["catalo
   const sec = str(p.secondaryType);
   const t = (en: string, ar: string) => (lang === "ar" ? ar : en);
   const secUrl =
-    sec === "call" ? links.call : sec === "whatsapp" ? links.whatsapp : sec === "quote" ? str(p.secondaryUrl) || "/contact"
+    sec === "call" ? links.call : sec === "whatsapp" ? links.whatsapp : sec === "quote" ? str(p.secondaryUrl) || "/contact-us"
     : sec === "learn" ? str(p.secondaryUrl) || (svc?.slug ? `/${svc.slug}` : "") : sec === "buy" || sec === "custom" ? str(p.secondaryUrl) : "";
   const secDefault = { call: t("Call now", "اتصل الآن"), whatsapp: t("WhatsApp", "واتساب"), quote: t("Request a quote", "اطلب عرض سعر"), learn: t("Learn more", "اعرف المزيد"), buy: t("Buy now", "اشترِ الآن"), custom: "" }[sec] ?? "";
   const secLabel = sec === "call" || sec === "whatsapp" ? secDefault : bi(p.secondaryLabel as Bi) || secDefault;
@@ -624,7 +624,7 @@ function useConversionButton() {
   const links = useContactLinks();
   return (kind: BtnKind, label?: Bi, url?: string): { href: string; text: string } | null => {
     const text = bi(label) || bi(DEFAULT_LABEL[kind]);
-    const href = kind === "call" ? links.call : kind === "whatsapp" ? links.whatsapp : kind === "book" ? bookingLink(url || "/book", text) : kind === "quote" ? url || "/contact" : url || "";
+    const href = kind === "call" ? links.call : kind === "whatsapp" ? links.whatsapp : kind === "book" ? bookingLink(url || "/book", text) : kind === "quote" ? url || "/contact-us" : url || "";
     return href && text ? { href, text } : null;
   };
 }

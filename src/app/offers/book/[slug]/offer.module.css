@@ -1,0 +1,39 @@
+/* The offer coupon and its form, as in the approved design: navy #050b1a, accent #1677ff, on a light page in both site themes. */
+.page { flex: 1; background: #eef2f8; color: #111; padding: 22px 0 32px; }
+.column { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
+.page h1, .page p { margin: 0; }
+
+.coupon { background: #050b1a; color: #fff; border-radius: 22px; text-align: center; overflow: hidden; }
+.top { position: relative; min-height: 312px; padding: 14px 20px 18px; border-bottom: 4px dashed #3ea6ff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* The two notches, in the page's colour, where the ticket tears. */
+.top::before, .top::after { content: ""; position: absolute; bottom: -18px; width: 32px; height: 32px; border-radius: 50%; background: #eef2f8; }
+.top::before { left: -16px; }
+.top::after { right: -16px; }
+.label { font-size: 16px; }
+.figure { display: block; font-size: 150px; line-height: 1.05; font-weight: 900; color: #3ea6ff; }
+.headline { font-size: 30px; font-weight: 800; line-height: 1.3; }
+.top p { font-size: 13px; line-height: 1.7; margin-top: 4px; }
+.bottom { padding: 16px 24px; font-size: 12px; line-height: 2; }
+.barcode { height: 52px; border: 6px solid #fff; background-color: #fff; background-image: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 5px, #111 5px 9px, transparent 9px 11px); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+.form, .card { position: relative; background: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+.card { text-align: center; padding: 24px 18px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 600; }
+.field input, .field select { height: 46px; width: 100%; padding: 0 12px; font: inherit; font-size: 16px; font-weight: 400; background: #fff; color: #111; border: 2px solid #111; border-radius: 10px; }
+.field input[readonly] { background: #eef2f8; }
+.field input[aria-invalid], .field select[aria-invalid] { border-color: #c0262d; }
+.field em, .check em { font-style: normal; font-weight: 600; font-size: 12px; color: #c0262d; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 600; }
+.check input { width: 22px; height: 22px; flex: none; accent-color: #1677ff; }
+.terms { height: 80px; overflow: auto; background: #eef2f8; border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.8; white-space: pre-line; }
+.problem { color: #c0262d; font-size: 13px; font-weight: 600; }
+.note { font-size: 13px; background: #eef2f8; border-radius: 10px; padding: 8px 12px; }
+.button { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 0; border-radius: 12px; background: #1677ff; color: #fff; font: inherit; font-size: 19px; font-weight: 700; cursor: pointer; padding: 0 16px; }
+.button:disabled { opacity: 0.6; cursor: default; }
+.whatsapp { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 12px; background: #25d366; color: #06361b; font-weight: 700; font-size: 15px; padding: 0 16px; text-align: center; }
+.doneTitle { font-size: 24px; font-weight: 800; }
+.shareTitle { font-weight: 700; margin-top: 8px; }
+.link { font-size: 12px; word-break: break-all; background: #eef2f8; border-radius: 10px; padding: 8px 12px; }
+/* Hidden in place: moving it off the left edge would make an Arabic page scroll sideways. */
+.trap { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }

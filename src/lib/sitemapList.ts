@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { isPagePath, localizePath } from "@/lib/localePath";
 
 // Pages that exist for readers but must not be advertised in the sitemap (the plain-text files for AI tools).
-const LEFT_OUT = new Set(["/llms-txt", "/blogs/llms-txt"]);
+// /contact is left out too: it redirects to /contact-us.
+const LEFT_OUT = new Set(["/llms-txt", "/blogs/llms-txt", "/contact"]);
 
 // The booking form is listed once, as /book. Its pre-filled versions (/book/sharjah/mleiha, /book?service=…) are the same form, not pages to find.
 const BOOKING_VARIANT = /^\/(?:ar\/)?book(?:\/|\?)/;
@@ -37,7 +38,7 @@ export function withArabicTwins(items: MetadataRoute.Sitemap, origin: string): M
     }
     const en = `${origin}${localizePath(path, "en")}`;
     const ar = `${origin}${localizePath(path, "ar")}`;
-    const alternates = { languages: { en, ar, "x-default": en } };
+    const alternates = { languages: { "en-AE": en, "ar-AE": ar, "x-default": en } };
     out.push({ ...item, url: en, alternates }, { ...item, url: ar, alternates });
   }
   return out;

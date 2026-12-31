@@ -42,7 +42,7 @@ export default async function NotFound() {
             <Link href="/book" className="osta-404-primary">{t.book}</Link>
             <Link href="/" className="osta-404-secondary">{t.home}</Link>
             <Link href="/services" className="osta-404-secondary">{t.services}</Link>
-            <Link href="/contact" className="osta-404-secondary">{t.contact}</Link>
+            <Link href="/contact-us" className="osta-404-secondary">{t.contact}</Link>
           </nav>
         </section>
       </main>

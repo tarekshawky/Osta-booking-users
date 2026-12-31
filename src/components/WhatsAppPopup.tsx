@@ -9,7 +9,7 @@ import { autoOpenDelayMs, mayAutoOpen, popupText, popupVisible, WA_STORE } from 
 
 // A floating WhatsApp button. Pressing it opens a small card ("available 24/7") with a button that starts the chat.
 // The card can also open by itself once after a few seconds; a visitor who has seen it is left alone for a week.
-export function WhatsAppPopup() {
+export function WhatsAppPopup({ message }: { message?: string } = {}) {
   const { settings } = useSite();
   const { t, lang } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -78,7 +78,7 @@ export function WhatsAppPopup() {
           </div>
           <div className="px-4 py-4">
             <p className="whitespace-pre-line text-sm leading-relaxed text-text-muted">{txt.text}</p>
-            <a href={whatsappHref(settings, lang)} target="_blank" rel="noopener noreferrer" onClick={remember} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-semibold text-[#06361b] transition-[filter] hover:brightness-110">
+            <a href={whatsappHref(settings, lang, message)} target="_blank" rel="noopener noreferrer" onClick={remember} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-semibold text-[#06361b] transition-[filter] hover:brightness-110">
               <MessageCircle size={18} aria-hidden /> {txt.button}
             </a>
           </div>

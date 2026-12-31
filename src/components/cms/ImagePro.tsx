@@ -142,7 +142,7 @@ export function imageProHref(link: O, bi: (v: Bi) => string, settings: { whatsap
   switch (type) {
     case "none": return "";
     case "booking": return "/book";
-    case "contact": return "/contact";
+    case "contact": return "/contact-us";
     case "whatsapp": return whatsapp(bi(obj(link.whatsappText) as Bi) || undefined);
     case "phone": return settings.phone ? tel(settings.phone) : "";
     default: return url;

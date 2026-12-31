@@ -18,6 +18,6 @@ export async function localeAlternates(path: string, custom?: string): Promise<N
   if (site.settings.defaultLocale !== "en") return { canonical: base };
   return {
     canonical: localizePath(base, lang),
-    languages: { en: localizePath(base, "en"), ar: localizePath(base, "ar"), "x-default": localizePath(base, "en") },
+    languages: { "en-AE": localizePath(base, "en"), "ar-AE": localizePath(base, "ar"), "x-default": localizePath(base, "en") },
   };
 }

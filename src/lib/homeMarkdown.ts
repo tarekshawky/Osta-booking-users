@@ -81,7 +81,7 @@ export function homeMarkdown(o: {
   add(w.offices, o.offices.map((b) => `- **${pick(b.nameEn, b.nameAr)}**: ${[pick(b.addressEn, b.addressAr), b.phone].filter(Boolean).join(", ")}`));
   add(w.contact, [site.settings.phone && `- ${w.phone}: ${site.settings.phone}`, site.settings.whatsapp && `- WhatsApp: https://wa.me/${site.settings.whatsapp}`].filter(Boolean));
   add(w.more, [
-    link(w.book, "/book"), link(w.prices, "/pricing"), link(w.areas, "/locations"), link(w.about, "/about-us"), link(w.contactPage, "/contact"),
+    link(w.book, "/book"), link(w.prices, "/pricing"), link(w.areas, "/locations"), link(w.about, "/about-us"), link(w.contactPage, "/contact-us"),
     link(w.terms, "/policies/terms-and-conditions"), link(w.policies, "/policies"), link(w.blog, "/blogs"), link(w.full, "/llms-full.txt"),
   ].map((l) => `- ${l}`));
   return `${out.map((x) => x.trim()).join("\n\n")}\n`;

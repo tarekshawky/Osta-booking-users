@@ -193,7 +193,7 @@ export function caseSitemap(items: CaseCard[], base: string, twins: boolean): Me
   const out: MetadataRoute.Sitemap = [];
   const add = (path: string, langs: SiteLang[], lastModified: string, priority: number) => {
     const url = (l: SiteLang) => `${base}${localizePath(path, l)}`;
-    const alternates = langs.length === 2 ? { languages: { en: url("en"), ar: url("ar"), "x-default": url("en") } } : undefined;
+    const alternates = langs.length === 2 ? { languages: { "en-AE": url("en"), "ar-AE": url("ar"), "x-default": url("en") } } : undefined;
     for (const l of langs) out.push({ url: url(l), lastModified, changeFrequency: "monthly", priority, ...(alternates ? { alternates } : {}) });
   };
   const listed = items.map((i) => ({ i, langs: (twins ? i.languages : (["en"] as SiteLang[])).filter((l) => !i.noindex[l]) })).filter((x) => x.langs.length);

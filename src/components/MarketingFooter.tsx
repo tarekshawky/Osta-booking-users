@@ -37,7 +37,8 @@ function LinkList({ items, pathname, pick }: { items: FooterLink[]; pathname: st
   );
 }
 
-export function MarketingFooter() {
+// whatsappMessage: what the floating WhatsApp button starts the chat with on this page, instead of the site's usual text.
+export function MarketingFooter({ whatsappMessage }: { whatsappMessage?: string } = {}) {
   const { t, lang } = useLanguage();
   const pathname = useBarePathname();
   const { settings, menus, social, integrations, serviceAreas } = useSite();
@@ -52,7 +53,7 @@ export function MarketingFooter() {
     <>
     <footer className="border-t border-card-border bg-bg-elevated">
       {/* Floating WhatsApp chat on every public page (controlled in Site & Contact). */}
-      <WhatsAppPopup />
+      <WhatsAppPopup message={whatsappMessage} />
       <div className={`mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 ${servicesMenu.length > 0 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
         <div>
           <SiteLogo size="xl" />
@@ -107,7 +108,7 @@ export function MarketingFooter() {
             {settings.emailEnc && <li><RevealEmail className={`${FOOT_LINK} text-start`}>{(email) => email ?? t("contact.email")}</RevealEmail></li>}
             {pick(settings.addressEn, settings.addressAr) && <li><address className="whitespace-pre-line not-italic">{pick(settings.addressEn, settings.addressAr)}</address></li>}
             {pick(settings.hoursEn, settings.hoursAr) && <li>{pick(settings.hoursEn, settings.hoursAr)}</li>}
-            <li><Link prefetch={false} href="/contact" className={`${FOOT_LINK} ${isActivePath(pathname, "/contact") ? FOOT_ACTIVE : ""}`}>{t("nav.contact")}</Link></li>
+            <li><Link prefetch={false} href="/contact-us" className={`${FOOT_LINK} ${isActivePath(pathname, "/contact-us") ? FOOT_ACTIVE : ""}`}>{t("nav.contact")}</Link></li>
           </ul>
         </div>
 

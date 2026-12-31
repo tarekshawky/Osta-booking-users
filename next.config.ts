@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
       // company domain with the same path and query. Only this exact host; the per-deployment preview addresses are left alone.
       { source: "/:path*", has: [{ type: "host" as const, value: "osta-invoice-users.vercel.app" }], destination: "https://www.ostaservices.com/:path*", permanent: true },
       ...OLD_SITE_REDIRECTS,
+      // One contact page: /contact-us.
+      { source: "/contact", destination: "/contact-us", statusCode: 301 },
+      { source: "/ar/contact", destination: "/ar/contact-us", statusCode: 301 },
       // The same old addresses under /ar (the Arabic version of the site) lead to the Arabic page.
       ...OLD_SITE_REDIRECTS.filter((r) => r.source !== "/").map((r) => ({ ...r, source: `/ar${r.source}`, destination: localizePath(r.destination, "ar") })),
     ];

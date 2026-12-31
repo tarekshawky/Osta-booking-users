@@ -71,7 +71,7 @@ export function CasePageView({ page, lang, settings, shareUrl, banner }: { page:
               <h1 className="mt-4 text-3xl font-extrabold leading-tight text-text sm:text-4xl">{title}</h1>
               <p className="mt-4 text-base leading-relaxed text-text-muted">{say(lang, page.summary)}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/contact" className={`${cta} osta-btn-primary text-white`}>{t("Request a quotation", "اطلب عرض سعر")}</Link>
+                <Link href="/contact-us" className={`${cta} osta-btn-primary text-white`}>{t("Request a quotation", "اطلب عرض سعر")}</Link>
                 {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={`${cta} border border-card-border text-text hover:border-accent`}>{t("WhatsApp us", "راسلنا واتساب")}</a>}
               </div>
             </div>
@@ -101,7 +101,7 @@ export function CasePageView({ page, lang, settings, shareUrl, banner }: { page:
               {page.clientWebsite && <a href={page.clientWebsite} target="_blank" rel="noopener" className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-accent-2 underline underline-offset-4">{t("Client's website", "موقع العميل")} <ExternalLink size={14} aria-hidden /></a>}
               <p className="mt-4 border-t border-card-border pt-4 text-xs leading-relaxed text-text-muted">
                 {t("Project delivered by OSTA Services, a home and facility maintenance company in the UAE.", "نفّذت المشروع خدمات آسطا، شركة صيانة منازل ومنشآت في الإمارات.")}{" "}
-                <Link href="/about-us" className="font-semibold text-accent-2 underline">{t("About us", "من نحن")}</Link> · <Link href="/contact" className="font-semibold text-accent-2 underline">{t("Contact", "تواصل معنا")}</Link>
+                <Link href="/about-us" className="font-semibold text-accent-2 underline">{t("About us", "من نحن")}</Link> · <Link href="/contact-us" className="font-semibold text-accent-2 underline">{t("Contact", "تواصل معنا")}</Link>
               </p>
             </div>
           </aside>
@@ -186,7 +186,7 @@ export function CasePageView({ page, lang, settings, shareUrl, banner }: { page:
             <h2 className="text-2xl font-bold text-text sm:text-3xl">{t("Need the same for your property or business?", "تحتاج نفس الخدمة لعقارك أو شركتك؟")}</h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-text-muted">{t("Tell us what you need and we will prepare a quotation.", "أخبرنا بما تحتاجه وسنجهّز لك عرض سعر.")}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className={`${cta} osta-btn-primary text-white`}>{t("Request a quotation", "اطلب عرض سعر")}</Link>
+              <Link href="/contact-us" className={`${cta} osta-btn-primary text-white`}>{t("Request a quotation", "اطلب عرض سعر")}</Link>
               {settings.phone && <a href={telHref(settings.phone)} className={`${cta} border border-card-border text-text hover:border-accent`}>{t("Call OSTA", "اتصل بآسطا")}</a>}
             </div>
           </div>

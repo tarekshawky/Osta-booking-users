@@ -62,7 +62,7 @@ export const DEFAULT_SITE: SiteData = {
     ].map(([en, ar]) => ({ en, ar })),
   },
   menus: {
-    header: [item("/", "Home", "الرئيسية"), item("/services", "Services", "الخدمات"), item("/pricing", "Pricing", "الأسعار"), item("/blogs", "Blog", "المدونة"), item("/about-us", "About Us", "من نحن"), item("/contact", "Contact", "تواصل معنا")],
+    header: [item("/", "Home", "الرئيسية"), item("/services", "Services", "الخدمات"), item("/pricing", "Pricing", "الأسعار"), item("/blogs", "Blog", "المدونة"), item("/about-us", "About Us", "من نحن"), item("/contact-us", "Contact", "تواصل معنا")],
     footer: [item("/services", "Services", "الخدمات"), item("/pricing", "Pricing", "الأسعار"), item("/blogs", "Blog", "المدونة"), item("/about-us", "About Us", "من نحن")],
   },
   social: [],
