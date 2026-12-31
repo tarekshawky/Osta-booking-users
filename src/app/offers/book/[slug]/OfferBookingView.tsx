@@ -11,7 +11,8 @@ import { whatsappHref } from "@/lib/site";
 import { localizePath } from "@/lib/localePath";
 import { SITE_URL } from "@/lib/siteUrl";
 import { track } from "@/lib/analytics";
-import { offerDate, offerPath, offerWhatsappMessage, type FieldError, type Offer, type OfferField, type OpenOffer } from "@/lib/offerBooking";
+import { uaeMobileDigits } from "@/lib/quickBooking";
+import { isUaeMobile, offerDate, offerPath, withUaeCode, offerWhatsappMessage, type FieldError, type Offer, type OfferField, type OpenOffer } from "@/lib/offerBooking";
 import css from "./offer.module.css";
 
 const TEXT = {
@@ -20,6 +21,7 @@ const TEXT = {
     whatsapp: "اسأل عن العرض على واتساب", ended: "انتهى هذا العرض", soon: "لم يبدأ هذا العرض بعد", offers: "شاهد العروض الحالية",
     thanks: "تم استلام حجزك", number: "رقم الحجز", callBack: "سنتواصل معك لتأكيد الموعد.", share: "رشّح أصدقاءك بهذا الرابط", copy: "انسخ الرابط", copied: "تم النسخ", shareWa: "أرسله على واتساب",
     referredBy: "رشّحك صاحب الحجز", check: "راجع الخانات المحددة.", consent: "يجب الموافقة على الشروط والأحكام.",
+    phone: "اكتب رقم موبايل إماراتي: 9 أرقام تبدأ بـ 5، مثل 50 123 4567.",
     errors: { required: "هذه الخانة مطلوبة", invalid: "القيمة غير صحيحة", too_low: "العدد أقل من الحد الأدنى", too_long: "النص طويل جداً" },
     failed: {
       terms_changed: "تم تحديث الشروط. أعد تحميل الصفحة واقرأها ثم أرسل من جديد.", self_referral: "لا يمكنك ترشيح نفسك: رقم الموبايل هو نفس رقم الحجز الذي رشّحك.",
@@ -32,6 +34,7 @@ const TEXT = {
     whatsapp: "Ask about this offer on WhatsApp", ended: "This offer has ended", soon: "This offer has not started yet", offers: "See the current offers",
     thanks: "We have your booking", number: "Booking number", callBack: "We will contact you to confirm the time.", share: "Refer your friends with this link", copy: "Copy link", copied: "Copied", shareWa: "Send it on WhatsApp",
     referredBy: "You were referred by booking", check: "Check the marked fields.", consent: "Please accept the terms and conditions.",
+    phone: "Enter a UAE mobile number: 9 digits starting with 5, for example 50 123 4567.",
     errors: { required: "This field is required", invalid: "This is not valid", too_low: "Below the minimum number", too_long: "Too long" },
     failed: {
       terms_changed: "The terms have been updated. Reload the page, read them and send again.", self_referral: "You cannot refer yourself: this mobile number is the one on the booking that referred you.",
@@ -124,6 +127,11 @@ function Booking({ offer, referrer }: { offer: OpenOffer; referrer: string }) {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    const wrongPhones = offer.fields.filter((f) => f.type === "tel" && values[f.key] && !isUaeMobile(String(values[f.key])));
+    if (wrongPhones.length) {
+      setErrors(Object.fromEntries(wrongPhones.map((f) => [f.key, "invalid" as const])));
+      return setProblem(t.check);
+    }
     if (!accepted) return setProblem(t.consent);
     setBusy(true);
     setProblem("");
@@ -133,7 +141,7 @@ function Booking({ offer, referrer }: { offer: OpenOffer; referrer: string }) {
       const res = await fetch(`/api/offers/${offer.slug}/book`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ language: lang, values, accepted, termsVersion: offer.termsVersion, ref: referrer, idempotencyKey: key.current, website: trap.current?.value ?? "" }),
+        body: JSON.stringify({ language: lang, values: withUaeCode(offer.fields, values), accepted, termsVersion: offer.termsVersion, ref: referrer, idempotencyKey: key.current, website: trap.current?.value ?? "" }),
       });
       const json = (await res.json().catch(() => null)) as { data?: { number: string; referral: boolean }; error?: { code?: string; fields?: Record<string, FieldError> } } | null;
       if (res.ok && json?.data) {
@@ -189,6 +197,15 @@ function Booking({ offer, referrer }: { offer: OpenOffer; referrer: string }) {
         </select>
       );
     }
+    // +971 is fixed in front; only digits can be typed after it (a pasted "+971 50 123 4567" or "050 123 4567" is cut down).
+    if (f.type === "tel") {
+      return (
+        <span className={css.phone} dir="ltr">
+          <span aria-hidden="true">+971</span>
+          <input {...common} type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="50 123 4567" value={value} onChange={(e) => set(f.key, uaeMobileDigits(e.target.value))} />
+        </span>
+      );
+    }
     return (
       <input
         {...common}
@@ -196,7 +213,6 @@ function Booking({ offer, referrer }: { offer: OpenOffer; referrer: string }) {
         value={value}
         readOnly={f.key === "referrer" && !!referrer}
         onChange={(e) => set(f.key, e.target.value)}
-        {...(f.type === "tel" ? { dir: "ltr", placeholder: "05X XXX XXXX", autoComplete: "tel", inputMode: "tel" as const } : {})}
         {...(f.key === "name" ? { autoComplete: "name" } : {})}
         {...(f.type === "number" ? { min: f.key === "units" ? offer.minUnits || 1 : 0, inputMode: "numeric" as const } : {})}
       />
@@ -219,7 +235,7 @@ function Booking({ offer, referrer }: { offer: OpenOffer; referrer: string }) {
             <label key={f.key} className={css.field} htmlFor={`offer-${f.key}`}>
               {ar ? f.labelAr : f.labelEn}
               {control(f)}
-              {errors[f.key] && <em>{t.errors[errors[f.key]]}</em>}
+              {errors[f.key] && <em>{f.type === "tel" && errors[f.key] === "invalid" ? t.phone : t.errors[errors[f.key]]}</em>}
             </label>
           ),
         )}

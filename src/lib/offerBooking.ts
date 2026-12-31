@@ -15,6 +15,11 @@ export type FieldError = "required" | "invalid" | "too_low" | "too_long";
 export const isOfferSlug = (v: string) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v) && v.length <= 60;
 export const offerPath = (slug: string) => `/offers/book/${slug}`;
 
+// A mobile box holds only what is typed after +971: nine digits starting with 5.
+export const isUaeMobile = (typed: string) => /^5\d{8}$/.test(typed);
+export const withUaeCode = (fields: OfferField[], values: Record<string, string | boolean>) =>
+  Object.fromEntries(Object.entries(values).map(([key, v]) => [key, v && fields.some((f) => f.key === key && f.type === "tel") ? `+971${v}` : v]));
+
 // The message a WhatsApp button on an offer page starts with: it names the offer and its code.
 export const offerWhatsappMessage = (offer: { code: string; nameEn: string; nameAr: string }, lang: "en" | "ar", orderNumber = "") =>
   lang === "ar"
