@@ -1,5 +1,5 @@
 /* The offer coupon and its form, as in the approved design: navy #050b1a, accent #1677ff, on a light page in both site themes. */
-.page { flex: 1; background: #eef2f8; color: #111; padding: 22px 0 32px; }
+.page { flex: 1; background: #eef2f8; color: #111; color-scheme: light; padding: 22px 0 32px; }
 .column { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
 .page h1, .page p { margin: 0; }
 
